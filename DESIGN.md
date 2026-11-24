@@ -21,14 +21,16 @@ summary bar shows which types are on at a glance.
   ink `#14171a`, signal `#2f5d50` in the default light theme; all six themes keep their current
   values.
 - **Type:** Newsreader for display, numerals and section headings; Archivo for UI and body. The
-  page title uses `text-step-6` / `sm:text-step-7`; section titles `text-step-5`; body `step-1` /
-  `step-2`.
-- **Grid:** the page fills the `SidebarInset` with no max width, like the other screens. At `xl`,
-  a 15 rem index column plus a fluid document column. Below `xl`, the index wraps into a compact
-  list above the sections.
-- **Rhythm:** four numbered sections separated by hairlines and `py-8`. Each section is a different
+  page title uses `text-step-5` (28 px); section titles `text-step-4` (23 px); body `step-1`. The
+  specimen is compact: `Aa` at 2.5 rem and its headline at `step-3`.
+- **Grid:** a single column. The page shell caps at 96 rem (1536 px) and stays aligned to the app's
+  left gutter. At 1440 it fills the 1152 px content width; at 1920 and 2560 it stops at 1536 px.
+  The chapter index is a horizontal strip above the sections at every breakpoint. The tracking
+  list caps at 56 rem and the appearance pair at 64 rem, so controls stay attached to their labels
+  on wide screens.
+- **Rhythm:** four numbered sections separated by hairlines and `py-6`. Each section is a different
   layout family: asymmetric pair (appearance), index list (tracking), definition rows (keys),
-  schedule band plus provider index (libraries). Content hangs from the same 40 px indent as the
+  schedule band plus provider index (libraries). Content hangs from the same 32 px indent as the
   section title at every breakpoint. The document closes on the libraries section and a short
   footer; import lives in the sidebar as its own route.
 - **Shape:** square structural rows and rules; `rounded-lg` only for the floating specimen;
@@ -44,12 +46,11 @@ State-driven and quiet. The page stays still at rest by decision: this is a util
 the specimen is the signature, so it responds to input instead of looping decoratively. Theme,
 language and rating changes repaint the specimen immediately.
 
-The index is the one navigational motion: a 2 px ink line slides down the desktop rail to the
-active section, the mobile active item draws a short underline, and the section numeral turns
-signal green. Clicking a chapter locks the index to its destination, so the line makes one move
-instead of stopping at every section the page passes. The scroll spy is ignored until `scrollend`
-(with a timeout fallback), then it resumes for manual scrolling. Under `prefers-reduced-motion`,
-the scroll is instant and the marker jumps.
+The index is the one navigational motion: the active item in the top strip draws a short underline
+and the section numeral turns signal green. Clicking a chapter locks the index to its destination,
+so the underline moves once instead of stopping at every section the page passes. The scroll spy
+is ignored until `scrollend` (with a timeout fallback), then it resumes for manual scrolling.
+Under `prefers-reduced-motion`, the scroll is instant and the underline jumps.
 Switches and type rules use 150 to 250 ms opacity/transform transitions. Provider rows nudge the
 chevron and tint the row on hover. There is no entrance animation on sections, no smooth-scroll
 jacking and no runtime motion library. Reduced motion inherits the app-wide 0.01 ms rule.
@@ -73,16 +74,18 @@ jacking and no runtime motion library. Reduced motion inherits the app-wide 0.01
 
 ## QA
 
-Checked at 1440, 1024 and 390 px, in light, dark, purple and green. The latest Playwright pass has
-20 checks: four sections and four index links; the marker aligned to the active item; clicking
-from 01 to 04 records only `appearance -> sync`, with no intermediate chapters; the destination
-marker and numeral; manual scrolling after the release updates the index again; the mobile
-underline; instant scroll under reduced motion; overflow; console errors; and axe. Earlier passes
-covered theme, palette, rating, switches, key editing, the sync states and the provider dialog.
-Axe reports no serious or critical violations. A separate width pass at 2560, 1920, 1440, 1024
-and 390 px confirmed that the page fills the SidebarInset (2272 px at 2560), with no horizontal
-overflow and the index marker still aligned. No console errors, no targets below 24 px, and all
-content remains visible under reduced motion.
+Checked at 2560, 1920, 1440 and 390 px, in all six themes. The top-strip pass has 55 checks: the
+title at 28 px, the four section titles at 23 px, the strip above the first section at every
+width, no vertical marker, one active underline, the strip without scroll at 1440 and scrollable
+at 390, content at 1152 px and 1536 px, the specimen at 288 px, the tracking list at 896 px, the
+switch 816 px from its label, the 32 px gap between controls and specimen, the index click and
+destination lock, the scroll spy, no horizontal overflow, console errors, and axe. The theme pass
+adds 12 checks for the class names, planes and overflow of light, dark, purple-light, purple-dark,
+green-light and green-dark. The earlier behavior pass still covers reduced motion, theme and
+palette, rating, switches, key editing, sync states and the provider dialog. Axe reports no
+serious or critical violations on desktop and mobile. At 1440 the page fills the 1152 px content
+width; at 1920 and 2560 the shell stops at 1536 px and keeps the app's left gutter. No console
+errors, no targets below 24 px, and all content remains visible under reduced motion.
 
 ## Files
 

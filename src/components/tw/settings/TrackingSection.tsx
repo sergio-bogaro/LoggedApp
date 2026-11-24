@@ -48,7 +48,7 @@ export function TrackingSection() {
   };
 
   return (
-    <div>
+    <div className="max-w-[56rem]">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-4">
         <p className="text-step-1 text-muted-foreground">
           {t("settings.tracking.count", { tracked, total })}

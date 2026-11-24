@@ -38,13 +38,9 @@
     "index": {
       "label": "Nesta página",
       "appearance": "Aparência",
-      "appearanceHint": "Tema, idioma e avaliação",
       "tracking": "Mídias",
-      "trackingHint": "Tipos de mídia",
       "keys": "Chaves",
-      "keysHint": "TMDB e IGDB",
-      "sync": "Bibliotecas",
-      "syncHint": "Provedores e agenda"
+      "sync": "Bibliotecas"
     },
     "appearance": {
       "title": "Aparência e idioma",

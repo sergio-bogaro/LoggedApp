@@ -38,13 +38,9 @@
     "index": {
       "label": "On this page",
       "appearance": "Appearance",
-      "appearanceHint": "Theme, language and ratings",
       "tracking": "Tracking",
-      "trackingHint": "Media types",
       "keys": "Keys",
-      "keysHint": "TMDB and IGDB",
-      "sync": "Libraries",
-      "syncHint": "Providers and schedule"
+      "sync": "Libraries"
     },
     "appearance": {
       "title": "Appearance and language",

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@/lib/utils";
@@ -7,7 +7,6 @@ export interface SettingsSectionLink {
   id: string;
   number: string;
   label: string;
-  hint: string;
 }
 
 interface SettingsIndexProps {
@@ -17,9 +16,8 @@ interface SettingsIndexProps {
 }
 
 /*
- * The running index of the settings document. On desktop a single ink line
- * slides down the rail to the section being read; on a phone the active item
- * draws its own underline. The state is owned by the page so the section
+ * The chapter index. It is a horizontal strip at every breakpoint; the active
+ * item draws its own underline. The state is owned by the page so the section
  * numerals can acknowledge the same change.
  */
 export function SettingsIndex({
@@ -28,14 +26,9 @@ export function SettingsIndex({
   onActiveChange,
 }: SettingsIndexProps) {
   const { t } = useTranslation("common");
-  const listRef = useRef<HTMLOListElement>(null);
-  const linkRefs = useRef(new Map<string, HTMLAnchorElement>());
   const visibleRef = useRef(new Map<string, number>());
   const pinnedRef = useRef<string | null>(null);
   const [navigationToken, setNavigationToken] = useState(0);
-  const [marker, setMarker] = useState<{ top: number; height: number } | null>(
-    null
-  );
 
   useEffect(() => {
     const elements = sections
@@ -106,67 +99,19 @@ export function SettingsIndex({
     onActiveChange(id);
   };
 
-  useLayoutEffect(() => {
-    const measure = () => {
-      const list = listRef.current;
-      const link = linkRefs.current.get(active);
-
-      if (!list || !link) return;
-
-      const listRect = list.getBoundingClientRect();
-      const linkRect = link.getBoundingClientRect();
-
-      setMarker({
-        top: linkRect.top - listRect.top,
-        height: linkRect.height,
-      });
-    };
-
-    measure();
-
-    if (typeof ResizeObserver === "undefined") return;
-
-    const observer = new ResizeObserver(measure);
-    if (listRef.current) observer.observe(listRef.current);
-
-    return () => observer.disconnect();
-  }, [active, sections]);
-
   return (
-    <nav
-      aria-label={t("settings.index.label")}
-      className="min-w-0 xl:sticky xl:top-14 xl:self-start"
-    >
+    <nav aria-label={t("settings.index.label")} className="min-w-0">
       <p className="text-step-0 font-medium text-muted-foreground">
         {t("settings.index.label")}
       </p>
 
-      <ol
-        ref={listRef}
-        className="relative mt-2 flex flex-wrap gap-1 xl:mt-3 xl:flex-col xl:gap-0 xl:border-l xl:border-border"
-      >
-        {marker && (
-          <span
-            aria-hidden="true"
-            data-slot="settings-index-marker"
-            className="pointer-events-none absolute left-0 top-0 hidden w-[2px] rounded-full bg-primary transition-transform duration-300 ease-out motion-reduce:transition-none xl:block"
-            style={{
-              height: marker.height,
-              transform: `translateY(${marker.top}px)`,
-            }}
-          />
-        )}
-
+      <ol className="relative mt-1 -mx-1 flex flex-nowrap gap-1 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border">
         {sections.map((section) => {
           const isActive = section.id === active;
 
           return (
-            <li key={section.id} className="xl:w-full">
+            <li key={section.id}>
               <a
-                ref={(element) => {
-                  if (element) linkRefs.current.set(section.id, element);
-                  else linkRefs.current.delete(section.id);
-                }}
                 href={`#${section.id}`}
                 aria-current={isActive ? "location" : undefined}
                 onClick={() => handleNavigate(section.id)}
@@ -176,9 +121,7 @@ export function SettingsIndex({
                   "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
                   isActive
                     ? "bg-accent text-foreground after:scale-x-100"
-                    : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-                  "xl:min-h-0 xl:flex-col xl:items-start xl:gap-0.5 xl:rounded-none xl:px-0 xl:py-2.5 xl:pl-4 xl:after:hidden",
-                  isActive && "xl:bg-transparent"
+                    : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                 )}
               >
                 <span className="flex items-baseline gap-2">
@@ -192,10 +135,6 @@ export function SettingsIndex({
                     {section.number}
                   </span>
                   <span className="font-medium">{section.label}</span>
-                </span>
-
-                <span className="hidden text-step-0 text-muted-foreground xl:block xl:pl-6">
-                  {section.hint}
                 </span>
               </a>
             </li>

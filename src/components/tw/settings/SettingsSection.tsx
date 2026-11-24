@@ -31,13 +31,13 @@ export function SettingsSection({
       id={id}
       aria-labelledby={`${id}-title`}
       data-active={active ? "true" : undefined}
-      className={cn("scroll-mt-16 py-8 first:pt-0", className)}
+      className={cn("scroll-mt-16 py-6 first:pt-0", className)}
     >
-      <div className="flex items-baseline gap-3">
+      <div className="flex items-baseline gap-2">
         <span
           aria-hidden="true"
           className={cn(
-            "w-7 shrink-0 font-serif text-step-1 tabular-nums transition-colors",
+            "w-6 shrink-0 font-serif text-step-0 tabular-nums transition-colors",
             active ? "text-primary" : "text-muted-foreground"
           )}
         >
@@ -47,20 +47,20 @@ export function SettingsSection({
         <div className="min-w-0">
           <h2
             id={`${id}-title`}
-            className="font-serif text-step-5 font-medium leading-[1.15] tracking-[-0.015em]"
+            className="font-serif text-step-4 font-medium"
           >
             {title}
           </h2>
 
           {description && (
-            <p className="mt-1.5 max-w-[62ch] text-step-1 text-muted-foreground">
+            <p className="mt-1 max-w-[62ch] text-step-1 text-muted-foreground">
               {description}
             </p>
           )}
         </div>
       </div>
 
-      <div className="mt-5 pl-10">{children}</div>
+      <div className="mt-4 pl-8">{children}</div>
     </section>
   );
 }
