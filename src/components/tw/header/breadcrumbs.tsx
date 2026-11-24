@@ -24,14 +24,14 @@ function Breadcrumbs() {
                   <Link
                     to={crumb.to}
                     aria-current={isCurrent ? "page" : undefined}
-                    className="transition-colors hover:text-foreground whitespace-nowrap truncate"
+                    className="leading-6 transition-colors hover:text-foreground whitespace-nowrap truncate"
                   >
                     {crumb.label}
                   </Link>
                 ) : (
                   <span
                     aria-current={isCurrent ? "page" : undefined}
-                    className="text-foreground font-semibold whitespace-nowrap truncate"
+                    className="text-foreground font-semibold leading-6 whitespace-nowrap truncate"
                   >
                     {crumb.label}
                   </span>

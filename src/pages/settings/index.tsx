@@ -1,151 +1,152 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
-import { toast } from "sonner";
 
-import LanguageSwitcher from "@/components/LanguageSwitcher";
-import RatingSwitcher from "@/components/RatingSwitcher";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
-import { Card } from "@/components/tw/generic/card";
-import { PageHeader } from "@/components/tw/generic/PageHeader";
-import { SectionHeading } from "@/components/tw/generic/SectionHeading";
+import { AppearanceSection } from "@/components/tw/settings/AppearanceSection";
 import IntegrationKeysForm from "@/components/tw/settings/IntegrationKeysForm";
 import { LibrarySyncIntegrations } from "@/components/tw/settings/LibrarySyncIntegrations";
-import MediaTrackToggles from "@/components/tw/settings/MediaTrackToggles";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { authApi } from "@/querries/auth/auth";
-import { useAppDispatch, useAppSelector } from "@/store/auth/hooks";
-import { updateUserSettings } from "@/store/auth/slice";
+import {
+  SettingsIndex,
+  type SettingsSectionLink,
+} from "@/components/tw/settings/SettingsIndex";
+import { SettingsSection } from "@/components/tw/settings/SettingsSection";
+import { TrackingSection } from "@/components/tw/settings/TrackingSection";
+import { useAppSelector } from "@/store/auth/hooks";
+import { useAppDispatch } from "@/store/settings/hooks";
 import { setBreadcrumbs } from "@/store/settings/slice";
-import { MediaTypeEnum } from "@/types/media";
-import { getTrackFlags } from "@/utils/mediaTrack";
-
-/*
- * The settings page is a stack of the same plane: one panel per subject, with
- * a shared hairline heading. Keeping the shell here (instead of a new global
- * component) makes the page's hierarchy explicit without changing the shared
- * Card/SectionHeading defaults used elsewhere.
- */
-function SettingsPanel({
-  title,
-  description,
-  children,
-  className,
-}: {
-  title: string;
-  description?: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <Card className={cn("gap-5 p-5 sm:p-6", className)}>
-      <SectionHeading className="pb-2.5! text-[1.5rem]! leading-[1.25]!">
-        {title}
-      </SectionHeading>
-
-      {description && (
-        <p className="max-w-[68ch] text-step-2 text-muted-foreground">
-          {description}
-        </p>
-      )}
-
-      {children}
-    </Card>
-  );
-}
 
 function SettingsPage() {
-  const { t } = useTranslation(["common", "librarySync", "import"]);
+  const { t } = useTranslation(["common", "librarySync"]);
   const dispatch = useAppDispatch();
   const { user } = useAppSelector((state) => state.auth);
+  const [activeSection, setActiveSection] = useState("appearance");
 
   useEffect(() => {
     dispatch(
       setBreadcrumbs([
-        { label: t("label", { ns: "media" }), to: "/media/home" },
+        { label: t("branding.sidebarName"), to: "/media/home" },
         { label: t("navigation.settings") },
       ])
     );
   }, [dispatch, t]);
 
-  const [values, setValues] = useState(() => getTrackFlags(user));
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = `${t("settings.title")} · ${t("branding.sidebarName")}`;
 
-  const handleChange = async (type: MediaTypeEnum, value: boolean) => {
-    if (!user) return;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [t]);
 
-    const next = { ...values, [type]: value };
-    setValues(next);
-
-    try {
-      const updated = await authApi.updateUser(user.id, {
-        trackMovies: next[MediaTypeEnum.MOVIES],
-        trackAnime: next[MediaTypeEnum.ANIME],
-        trackManga: next[MediaTypeEnum.MANGA],
-        trackGames: next[MediaTypeEnum.GAME],
-        trackBooks: next[MediaTypeEnum.BOOK],
-        trackMusic: next[MediaTypeEnum.MUSIC],
-        trackSeries: next[MediaTypeEnum.SERIES],
-      });
-      dispatch(updateUserSettings(updated));
-    } catch (error) {
-      setValues((prev) => ({ ...prev, [type]: !value }));
-      toast.error(error instanceof Error ? error.message : t("errorLoading"));
-    }
-  };
+  const sections: SettingsSectionLink[] = useMemo(
+    () => [
+      {
+        id: "appearance",
+        number: "01",
+        label: t("settings.index.appearance"),
+        hint: t("settings.index.appearanceHint"),
+      },
+      {
+        id: "tracking",
+        number: "02",
+        label: t("settings.index.tracking"),
+        hint: t("settings.index.trackingHint"),
+      },
+      {
+        id: "keys",
+        number: "03",
+        label: t("settings.index.keys"),
+        hint: t("settings.index.keysHint"),
+      },
+      {
+        id: "sync",
+        number: "04",
+        label: t("settings.index.sync"),
+        hint: t("settings.index.syncHint"),
+      },
+    ],
+    [t]
+  );
 
   return (
-    <div className="grid w-full items-start gap-6 md:grid-cols-2 xl:grid-cols-3">
-      <PageHeader
-        title={t("settings.title")}
-        className="mb-0 md:col-span-2 xl:col-span-3 [&_h1]:text-[2rem] [&_h1]:leading-[1.1] [&_h1]:tracking-[-0.02em]"
-      />
+    <div className="w-full pb-16">
+      <header className="border-b border-border pb-6">
+        <h1 className="font-serif text-step-6 font-medium leading-[1.05] tracking-[-0.02em] sm:text-step-7">
+          {t("settings.title")}
+        </h1>
+        <p className="mt-3 max-w-[58ch] text-step-2 text-muted-foreground">
+          {t("settings.description")}
+        </p>
+      </header>
 
-      <SettingsPanel title={t("settings.appearance.title")}>
-        <div className="grid gap-4">
-          <LanguageSwitcher />
-          <ThemeSwitcher />
-          <RatingSwitcher />
+      <div className="mt-8 grid gap-10 xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-16">
+        <SettingsIndex
+          sections={sections}
+          active={activeSection}
+          onActiveChange={setActiveSection}
+        />
+
+        <div className="min-w-0">
+          <div className="divide-y divide-border">
+            <SettingsSection
+              id="appearance"
+              number="01"
+              title={t("settings.appearance.title")}
+              description={t("settings.appearance.description")}
+              active={activeSection === "appearance"}
+            >
+              <AppearanceSection />
+            </SettingsSection>
+
+            <SettingsSection
+              id="tracking"
+              number="02"
+              title={t("settings.tracking.title")}
+              description={t("settings.tracking.description")}
+              active={activeSection === "tracking"}
+            >
+              <TrackingSection />
+            </SettingsSection>
+
+            <SettingsSection
+              id="keys"
+              number="03"
+              title={t("settings.keys.title")}
+              description={t("settings.keys.description")}
+              active={activeSection === "keys"}
+            >
+              <IntegrationKeysForm variant="register" />
+            </SettingsSection>
+
+            <SettingsSection
+              id="sync"
+              number="04"
+              title={t("title", { ns: "librarySync" })}
+              description={t("description", { ns: "librarySync" })}
+              active={activeSection === "sync"}
+            >
+              <LibrarySyncIntegrations />
+            </SettingsSection>
+          </div>
+
+          <footer className="border-t border-border pt-6">
+            <div className="flex flex-col gap-2 text-step-0 text-muted-foreground sm:flex-row sm:items-baseline sm:justify-between">
+              <p className="max-w-[62ch]">
+                {t("settings.footer.browser")} {t("settings.footer.account")}
+              </p>
+
+              {user && (
+                <p className="shrink-0">
+                  {t("settings.loggedInAs")}{" "}
+                  <span className="font-medium text-foreground">
+                    {user.username}
+                  </span>
+                </p>
+              )}
+            </div>
+          </footer>
         </div>
-      </SettingsPanel>
-
-      <SettingsPanel
-        title={t("settings.tracking.title")}
-        description={t("settings.tracking.description")}
-      >
-        <MediaTrackToggles values={values} onChange={handleChange} />
-      </SettingsPanel>
-
-      <SettingsPanel
-        title={t("settings.integrations.title")}
-        description={t("settings.integrations.description")}
-        className="md:col-span-2 xl:col-span-1"
-      >
-        <IntegrationKeysForm />
-      </SettingsPanel>
-
-      <SettingsPanel
-        title={t("title", { ns: "librarySync" })}
-        description={t("description", { ns: "librarySync" })}
-        className="md:col-span-2 xl:col-span-3"
-      >
-        <LibrarySyncIntegrations />
-      </SettingsPanel>
-
-      <SettingsPanel
-        title={t("settings.title", { ns: "import" })}
-        description={t("settings.description", { ns: "import" })}
-        className="md:col-span-2 xl:col-span-3"
-      >
-        <div className="flex flex-wrap items-center gap-3">
-          <Button asChild>
-            <Link to="/import">{t("settings.open", { ns: "import" })}</Link>
-          </Button>
-          <p className="text-step-0 text-muted-foreground">
-            {t("supported", { ns: "import" })}
-          </p>
-        </div>
-      </SettingsPanel>
+      </div>
     </div>
   );
 }

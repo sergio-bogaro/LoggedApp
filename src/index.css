@@ -151,7 +151,7 @@
   --type-music: #b5651d;
 
   --sidebar: #f6f6f2;
-  --sidebar-foreground: #6e7276;
+  --sidebar-foreground: #5c6064; /* AA on the sidebar plane, not just on paper */
   --sidebar-primary: #2f5d50;
   --sidebar-primary-foreground: #fbfbf9;
   --sidebar-accent: #ecece6;
@@ -350,6 +350,14 @@
      */
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
+  }
+
+  /* The settings index uses native anchors, so the page glides between
+     chapters unless the visitor asked for reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

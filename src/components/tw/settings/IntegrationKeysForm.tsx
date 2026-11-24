@@ -1,11 +1,12 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import IntegrationHelp from "@/components/tw/settings/IntegrationHelp";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 import {
   authApi,
   integrationsApi,
@@ -27,7 +28,72 @@ const noAutofillProps = {
   "data-form-type": "other",
 } as const;
 
-function IntegrationKeysForm() {
+type IntegrationKeysFormProps = {
+  variant?: "stacked" | "register";
+};
+
+function ServiceStatus({ entry }: { entry?: IntegrationEntry }) {
+  const { t } = useTranslation("common");
+  const source = entry?.source ?? "none";
+
+  return (
+    <span className="inline-flex items-center gap-2 text-step-1 text-muted-foreground">
+      <span
+        aria-hidden="true"
+        className={cn(
+          "size-2 shrink-0 rounded-[2px] border",
+          source === "user"
+            ? "border-primary bg-primary"
+            : source === "instance"
+              ? "border-foreground bg-foreground"
+              : "border-muted-foreground/50 bg-transparent"
+        )}
+      />
+      {t(`settings.integrations.status.${source}`)}
+    </span>
+  );
+}
+
+function RegisterService({
+  label,
+  description,
+  api,
+  status,
+  actions,
+  children,
+}: {
+  label: string;
+  description: string;
+  api: "tmdb" | "igdb";
+  status?: IntegrationEntry;
+  actions?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="py-5 first:pt-0 last:pb-0">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1">
+            <h3 className="text-step-1 font-medium">{label}</h3>
+            <IntegrationHelp api={api} />
+          </div>
+          <p className="mt-0.5 max-w-[52ch] text-step-1 text-muted-foreground">
+            {description}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <ServiceStatus entry={status} />
+          {actions}
+        </div>
+      </div>
+
+      {children}
+    </div>
+  );
+}
+
+function IntegrationKeysForm({ variant = "stacked" }: IntegrationKeysFormProps) {
   const { t } = useTranslation("common");
   const { user } = useAppSelector((state) => state.auth);
   const queryClient = useQueryClient();
@@ -124,6 +190,183 @@ function IntegrationKeysForm() {
     }
   };
 
+  if (variant === "register") {
+    return (
+      <div className="divide-y divide-border">
+        <RegisterService
+          label={t("settings.integrations.tmdb.label")}
+          description={t("settings.integrations.tmdb.description")}
+          api="tmdb"
+          status={status?.tmdb}
+          actions={
+            tmdbEditing ? undefined : (
+              <>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setEditing((prev) => ({ ...prev, tmdb: true }))}
+                >
+                  {t("settings.integrations.edit")}
+                </Button>
+                {status?.tmdb.source === "user" && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    disabled={isSaving}
+                    onClick={() => clearGroup({ tmdbApiKey: "" }, "tmdb")}
+                  >
+                    {t("settings.integrations.clear")}
+                  </Button>
+                )}
+              </>
+            )
+          }
+        >
+          {tmdbEditing && (
+            <div className="mt-3 max-w-xl space-y-3">
+              <Input
+                {...noAutofillProps}
+                name="tmdbApiKey"
+                aria-label={t("settings.integrations.tmdb.label")}
+                placeholder={t("settings.integrations.tmdb.placeholder")}
+                value={tmdbApiKey}
+                onChange={(event) => setTmdbApiKey(event.target.value)}
+              />
+              <p className="text-step-1 text-muted-foreground">
+                {t("settings.integrations.tmdb.hint")}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" size="sm" onClick={saveTmdb} disabled={isSaving}>
+                  {t("save")}
+                </Button>
+                {tmdbConfigured && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isSaving}
+                    onClick={() => {
+                      setTmdbApiKey("");
+                      setEditing((prev) => ({ ...prev, tmdb: false }));
+                    }}
+                  >
+                    {t("cancel")}
+                  </Button>
+                )}
+                {status?.tmdb.source === "user" && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    disabled={isSaving}
+                    onClick={() => clearGroup({ tmdbApiKey: "" }, "tmdb")}
+                  >
+                    {t("settings.integrations.clear")}
+                  </Button>
+                )}
+              </div>
+            </div>
+          )}
+        </RegisterService>
+
+        <RegisterService
+          label={t("settings.integrations.igdb.label")}
+          description={t("settings.integrations.igdb.description")}
+          api="igdb"
+          status={status?.igdb}
+          actions={
+            igdbEditing ? undefined : (
+              <>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setEditing((prev) => ({ ...prev, igdb: true }))}
+                >
+                  {t("settings.integrations.edit")}
+                </Button>
+                {status?.igdb.source === "user" && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    disabled={isSaving}
+                    onClick={() =>
+                      clearGroup({ igdbClientId: "", igdbClientSecret: "" }, "igdb")
+                    }
+                  >
+                    {t("settings.integrations.clear")}
+                  </Button>
+                )}
+              </>
+            )
+          }
+        >
+          {igdbEditing && (
+            <div className="mt-3 max-w-xl space-y-3">
+              <div className="grid gap-2 sm:grid-cols-2">
+                <Input
+                  {...noAutofillProps}
+                  name="igdbClientId"
+                  aria-label={t("settings.integrations.igdb.clientIdPlaceholder")}
+                  placeholder={t("settings.integrations.igdb.clientIdPlaceholder")}
+                  value={igdbClientId}
+                  onChange={(event) => setIgdbClientId(event.target.value)}
+                />
+                <Input
+                  {...noAutofillProps}
+                  name="igdbClientSecret"
+                  aria-label={t("settings.integrations.igdb.clientSecretPlaceholder")}
+                  placeholder={t("settings.integrations.igdb.clientSecretPlaceholder")}
+                  value={igdbClientSecret}
+                  onChange={(event) => setIgdbClientSecret(event.target.value)}
+                />
+              </div>
+              <p className="text-step-1 text-muted-foreground">
+                {t("settings.integrations.igdb.hint")}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" size="sm" onClick={saveIgdb} disabled={isSaving}>
+                  {t("save")}
+                </Button>
+                {igdbConfigured && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isSaving}
+                    onClick={() => {
+                      setIgdbClientId("");
+                      setIgdbClientSecret("");
+                      setEditing((prev) => ({ ...prev, igdb: false }));
+                    }}
+                  >
+                    {t("cancel")}
+                  </Button>
+                )}
+                {status?.igdb.source === "user" && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    disabled={isSaving}
+                    onClick={() =>
+                      clearGroup({ igdbClientId: "", igdbClientSecret: "" }, "igdb")
+                    }
+                  >
+                    {t("settings.integrations.clear")}
+                  </Button>
+                )}
+              </div>
+            </div>
+          )}
+        </RegisterService>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* TMDB */}
@@ -143,6 +386,7 @@ function IntegrationKeysForm() {
             <Input
               {...noAutofillProps}
               name="tmdbApiKey"
+              aria-label={t("settings.integrations.tmdb.label")}
               placeholder={t("settings.integrations.tmdb.placeholder")}
               value={tmdbApiKey}
               onChange={(event) => setTmdbApiKey(event.target.value)}
@@ -223,6 +467,7 @@ function IntegrationKeysForm() {
             <Input
               {...noAutofillProps}
               name="igdbClientId"
+              aria-label={t("settings.integrations.igdb.clientIdPlaceholder")}
               placeholder={t("settings.integrations.igdb.clientIdPlaceholder")}
               value={igdbClientId}
               onChange={(event) => setIgdbClientId(event.target.value)}
@@ -230,6 +475,7 @@ function IntegrationKeysForm() {
             <Input
               {...noAutofillProps}
               name="igdbClientSecret"
+              aria-label={t("settings.integrations.igdb.clientSecretPlaceholder")}
               placeholder={t("settings.integrations.igdb.clientSecretPlaceholder")}
               value={igdbClientSecret}
               onChange={(event) => setIgdbClientSecret(event.target.value)}

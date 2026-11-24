@@ -8,7 +8,7 @@ import { MediaStatusEnum, MediaTypeEnum } from "@/types/media"
  * place color carries type meaning, so there are no colored pills and no
  * badge soup competing with the artwork.
  */
-const typeRule: Record<MediaTypeEnum, string> = {
+export const typeRuleColor: Record<MediaTypeEnum, string> = {
   [MediaTypeEnum.MOVIES]: "bg-type-film",
   [MediaTypeEnum.ANIME]: "bg-type-anime",
   [MediaTypeEnum.SERIES]: "bg-type-series",
@@ -38,7 +38,7 @@ export const TypeMark = ({ type, tone = "plain", className }: TypeMarkProps) => 
           className
         )}
       >
-        <span aria-hidden="true" className={cn("size-1.5 rounded-full", typeRule[type])} />
+        <span aria-hidden="true" className={cn("size-1.5 rounded-full", typeRuleColor[type])} />
         {label}
       </span>
     )
@@ -46,7 +46,7 @@ export const TypeMark = ({ type, tone = "plain", className }: TypeMarkProps) => 
 
   return (
     <span className={cn("inline-flex items-center gap-2 text-step-1 text-muted-foreground", className)}>
-      <span aria-hidden="true" className={cn("h-0.5 w-5 rounded-full", typeRule[type])} />
+      <span aria-hidden="true" className={cn("h-0.5 w-5 rounded-full", typeRuleColor[type])} />
       {label}
     </span>
   )

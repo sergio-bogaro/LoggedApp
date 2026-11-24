@@ -583,7 +583,11 @@ function SuwayomiIntegration() {
                         setCategoryAction(category, value as SuwayomiAction)
                       }
                     >
-                      <SelectTrigger size="sm" className="w-44">
+                      <SelectTrigger
+                        size="sm"
+                        className="w-44"
+                        aria-label={category.name}
+                      >
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>

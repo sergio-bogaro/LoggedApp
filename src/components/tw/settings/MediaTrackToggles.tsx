@@ -1,5 +1,6 @@
-import { Book, BookOpen, Clapperboard, Film, Gamepad2, Music, Tv } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
+import { requiredKeyKeys, trackableMediaTypes } from "./trackableMedia";
 
 import { Switch } from "@/components/ui/switch";
 import { useMediaSourceAvailability } from "@/hooks/useMediaSourceAvailability";
@@ -10,22 +11,6 @@ import type { MediaTrackValues } from "@/utils/mediaTrack";
 type MediaTrackTogglesProps = {
   values: MediaTrackValues;
   onChange: (type: MediaTypeEnum, value: boolean) => void;
-};
-
-const trackableMediaTypes: Array<{ type: MediaTypeEnum; icon: typeof Film }> = [
-  { type: MediaTypeEnum.MOVIES, icon: Film },
-  { type: MediaTypeEnum.ANIME, icon: Tv },
-  { type: MediaTypeEnum.SERIES, icon: Clapperboard },
-  { type: MediaTypeEnum.MANGA, icon: BookOpen },
-  { type: MediaTypeEnum.BOOK, icon: Book },
-  { type: MediaTypeEnum.GAME, icon: Gamepad2 },
-  { type: MediaTypeEnum.MUSIC, icon: Music },
-];
-
-const requiredKeyKeys: Partial<Record<MediaTypeEnum, string>> = {
-  [MediaTypeEnum.MOVIES]: "settings.tracking.requiresTmdb",
-  [MediaTypeEnum.SERIES]: "settings.tracking.requiresTmdb",
-  [MediaTypeEnum.GAME]: "settings.tracking.requiresIgdb",
 };
 
 function MediaTrackToggles({ values, onChange }: MediaTrackTogglesProps) {

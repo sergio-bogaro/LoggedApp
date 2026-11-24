@@ -4,5 +4,14 @@
   "purple-light": "Roxo · Claro",
   "purple-dark": "Roxo · Escuro",
   "green-light": "Verde · Claro",
-  "green-dark": "Verde · Escuro"
+  "green-dark": "Verde · Escuro",
+  "mode": {
+    "light": "Claro",
+    "dark": "Escuro"
+  },
+  "palette": {
+    "default": "Papel",
+    "purple": "Roxo",
+    "green": "Verde"
+  }
 }

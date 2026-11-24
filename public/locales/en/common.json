@@ -31,33 +31,68 @@
   },
   "settings": {
     "title": "Settings",
+    "description": "Set how Logged looks and where your library comes from.",
     "loggedInAs": "Logged in as",
     "account": "Account",
     "logoutSuccess": "Logged out successfully",
+    "index": {
+      "label": "On this page",
+      "appearance": "Appearance",
+      "appearanceHint": "Theme, language and ratings",
+      "tracking": "Tracking",
+      "trackingHint": "Media types",
+      "keys": "Keys",
+      "keysHint": "TMDB and IGDB",
+      "sync": "Libraries",
+      "syncHint": "Providers and schedule"
+    },
     "appearance": {
-      "title": "Appearance and language"
+      "title": "Appearance and language",
+      "description": "Theme, language, and how ratings appear. Choices save as you make them.",
+      "example": "e.g. {{value}}",
+      "mode": "Mode",
+      "palette": "Palette",
+      "preview": {
+        "label": "Preview",
+        "headline": "A page from your library.",
+        "ratingLabel": "Rating",
+        "caption": "Paper, ink and signal, as they are now."
+      }
     },
     "tracking": {
       "title": "Media tracking",
-      "description": "Choose which media types you want to log",
+      "description": "Choose which media types you want to track",
+      "count": "{{tracked}} of {{total}} types",
       "requiresTmdb": "Requires a TMDB API key — set it in Integrations",
       "requiresIgdb": "Requires IGDB credentials — set them in Integrations"
+    },
+    "keys": {
+      "title": "Search keys",
+      "description": "TMDB and IGDB power movie, series and game search. Keys stay on the server and never reach the browser.",
+      "requiresTmdb": "Requires a TMDB key. Set it in Search keys.",
+      "requiresIgdb": "Requires IGDB credentials. Set them in Search keys."
+    },
+    "footer": {
+      "browser": "Appearance, language and rating live in this browser.",
+      "account": "Types, keys and sync live with your account."
     },
     "integrations": {
       "title": "Integrations",
       "description": "Your API keys are stored on the server and never exposed to the browser. Leave a field empty to keep the current value, or use Clear to remove it.",
       "status": {
         "user": "Set by you",
-        "instance": "Provided by the server",
+        "instance": "Server key",
         "none": "Not configured"
       },
       "tmdb": {
         "label": "TMDB API key",
+        "description": "Movies and series.",
         "placeholder": "Paste your TMDB API key",
         "hint": "Use the API Key (v3), not the Read Access Token."
       },
       "igdb": {
         "label": "IGDB credentials",
+        "description": "Games.",
         "clientIdPlaceholder": "Client ID",
         "clientSecretPlaceholder": "Client Secret",
         "hint": "Client ID and Client Secret come from the same Twitch application."

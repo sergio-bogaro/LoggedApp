@@ -4,5 +4,14 @@
   "purple-light": "Purple · Light",
   "purple-dark": "Purple · Dark",
   "green-light": "Green · Light",
-  "green-dark": "Green · Dark"
+  "green-dark": "Green · Dark",
+  "mode": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "palette": {
+    "default": "Paper",
+    "purple": "Purple",
+    "green": "Green"
+  }
 }
