@@ -25,7 +25,7 @@ const STATUS_ORDER = [
 
 const StatsSection = ({ title, children }: { title: string; children: ReactNode }) => {
   return (
-    <section className="space-y-5">
+    <section className="space-y-4">
       <SectionHeading>{title}</SectionHeading>
 
       <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">{children}</div>
@@ -76,7 +76,7 @@ export const MediaStats = ({ logs }: MediaStatsProps) => {
   ];
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <StatsHeadline
         label={t("stats.headline")}
         value={totalLogs}

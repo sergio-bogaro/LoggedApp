@@ -244,6 +244,7 @@
     "typePlaceholder": "Media type",
     "searchLabel": "Search",
     "searchPlaceholder": "Search by title",
+    "description": "Search by title across the sources you track.",
     "pageLabelMovies": "Search Movies (TMDB)",
     "pagePlaceholderMovies": "Type a movie name",
     "pageLabelDefault": "Search",
@@ -310,6 +311,7 @@
   },
   "home": {
     "title": "Logbook",
+    "description": "Your latest entries and statistics for the period.",
     "tabs": {
       "log": "Entries",
       "list": "Library",
@@ -338,6 +340,9 @@
     "empty": "No media found",
     "emptyWithType": "Start by adding {{mediaType}} to your library",
     "noDescription": "No description available.",
+    "description": "Every title in your library.",
+    "favoritesDescription": "Titles you marked as favorites.",
+    "backlogDescription": "Titles you want to get to next.",
     "favorites": "Favorites",
     "addFavorites": "Add items to your favorites",
     "backlog": "Backlog",
@@ -353,6 +358,16 @@
     "empty": "Nothing here yet",
     "emptyHint": "Log a title or adjust the type filter.",
     "noRecords": "No records",
+    "description": "Collections by status and curated picks from your library.",
+    "collectionDescriptions": {
+      "continue": "Titles in progress or that you are following.",
+      "in_progress": "Titles in progress.",
+      "following": "Titles you are following.",
+      "on_hold": "Titles on hold.",
+      "finished": "Finished titles.",
+      "dropped": "Dropped titles.",
+      "top_rated": "Titles rated 8 or higher."
+    },
     "collections": {
       "continue": "Continue",
       "topRated": "Top rated"

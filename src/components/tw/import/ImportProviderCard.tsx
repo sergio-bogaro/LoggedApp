@@ -23,7 +23,7 @@ export function ImportProviderCard({
       aria-pressed={selected}
       onClick={onSelect}
       className={cn(
-        "flex flex-col gap-2 rounded-lg border bg-card p-3 text-left transition-colors",
+        "flex flex-col gap-2 rounded-control border bg-card p-3 text-left transition-colors",
         "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
         selected ? "border-primary ring-1 ring-primary" : "border-border hover:bg-accent/50"
       )}

@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export const GridItemSkeleton = () => {
   return (
-    <div className="relative rounded overflow-hidden shadow-md">
+    <div className="relative rounded-control overflow-hidden shadow-xs">
       {/* Imagem */}
       <Skeleton className="w-full aspect-2/3" />
 

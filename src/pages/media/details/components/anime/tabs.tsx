@@ -44,12 +44,12 @@ function SimilarTab({ similarList }: { similarList: AnimeRecommendation[] }) {
         <Link
           to={`/media/anime/details/${anime.id}`}
           key={anime.id}
-          className="group flex flex-col gap-2 overflow-hidden rounded"
+          className="group flex flex-col gap-2 overflow-hidden rounded-control"
         >
           <ImageWithSkeleton
             src={anime.coverImage?.large ?? ""}
             alt={anime.title?.english || anime.title?.romaji || ""}
-            className="aspect-2/3 w-full rounded transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            className="aspect-2/3 w-full rounded-control transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
           <span className="line-clamp-2 text-step-1 font-medium transition-colors group-hover:text-primary">
             {anime.title?.english || anime.title?.romaji}
@@ -76,7 +76,7 @@ function CharactersTab({ characters }: { characters: CharacterNode[] }) {
           <ImageWithSkeleton
             src={char.image?.large ?? ""}
             alt={char.name.full}
-            className="aspect-2/3 w-full rounded"
+            className="aspect-2/3 w-full rounded-control"
           />
           <span className="text-step-0 font-medium text-center line-clamp-2">{char.name.full}</span>
         </div>

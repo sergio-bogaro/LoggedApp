@@ -24,7 +24,7 @@ const ListItem = ({ item, existingItem }: ListItemProps) => {
       <Link
         key={item.id}
         to={`/media/${item.type}/details/${item.id}`}
-        className="flex gap-3 rounded-lg border border-border p-3 pr-12 transition-colors hover:bg-accent/50 hover:shadow-md"
+        className="flex gap-3 rounded-control border border-border p-3 pr-12 transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
         <ImageWithSkeleton
           src={existingItem?.imagePath ? (mediaImageUrl(existingItem.imagePath) ?? "") : item.coverUrl}
@@ -34,7 +34,7 @@ const ListItem = ({ item, existingItem }: ListItemProps) => {
 
         <div className="flex w-full min-w-0 flex-col gap-4">
           <div>
-            <h3 className="font-semibold">
+            <h3 className="font-medium">
               {item.title}
             </h3>
 

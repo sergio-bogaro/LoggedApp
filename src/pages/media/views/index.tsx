@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DataExhibition } from "@/components/tw/generic/dataExhibition";
-import { PageHeader } from "@/components/tw/generic/PageHeader";
+import { PageShell } from "@/components/tw/generic/PageShell";
 import { SectionHeading } from "@/components/tw/generic/SectionHeading";
 import CollectionCard from "@/components/tw/media/CollectionCard";
 import MediaTypeFilter from "@/components/tw/media/MediaTypeFilter";
@@ -14,9 +14,9 @@ import { setBreadcrumbs } from "@/store/settings/slice";
 import { collectionSections, filterByCollection, getCollection, MediaCollection } from "@/utils/mediaCollections";
 
 const ViewsHubSkeleton = () => (
-  <div className="space-y-10" aria-hidden="true">
+  <div className="space-y-8" aria-hidden="true">
     {collectionSections.map((section) => (
-      <div key={section.titleKey} className="space-y-5">
+      <div key={section.titleKey} className="space-y-4">
         <div className="border-b border-border pb-2">
           <Skeleton className="h-7 w-48" />
         </div>
@@ -66,9 +66,7 @@ const ViewsHubPage = () => {
   );
 
   return (
-    <div className="w-full h-full space-y-8">
-      <PageHeader title={t("views.title")} />
-
+    <PageShell title={t("views.title")} description={t("views.description")}>
       <div className="space-y-2">
         <p className="text-step-1 text-muted-foreground">{t("views.filterLabel")}</p>
         <MediaTypeFilter
@@ -85,9 +83,9 @@ const ViewsHubPage = () => {
         errorMessage={`${t("errorLoading", { ns: "common" })} ${error?.message ?? ""}`}
         skeleton={<ViewsHubSkeleton />}
       >
-        <div className="space-y-10">
+        <div className="space-y-8">
           {sections.map((section) => (
-            <section key={section.titleKey} className="space-y-5">
+            <section key={section.titleKey} className="space-y-4">
               <SectionHeading>{t(section.titleKey)}</SectionHeading>
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -105,7 +103,7 @@ const ViewsHubPage = () => {
           ))}
         </div>
       </DataExhibition>
-    </div>
+    </PageShell>
   );
 };
 

@@ -20,8 +20,10 @@ function InternalLayout() {
             <Header />
           </header>
 
-          <div className="flex flex-1 flex-col gap-4 p-4">
-            <Outlet />
+          <div className="flex min-w-0 flex-1 flex-col gap-4 p-4">
+            <div className="w-full max-w-[96rem] flex-1">
+              <Outlet />
+            </div>
           </div>
         </SidebarInset>
       </SidebarProvider>

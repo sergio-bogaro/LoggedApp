@@ -28,7 +28,7 @@ function MediaTrackToggles({ values, onChange }: MediaTrackTogglesProps) {
             key={type}
             onClick={() => available && onChange(type, !values[type])}
             className={cn(
-              "flex items-center justify-between gap-3 rounded-md border px-3 py-2",
+              "flex items-center justify-between gap-3 rounded-control border px-3 py-2",
               available ? "cursor-pointer" : "cursor-not-allowed opacity-45"
             )}
           >

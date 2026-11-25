@@ -17,6 +17,12 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
+      toastOptions={{
+        classNames: {
+          actionButton: "bg-primary! text-primary-foreground! hover:bg-primary/90!",
+          cancelButton: "bg-muted! text-foreground! hover:bg-muted/80!",
+        },
+      }}
       icons={{
         success: <CircleCheckIcon className="size-5" />,
         info: <InfoIcon className="size-5" />,

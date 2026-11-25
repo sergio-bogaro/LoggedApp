@@ -1,3 +1,39 @@
+# App shell
+
+The interface has four page families. They share the tokens in `src/index.css`; they differ only in width, title scale and rhythm.
+
+| Family | Screens | Width | Title | Rhythm |
+| --- | --- | --- | --- | --- |
+| Data | home, list, logs, favorites, backlog, views, collection, import, search | 96 rem, 16 px gutter | `PageHeader`, `step-5` | header to content 24 px; blocks 24 px; sections 32 px |
+| Document | settings | 96 rem | `step-5` | the colophon below |
+| Detail | media details | 1100 px, centred | hero `step-6` | internal |
+| Entry | welcome, login, register, onboarding, 404 | 448 px centred | `step-5` | `EntryCard` |
+
+## Data pages
+
+- One `PageShell`: `PageHeader`, then a 24 px gap and a 24 px stack. Pages do not add their own `p-*`, `mt-*` or `space-y-*` at the root.
+- The layout owns the 96 rem cap and the 16 px gutter. Settings repeats the cap for self-containment.
+- Tabs own their rhythm: `gap-6` between the list, the toolbar and the panel. Panels do not add `mt-*`.
+- A toolbar is a plain `flex flex-wrap items-end gap-3`; no special background, blur or border.
+- The details page is the only data screen without a `PageHeader`; its hero title is `step-6` and its reading column is 1100 px, centred.
+
+## Surfaces
+
+- Posters are the one artwork surface: `rounded-control`, `shadow-xs` at rest, `shadow-md` on hover, `font-medium` titles. `GridItem`, `LogCard` and the backlog/favorites grids share `posterStyles.ts`; the skeleton uses the same radius and elevation.
+- List rows use a hairline and a hover accent, never a shadow.
+- Structural sections use hairlines and rhythm, not cards. Settings is the reference for this.
+- Controls use `rounded-control`; floating planes use `rounded-lg`.
+
+## Type and controls
+
+- Page title: `step-5` (28 px) for data, document and entry screens; `step-6` (34 px) for a detail hero. Section heading: `SectionHeading` (`step-4` plus hairline).
+- Every page header may carry a one-line description at `step-1`, capped at 70 ch. Settings keeps its own document description.
+- UI text: `step-1` (14 px). Small print: `step-0` (12 px). Inputs stay at `step-2` (16 px) to avoid iOS zoom.
+- Focus is one ring: 3 px at `ring-ring/50`. Buttons, fields, tabs and menu items share it.
+- `font-medium` is the default emphasis. `font-semibold` is reserved for a real hierarchy (sheet title, star value), and the logo keeps its bold mark.
+
+---
+
 # Settings: the colophon
 
 ## Idea

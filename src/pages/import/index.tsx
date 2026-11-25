@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 
-import { PageHeader } from "@/components/tw/generic/PageHeader";
+import { PageShell } from "@/components/tw/generic/PageShell";
 import ImportManager from "@/components/tw/import/ImportManager";
 import { UnifiedReviewInbox } from "@/components/tw/import/UnifiedReviewInbox";
 import { Button } from "@/components/ui/button";
@@ -42,8 +42,7 @@ function ImportPage() {
   }, [dispatch, t]);
 
   return (
-    <div className="w-full space-y-4">
-      <PageHeader title={t("page.title")} description={t("page.description")} />
+    <PageShell title={t("page.title")} description={t("page.description")}>
 
       {tab === "manual" && reviewTotal > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-primary/30 bg-primary/5 p-3">
@@ -73,15 +72,15 @@ function ImportPage() {
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="manual" className="mt-4">
+        <TabsContent value="manual">
           <ImportManager />
         </TabsContent>
 
-        <TabsContent value="auto" className="mt-4">
+        <TabsContent value="auto">
           <UnifiedReviewInbox provider={provider} />
         </TabsContent>
       </Tabs>
-    </div>
+    </PageShell>
   );
 }
 

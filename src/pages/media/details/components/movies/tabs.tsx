@@ -188,11 +188,11 @@ function TrailersTab({ videos }: { videos: TMDBVideo[] }) {
           rel="noopener noreferrer"
           className="group flex flex-col gap-2"
         >
-          <div className="relative overflow-hidden rounded">
+          <div className="relative overflow-hidden rounded-control">
             <ImageWithSkeleton
               src={`https://img.youtube.com/vi/${video.key}/hqdefault.jpg`}
               alt={video.name}
-              className="aspect-video w-full rounded transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+              className="aspect-video w-full rounded-control transition-transform duration-300 ease-out group-hover:scale-[1.03]"
             />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center">
@@ -219,11 +219,11 @@ function SimilarTab({ similarList }: { similarList: MovieSummary[] }) {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
       {similarList.map(movie => (
-        <Link to={`/media/movies/details/${movie.id}`} key={movie.id} className="group block overflow-hidden rounded">
+        <Link to={`/media/movies/details/${movie.id}`} key={movie.id} className="group block overflow-hidden rounded-control">
           <ImageWithSkeleton
             src={tmdbPosterUrl(movie.poster_path)}
             alt={movie.title}
-            className="aspect-2/3 w-full rounded transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            className="aspect-2/3 w-full rounded-control transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
         </Link>
       ))}

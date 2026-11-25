@@ -176,11 +176,11 @@ function TrailersTab({ videos }: { videos: TMDBVideo[] }) {
           rel="noopener noreferrer"
           className="group flex flex-col gap-2"
         >
-          <div className="relative overflow-hidden rounded">
+          <div className="relative overflow-hidden rounded-control">
             <ImageWithSkeleton
               src={`https://img.youtube.com/vi/${video.key}/hqdefault.jpg`}
               alt={video.name}
-              className="aspect-video w-full rounded transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+              className="aspect-video w-full rounded-control transition-transform duration-300 ease-out group-hover:scale-[1.03]"
             />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center">
@@ -215,7 +215,7 @@ function SeasonsTab({ seasons }: { seasons: TMDBTvSeason[] }) {
             <ImageWithSkeleton
               src={tmdbPosterUrl(season.poster_path)}
               alt={season.name}
-              className="aspect-2/3 w-full rounded"
+              className="aspect-2/3 w-full rounded-control"
             />
           )}
 
@@ -249,11 +249,11 @@ function SeriesSimilarTab({ similarList }: { similarList: TMDBTvSummary[] }) {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
       {similarList.map((series) => (
-        <Link to={`/media/series/details/${series.id}`} key={series.id} className="group flex flex-col gap-2 overflow-hidden rounded">
+        <Link to={`/media/series/details/${series.id}`} key={series.id} className="group flex flex-col gap-2 overflow-hidden rounded-control">
           <ImageWithSkeleton
             src={tmdbPosterUrl(series.poster_path)}
             alt={series.name}
-            className="aspect-2/3 w-full rounded transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            className="aspect-2/3 w-full rounded-control transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
           <span className="line-clamp-2 text-step-1 font-medium transition-colors group-hover:text-primary">
             {series.name}

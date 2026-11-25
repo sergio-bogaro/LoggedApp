@@ -7,6 +7,7 @@ import { StatusMark, TypeMark } from "../generic/badges";
 import { RatingDisplay } from "./ratingDisplay";
 
 import { ImageWithSkeleton } from "@/components/tw/generic/imageSkeleton";
+import { posterCardClassName } from "@/components/tw/media/posterStyles";
 import { cn } from "@/lib/utils";
 import { mediaImageUrl, MediaLogWithMedia } from "@/querries/media/logged";
 import { formatShortDay } from "@/utils/date";
@@ -38,7 +39,7 @@ export const LogCard = ({ log, onOpenDetails }: LogCardProps) => {
     <div className="relative group">
       <Link
         to={`/media/${media.type}/details/${media.externalId}`}
-        className="relative block overflow-hidden rounded shadow-md transition-shadow hover:shadow-lg"
+        className={posterCardClassName}
       >
         <ImageWithSkeleton
           src={cover ?? undefined}
@@ -51,7 +52,7 @@ export const LogCard = ({ log, onOpenDetails }: LogCardProps) => {
         </div>
 
         <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/50 to-transparent p-3">
-          <h3 className="line-clamp-2 text-step-1 font-semibold text-white">{media.title}</h3>
+          <h3 className="line-clamp-2 text-step-1 font-medium text-white">{media.title}</h3>
 
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-step-0 text-white/70">
             {log.status && <StatusMark status={log.status} tone="overlay" />}

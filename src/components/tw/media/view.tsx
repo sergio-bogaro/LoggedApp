@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { GridItem } from "./grid";
 import ListItem from "./list";
 
+import { EmptyState } from "@/components/tw/generic/EmptyState";
 import { POSTER_GRID_WIDE } from "@/components/tw/media/gridSkeleton";
 import { cn } from "@/lib/utils";
 import { getExistingMedia } from "@/querries/media/existingMedias";
@@ -56,34 +57,34 @@ const MediaView = ({ isLoading, error, mediaData, existingMedia, emptyTitle, emp
 
   if (error) {
     return (
-      <div className="p-4">
-        <p className="font-semibold">{t("searchView.errorTitle", { ns: "media" })}</p>
-        <p className="mt-1 text-step-1">{error.message}</p>
+      <div>
+        <p className="font-medium">{t("searchView.errorTitle", { ns: "media" })}</p>
+        <p className="mt-1 text-step-1 text-muted-foreground">{error.message}</p>
       </div>
     )
   }
 
   if (mediaData === undefined) {
     return (
-      <div className="p-4">
-        <p className="text-step-3 font-semibold">{t("searchView.startTitle", { ns: "media" })}</p>
-        <p className="mt-1 text-step-1">{t("searchView.startDescription", { ns: "media" })}</p>
+      <div>
+        <p className="text-step-3 font-medium">{t("searchView.startTitle", { ns: "media" })}</p>
+        <p className="mt-1 text-step-1 text-muted-foreground">{t("searchView.startDescription", { ns: "media" })}</p>
       </div>
     )
   }
 
   if (mediaData.length === 0) {
     return (
-      <div className="p-4 flex flex-col items-center">
-        <p className="mt-4 text-step-3 font-semibold">{emptyTitle ?? t("searchView.noResultsTitle", { ns: "media" })}</p>
-        <p className="mt-2 text-step-1 text-muted-foreground max-w-prose text-center">{emptyDescription ?? t("searchView.noResultsDescription", { ns: "media" })}</p>
-      </div>
+      <EmptyState
+        title={emptyTitle ?? t("searchView.noResultsTitle", { ns: "media" })}
+        description={emptyDescription ?? t("searchView.noResultsDescription", { ns: "media" })}
+      />
     )
   }
 
   return (
     <div className={cn(
-      "gap-4 mt-2 transition-all duration-300 ease-in-out",
+      "gap-4 transition-all duration-300 ease-in-out",
       switching ? "opacity-80 translate-y-0.5" : "opacity-100 translate-0",
       viewMode === "list" ? "flex flex-col gap-4" : POSTER_GRID_WIDE
     )} >

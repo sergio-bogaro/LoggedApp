@@ -5,7 +5,7 @@ import { useParams } from "react-router";
 import { StatsHeadline } from "@/components/tw/charts/StatsHeadline";
 import { DataExhibition } from "@/components/tw/generic/dataExhibition";
 import { EmptyState } from "@/components/tw/generic/EmptyState";
-import { PageHeader } from "@/components/tw/generic/PageHeader";
+import { PageShell } from "@/components/tw/generic/PageShell";
 import { SectionHeading } from "@/components/tw/generic/SectionHeading";
 import { ViewModeToggle } from "@/components/tw/generic/ViewModeToggle";
 import { LogStreamSkeleton } from "@/components/tw/log/LogStreamSkeleton";
@@ -115,9 +115,7 @@ const MediaCollectionPage = () => {
   const handleViewModeChange = (mode: ViewMode) => dispatch(setLibraryViewMode(mode));
 
   return (
-    <div className="w-full h-full space-y-6">
-      <PageHeader title={t(collection.titleKey)} />
-
+    <PageShell title={t(collection.titleKey)} description={t(collection.descriptionKey)}>
       <StatsHeadline label={t("views.totalLabel")} value={collectionItems.length} index={index} indexPlacement="inline" />
 
       <div className="space-y-2">
@@ -161,7 +159,7 @@ const MediaCollectionPage = () => {
                     ))}
                   </ul>
                 ) : (
-                  <ul className="mt-2">
+                  <ul className="mt-4">
                     {group.map((media) => (
                       <li key={media.id}>
                         <RegisterRow
@@ -179,7 +177,7 @@ const MediaCollectionPage = () => {
           </div>
         )}
       </DataExhibition>
-    </div>
+    </PageShell>
   );
 };
 

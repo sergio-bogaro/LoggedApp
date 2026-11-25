@@ -244,6 +244,7 @@
     "typePlaceholder": "Tipo de mídia",
     "searchLabel": "Buscar",
     "searchPlaceholder": "Busque por título",
+    "description": "Busque por título nas fontes que você acompanha.",
     "pageLabelMovies": "Buscar filmes (TMDB)",
     "pagePlaceholderMovies": "Digite o nome de um filme",
     "pageLabelDefault": "Buscar",
@@ -310,6 +311,7 @@
   },
   "home": {
     "title": "Registro",
+    "description": "Seus registros mais recentes e as estatísticas do período.",
     "tabs": {
       "log": "Registros",
       "list": "Biblioteca",
@@ -338,6 +340,9 @@
     "empty": "Nenhuma mídia encontrada",
     "emptyWithType": "Comece adicionando {{mediaType}} à sua biblioteca",
     "noDescription": "Nenhuma descrição disponível.",
+    "description": "Todos os títulos da sua biblioteca.",
+    "favoritesDescription": "Títulos que você marcou como favoritos.",
+    "backlogDescription": "Títulos que você quer consumir depois.",
     "favorites" : "Favoritos",
     "addFavorites": "Adicione itens aos seus favoritos",
     "backlog": "Backlog",
@@ -353,6 +358,16 @@
     "empty": "Nada por aqui ainda",
     "emptyHint": "Registre um título ou ajuste o filtro de tipos.",
     "noRecords": "Sem registros",
+    "description": "Coleções por status e curadoria da sua biblioteca.",
+    "collectionDescriptions": {
+      "continue": "Títulos em andamento ou que você está seguindo.",
+      "in_progress": "Títulos em andamento.",
+      "following": "Títulos que você está seguindo.",
+      "on_hold": "Títulos em espera.",
+      "finished": "Títulos finalizados.",
+      "dropped": "Títulos abandonados.",
+      "top_rated": "Títulos com nota 8 ou mais."
+    },
     "collections": {
       "continue": "Continuar",
       "topRated": "Melhores avaliados"

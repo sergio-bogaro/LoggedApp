@@ -148,7 +148,7 @@ function ProviderRow({
       aria-haspopup="dialog"
       className={cn(
         "group flex w-full flex-col gap-3 py-4 text-left transition-colors",
-        "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
+        "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
         "hover:bg-accent/30 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
       )}
     >
@@ -1074,7 +1074,7 @@ export function LibrarySyncIntegrations() {
 
                 {current.statusMapping !== false && (
                   <details className="group border-t border-border pt-3">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-control py-1 text-step-1 font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 [&::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-control py-1 text-step-1 font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
                       <span>{t("mappings.title")}</span>
                       <ChevronRight
                         aria-hidden="true"

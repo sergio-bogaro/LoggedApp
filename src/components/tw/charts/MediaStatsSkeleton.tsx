@@ -5,7 +5,7 @@ const SECTION_COUNT = 3;
 
 export const MediaStatsSkeleton = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       {/* Headline + typographic index */}
       <div className="border-t border-border pt-5">
         <Skeleton className="h-4 w-20" />
@@ -24,7 +24,7 @@ export const MediaStatsSkeleton = () => {
 
       {/* Sections of charts */}
       {Array.from({ length: SECTION_COUNT }).map((_, section) => (
-        <div key={section} className="space-y-5">
+        <div key={section} className="space-y-4">
           <div className="border-b border-border pb-2">
             <Skeleton className="h-6 w-48" />
           </div>

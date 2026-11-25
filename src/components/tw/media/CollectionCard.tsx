@@ -38,7 +38,7 @@ const CollectionCard = ({ title, count, previews, to }: CollectionCardProps) => 
           {shown.map((media) => (
             <div
               key={`${media.externalId}:${media.type}`}
-              className="w-14 shrink-0 overflow-hidden rounded"
+              className="w-14 shrink-0 overflow-hidden rounded-control"
             >
               <ImageWithSkeleton
                 src={media.imagePath ? (mediaImageUrl(media.imagePath) ?? "") : (media.coverUrl ?? "")}
@@ -49,7 +49,7 @@ const CollectionCard = ({ title, count, previews, to }: CollectionCardProps) => 
           ))}
         </div>
       ) : (
-        <div className="flex h-20 items-center justify-center rounded border border-dashed border-border text-step-0 text-muted-foreground">
+        <div className="flex h-20 items-center justify-center rounded-control border border-dashed border-border text-step-0 text-muted-foreground">
           {t("views.empty")}
         </div>
       )}

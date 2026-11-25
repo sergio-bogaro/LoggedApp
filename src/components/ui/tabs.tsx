@@ -7,7 +7,7 @@ function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
-      className={cn("flex flex-col gap-4", className)}
+      className={cn("flex flex-col gap-6", className)}
       {...props}
     />
   )
@@ -49,7 +49,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
         "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap",
         "rounded-control px-0.5 pt-1 pb-3 text-step-1 font-medium",
         "text-muted-foreground transition-colors hover:text-foreground",
-        "outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
+        "outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
         "disabled:pointer-events-none disabled:opacity-50",
         "data-[state=active]:text-foreground",
         "after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-[2px] after:rounded-full after:bg-transparent",

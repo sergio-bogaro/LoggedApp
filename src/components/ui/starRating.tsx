@@ -88,7 +88,7 @@ function StarsBase({ value, onChange, mode, id, ariaLabel }: StarsBaseProps) {
       onKeyDown={handleKeyDown}
       onMouseLeave={() => setHovered(null)}
       onBlur={() => setHovered(null)}
-      className="flex items-center gap-0.5 rounded-control outline-none focus-visible:ring-[3px] focus-visible:ring-ring/25"
+      className="flex items-center gap-0.5 rounded-control outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
       {Array.from({ length: max }, (_, i) => {
         const starIndex = i + 1

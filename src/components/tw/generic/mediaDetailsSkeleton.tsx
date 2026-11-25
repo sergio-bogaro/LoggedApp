@@ -15,7 +15,7 @@ export const MediaDetailsSkeleton = () => {
       role="status"
       aria-busy="true"
       aria-label={t("a11y.loading")}
-      className="mx-auto max-w-[1100px] p-4 sm:p-8"
+      className="mx-auto w-full max-w-[1100px] pb-8"
     >
       <div className="flex flex-col gap-6 md:flex-row md:gap-10" aria-hidden="true">
         {/* Poster + record */}

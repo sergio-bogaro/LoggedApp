@@ -118,7 +118,7 @@ export function SettingsIndex({
                 className={cn(
                   "group relative flex min-h-11 items-center gap-2 whitespace-nowrap rounded-control px-3 py-2 text-step-1 transition-colors",
                   "after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:content-['']",
-                  "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
+                  "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
                   isActive
                     ? "bg-accent text-foreground after:scale-x-100"
                     : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"

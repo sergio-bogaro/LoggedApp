@@ -162,7 +162,7 @@ function MediaDetailsPage() {
         skeleton={<MediaDetailsSkeleton />}
       >
         {data && formatedData && (
-          <div className="mx-auto max-w-[1100px] p-4 sm:p-8">
+          <div className="mx-auto w-full max-w-[1100px] pb-8">
             <div className="flex flex-col gap-6 md:flex-row md:gap-10">
               {/* Poster and the app's own record share the left column. */}
               <div className="w-full shrink-0 space-y-4 sm:mx-auto sm:max-w-[360px] md:mx-0 md:max-w-none md:w-72 lg:w-80">

@@ -47,7 +47,7 @@ export function AppSidebar() {
              L
           </div>
 
-          <SidebarGroupLabel className="font-semibold">
+          <SidebarGroupLabel className="font-medium">
             <span className="text-step-2">{t("branding.sidebarName", { ns: "common" })}</span>
           </SidebarGroupLabel>
         </div>

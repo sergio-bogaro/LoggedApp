@@ -188,7 +188,7 @@ export function ChangeImageDialog({ existingMedia, mediaData, mediaType, formate
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="upload" className="mt-3">
+            <TabsContent value="upload">
               <div className="flex flex-col w-full gap-2">
                 <Button
                   disabled={isPending}
@@ -209,7 +209,7 @@ export function ChangeImageDialog({ existingMedia, mediaData, mediaType, formate
               </div>
             </TabsContent>
 
-            <TabsContent value="browse" className="mt-3">
+            <TabsContent value="browse">
               <div className="flex flex-col w-full gap-3">
                 {isLoadingAlternatives ? (
                   <div className="flex flex-col items-center gap-2 py-6 text-muted-foreground">

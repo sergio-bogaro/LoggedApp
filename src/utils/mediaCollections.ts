@@ -5,6 +5,8 @@ export type MediaCollection = {
   key: string;
   /** i18n key in the `media` namespace. */
   titleKey: string;
+  /** i18n key in the `media` namespace. */
+  descriptionKey: string;
   statuses?: MediaStatusEnum[];
   minRating?: number;
 };
@@ -13,36 +15,43 @@ export const mediaCollections: MediaCollection[] = [
   {
     key: "continue",
     titleKey: "views.collections.continue",
+    descriptionKey: "views.collectionDescriptions.continue",
     statuses: [MediaStatusEnum.IN_PROGRESS, MediaStatusEnum.FOLLOWING],
   },
   {
     key: "in_progress",
     titleKey: "status.in_progress",
+    descriptionKey: "views.collectionDescriptions.in_progress",
     statuses: [MediaStatusEnum.IN_PROGRESS],
   },
   {
     key: "following",
     titleKey: "status.following",
+    descriptionKey: "views.collectionDescriptions.following",
     statuses: [MediaStatusEnum.FOLLOWING],
   },
   {
     key: "on_hold",
     titleKey: "status.on_hold",
+    descriptionKey: "views.collectionDescriptions.on_hold",
     statuses: [MediaStatusEnum.ON_HOLD],
   },
   {
     key: "finished",
     titleKey: "status.finished",
+    descriptionKey: "views.collectionDescriptions.finished",
     statuses: [MediaStatusEnum.FINISHED],
   },
   {
     key: "dropped",
     titleKey: "status.dropped",
+    descriptionKey: "views.collectionDescriptions.dropped",
     statuses: [MediaStatusEnum.DROPPED],
   },
   {
     key: "top_rated",
     titleKey: "views.collections.topRated",
+    descriptionKey: "views.collectionDescriptions.top_rated",
     minRating: 8,
   },
 ];

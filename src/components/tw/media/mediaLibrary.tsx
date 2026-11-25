@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { EmptyState } from "@/components/tw/generic/EmptyState";
+import { SectionHeading } from "@/components/tw/generic/SectionHeading";
 import { GridItem } from "@/components/tw/media/grid";
 import { POSTER_GRID_WIDE } from "@/components/tw/media/gridSkeleton";
 import { Button } from "@/components/ui/button";
@@ -62,32 +63,33 @@ export const MediaLibrary = ({ data, recentlyLoggedData, mediaType }: MediaLibra
   ];
 
   return (
-    <div className="md:px-12 mt-4 space-y-8">
+    <div className="space-y-8">
       {sections.map((section) => (
         <div key={section.key}>
           <Carousel>
-            <div className="flex items-center justify-between mb-2">
-              <h2 className="px-1 font-serif text-step-4 font-medium">
-                {t(section.titleKey)}
-              </h2>
-              {section.viewAllLink && section.items.length > 0 && (
-                <div className="flex flex-col items-center gap-1">
-                  <Button variant="ghost" size="sm" asChild>
-                    <Link to={section.viewAllLink}>
-                      {t("sections.viewAll")}
-                    </Link>
-                  </Button>
-                  <div className="hidden md:flex gap-2">
-                    <CarouselPrevious />
-                    <CarouselNext />
-                  </div>
-                </div>
-              )}
-            </div>
+            <SectionHeading
+              actions={
+                section.viewAllLink && section.items.length > 0 ? (
+                  <>
+                    <Button variant="ghost" size="sm" asChild>
+                      <Link to={section.viewAllLink}>
+                        {t("sections.viewAll")}
+                      </Link>
+                    </Button>
+                    <div className="hidden md:flex gap-2">
+                      <CarouselPrevious />
+                      <CarouselNext />
+                    </div>
+                  </>
+                ) : undefined
+              }
+            >
+              {t(section.titleKey)}
+            </SectionHeading>
 
-            <span className="px-1 text-step-1 text-muted-foreground">
+            <p className="mt-2 text-step-1 text-muted-foreground">
               {t(section.description)}
-            </span>
+            </p>
 
             {section.items.length > 0 ? (
               <CarouselContent>
@@ -115,25 +117,22 @@ export const MediaLibrary = ({ data, recentlyLoggedData, mediaType }: MediaLibra
                 })}
               </CarouselContent>
             ) : (
-              <EmptyState
-                title={t("sections.noData")}
-                className="mt-4 min-h-72 px-1"
-                titleClassName="text-step-1"
-              />
+              <EmptyState title={t("sections.noData")} className="mt-4 min-h-40 py-6" />
             )}
           </Carousel>
         </div>
       ))}
 
       <section>
-        <div className="mb-2 flex items-baseline justify-between gap-2 px-1">
-          <h2 className="font-serif text-step-4 font-medium">
-            {t("sections.allMedia")}
-          </h2>
-          <span className="text-step-1 text-muted-foreground tabular-nums">
-            {data?.length ?? 0}
-          </span>
-        </div>
+        <SectionHeading
+          actions={
+            <span className="text-step-1 text-muted-foreground tabular-nums">
+              {data?.length ?? 0}
+            </span>
+          }
+        >
+          {t("sections.allMedia")}
+        </SectionHeading>
 
         {(data?.length ?? 0) > 0 ? (
           <div className={POSTER_GRID_WIDE}>
@@ -157,11 +156,7 @@ export const MediaLibrary = ({ data, recentlyLoggedData, mediaType }: MediaLibra
             })}
           </div>
         ) : (
-          <EmptyState
-            title={t("sections.noData")}
-            className="mt-4 min-h-72 px-1"
-            titleClassName="text-step-1"
-          />
+          <EmptyState title={t("sections.noData")} className="mt-4 min-h-72" />
         )}
       </section>
     </div>

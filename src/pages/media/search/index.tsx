@@ -6,7 +6,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Navigate, useSearchParams } from "react-router";
 
-import { PageHeader } from "@/components/tw/generic/PageHeader";
+import { PageShell } from "@/components/tw/generic/PageShell";
 import { ViewModeToggle } from "@/components/tw/generic/ViewModeToggle";
 import MediaView from "@/components/tw/media/view";
 import { Button } from "@/components/ui/button";
@@ -141,45 +141,40 @@ function MediaSearchPage() {
   }
 
   return (
-    <div className="p-4">
-      <PageHeader title={t("navigation.search", { ns: "common" })} />
+    <PageShell title={t("navigation.search", { ns: "common" })} description={t("searchForm.description")}>
+      <Form {...form}>
+        <form className="flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={handleSubmit(onSubmit)}>
+          <Select
+            options={trackedOptions}
+            name="mediaType"
+            control={control}
+            placeholder={t("searchForm.typePlaceholder")}
+            label={t("searchForm.typeLabel")}
+            width={140}
+          />
 
-      <div className="backdrop-blur-sm border-b mb-4">
-        <Form {...form}>
-          <form className='w-full flex flex-col gap-2 pb-3 sm:flex-row sm:items-end sm:gap-1' onSubmit={handleSubmit(onSubmit)}>
-            <div className="flex gap-1 items-end">
-              <Select
-                options={trackedOptions}
-                name='mediaType'
-                control={control}
-                placeholder={t("searchForm.typePlaceholder")}
-                label={t("searchForm.typeLabel")}
-                width={140}
-              />
-              <ViewModeToggle
-                value={viewMode}
-                onChange={(mode) => dispatch(setViewMode(mode))}
-                className="self-end"
-              />
-            </div>
+          <div className="flex min-w-0 flex-1 items-end gap-2">
+            <Input
+              name="searchFilter"
+              control={control}
+              label={t("searchForm.searchLabel")}
+              placeholder={t("searchForm.searchPlaceholder")}
+            />
+            <Button className="shrink-0 self-end" aria-label={t("searchForm.searchLabel")}>
+              <Search aria-hidden="true" />
+            </Button>
+          </div>
 
-            <div className="flex gap-1 items-end flex-1">
-              <Input
-                name='searchFilter'
-                control={control}
-                label={t("searchForm.searchLabel")}
-                placeholder={t("searchForm.searchPlaceholder")}
-              />
-              <Button className="shrink-0 self-end">
-                <Search />
-              </Button>
-            </div>
-          </form>
-        </Form>
-      </div>
+          <ViewModeToggle
+            value={viewMode}
+            onChange={(mode) => dispatch(setViewMode(mode))}
+            className="self-start sm:self-end"
+          />
+        </form>
+      </Form>
 
       <MediaView error={error} isLoading={isFetching} mediaData={data} existingMedia={existingMedia} />
-    </div >
+    </PageShell>
   );
 }
 

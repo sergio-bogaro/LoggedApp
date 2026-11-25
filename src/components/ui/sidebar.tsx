@@ -397,10 +397,10 @@ function SidebarGroupLabel({ className, asChild = false, ...props }: React.Compo
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium",
+        "flex h-8 shrink-0 items-center rounded-control px-2 text-step-0 font-medium",
         "text-sidebar-foreground ring-sidebar-ring outline-hidden",
         "transition-[margin,opacity] duration-200 ease-linear",
-        "focus-visible:ring-2",
+        "focus-visible:ring-[3px]",
         "[&>svg]:size-4 [&>svg]:shrink-0",
         "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className
@@ -421,7 +421,7 @@ function SidebarGroupAction({ className, asChild = false, ...props }: React.Comp
         "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-md p-0",
         "text-sidebar-foreground ring-sidebar-ring outline-hidden",
         "transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-        "focus-visible:ring-2",
+        "focus-visible:ring-[3px]",
         "[&>svg]:size-4 [&>svg]:shrink-0",
         // Increases the hit area of the button on mobile.
         "after:absolute after:-inset-2 md:after:hidden",
@@ -438,7 +438,7 @@ function SidebarGroupContent({ className, ...props }: React.ComponentProps<"div"
     <div
       data-slot="sidebar-group-content"
       data-sidebar="group-content"
-      className={cn("w-full text-sm", className)}
+      className={cn("w-full text-step-1", className)}
       {...props}
     />
   )
@@ -467,10 +467,10 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva( [
-  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm",
+  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-control p-2 text-left text-step-1",
   "outline-hidden ring-sidebar-ring transition-[width,height,padding]",
   "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-  "focus-visible:ring-2",
+  "focus-visible:ring-[3px]",
   "active:bg-sidebar-accent active:text-sidebar-accent-foreground",
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   "data-[active=true]:bg-sidebar-primary/10 data-[active=true]:font-medium data-[active=true]:text-sidebar-primary",
@@ -486,9 +486,9 @@ const sidebarMenuButtonVariants = cva( [
           "bg-background shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
     },
     size: {
-      default: "h-8 text-sm",
-      sm: "h-7 text-xs",
-      lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
+      default: "h-8 text-step-1",
+      sm: "h-7 text-step-0",
+      lg: "h-12 text-step-1 group-data-[collapsible=icon]:p-0!",
     },
   },
   defaultVariants: {
@@ -568,7 +568,7 @@ function SidebarMenuAction({
         "text-sidebar-foreground ring-sidebar-ring outline-hidden",
         "transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         "peer-hover/menu-button:text-sidebar-accent-foreground",
-        "focus-visible:ring-2",
+        "focus-visible:ring-[3px]",
         "[&>svg]:size-4 [&>svg]:shrink-0",
         "after:absolute after:-inset-2 md:after:hidden",
         "peer-data-[size=sm]/menu-button:top-1",
@@ -591,7 +591,7 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"div">) 
       data-sidebar="menu-badge"
       className={cn(
         "absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1",
-        "text-xs font-medium tabular-nums text-sidebar-foreground pointer-events-none select-none",
+        "text-step-0 font-medium tabular-nums text-sidebar-foreground pointer-events-none select-none",
         "peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-accent-foreground",
         "peer-data-[size=sm]/menu-button:top-1",
         "peer-data-[size=default]/menu-button:top-1.5",
@@ -683,12 +683,12 @@ function SidebarMenuSubButton({
         "text-sidebar-foreground ring-sidebar-ring outline-hidden",
         "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         "active:bg-sidebar-accent active:text-sidebar-accent-foreground",
-        "focus-visible:ring-2",
+        "focus-visible:ring-[3px]",
         "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
         "[&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
         "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground",
-        size === "sm" && "text-xs",
-        size === "md" && "text-sm",
+        size === "sm" && "text-step-0",
+        size === "md" && "text-step-1",
         "group-data-[collapsible=icon]:hidden",
         className
       )}

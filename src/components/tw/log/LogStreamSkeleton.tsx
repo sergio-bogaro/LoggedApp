@@ -16,7 +16,7 @@ export const LogStreamSkeleton = () => {
             <Skeleton className="h-7 w-44" />
           </div>
 
-          <div className="mt-2">
+          <div className="mt-4">
             {Array.from({ length: ROWS_PER_GROUP }).map((_, row) => (
               <div key={row} className="flex items-center gap-4 py-3 pl-3 pr-12 sm:pr-28">
                 <Skeleton className="h-[72px] w-12 shrink-0 rounded-control" />

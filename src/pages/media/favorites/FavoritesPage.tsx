@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { ListItemSkeleton, ListItemsGrid } from "../listItems/ListItemsGrid";
 
 import { DataExhibition } from "@/components/tw/generic/dataExhibition";
-import { PageHeader } from "@/components/tw/generic/PageHeader";
+import { PageShell } from "@/components/tw/generic/PageShell";
 import { getFavorites, removeFromFavorites } from "@/querries/media/listItems";
 import { useAppSelector } from "@/store/auth/hooks";
 import { useAppDispatch } from "@/store/settings/hooks";
@@ -49,9 +49,7 @@ const FavoritesPage = () => {
   });
 
   return (
-    <div className="w-full h-full space-y-3">
-      <PageHeader title={t("list.favorites")} />
-
+    <PageShell title={t("list.favorites")} description={t("list.favoritesDescription")}>
       <DataExhibition isLoading={isFetching && !data} isFetching={isFetching} skeleton={<ListItemSkeleton />} isError={isError} errorMessage={`${t("errorLoading", { ns: "common" })} ${error?.message ?? ""}`}>
         <ListItemsGrid
           items={data}
@@ -61,7 +59,7 @@ const FavoritesPage = () => {
           isRemoving={remove.isPending}
         />
       </DataExhibition>
-    </div>
+    </PageShell>
   );
 };
 

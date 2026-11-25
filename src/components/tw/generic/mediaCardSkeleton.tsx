@@ -10,16 +10,16 @@ export const MediaCardSkeleton = () => {
   const { t } = useTranslation("common");
 
   return (
-    <div className="w-full mt-4" role="status" aria-busy="true" aria-label={t("a11y.loading")}>
+    <div className="w-full" role="status" aria-busy="true" aria-label={t("a11y.loading")}>
       {/* Sections skeleton (the tab bar stays mounted, so it is not faked here) */}
-      <div className="md:px-12 space-y-8" aria-hidden="true">
+      <div className="space-y-8" aria-hidden="true">
         {Array.from({ length: SECTION_COUNT }).map((_, sectionIdx) => (
           <div key={sectionIdx}>
             {/* Section title + view all/buttons cluster */}
             <div className="flex items-center justify-between mb-2">
               <Skeleton className="h-8 w-44" />
               <div className="flex flex-col items-center gap-1">
-                <Skeleton className="h-8 w-24 rounded-md" />
+                <Skeleton className="h-8 w-24 rounded-control" />
                 <div className="hidden md:flex gap-2">
                   <Skeleton className="size-8 rounded-full" />
                   <Skeleton className="size-8 rounded-full" />

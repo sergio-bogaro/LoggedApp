@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { MediaStats } from "@/components/tw/charts/MediaStats";
 import { MediaStatsSkeleton } from "@/components/tw/charts/MediaStatsSkeleton";
 import { DataExhibition } from "@/components/tw/generic/dataExhibition";
-import { PageHeader } from "@/components/tw/generic/PageHeader";
+import { PageShell } from "@/components/tw/generic/PageShell";
 import { ViewModeToggle } from "@/components/tw/generic/ViewModeToggle";
 import { LogStream } from "@/components/tw/log/LogStream";
 import { LogStreamSkeleton } from "@/components/tw/log/LogStreamSkeleton";
@@ -65,9 +65,7 @@ const MediaHomePage = () => {
   const isGrid = libraryViewMode === "grid";
 
   return (
-    <div className="w-full h-full">
-      <PageHeader title={t("home.title")} />
-
+    <PageShell title={t("home.title")} description={t("home.description")}>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           <TabsTrigger value="log">{t("home.tabs.log")}</TabsTrigger>
@@ -92,7 +90,7 @@ const MediaHomePage = () => {
           )}
         </div>
 
-        <TabsContent value="log" className="mt-6">
+        <TabsContent value="log">
           <DataExhibition
             isLoading={isLoading}
             isFetching={isFetching}
@@ -104,7 +102,7 @@ const MediaHomePage = () => {
           </DataExhibition>
         </TabsContent>
 
-        <TabsContent value="stats" className="mt-6">
+        <TabsContent value="stats">
           <DataExhibition
             isLoading={isLoading}
             isFetching={isFetching}
@@ -116,7 +114,7 @@ const MediaHomePage = () => {
           </DataExhibition>
         </TabsContent>
       </Tabs>
-    </div>
+    </PageShell>
   );
 };
 

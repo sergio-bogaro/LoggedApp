@@ -39,11 +39,11 @@ function ScreenshotsTab({ screenshots }: { screenshots: string[] }) {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {screenshots.map((url, i) => (
-        <a key={i} href={url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded">
+        <a key={i} href={url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-control">
           <ImageWithSkeleton
             src={url}
             alt={`Screenshot ${i + 1}`}
-            className="aspect-video w-full rounded transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            className="aspect-video w-full rounded-control transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
         </a>
       ))}
@@ -76,7 +76,7 @@ function VideosTab({ videos }: { videos: IgdbVideo[] }) {
     <div className="grid grid-cols-1 gap-4 py-4 sm:grid-cols-2">
       {videos.map((video) => (
         <div key={video.id} className="flex flex-col gap-1">
-          <div className="aspect-video w-full overflow-hidden rounded">
+          <div className="aspect-video w-full overflow-hidden rounded-control">
             <iframe
               src={`https://www.youtube.com/embed/${video.videoId}`}
               title={video.name}

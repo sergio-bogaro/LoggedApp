@@ -6,7 +6,7 @@ import { useNavigate, useParams } from "react-router";
 
 import { EmptyState } from "@/components/tw/generic/EmptyState";
 import { Loading } from "@/components/tw/generic/loading";
-import { PageHeader } from "@/components/tw/generic/PageHeader";
+import { PageShell } from "@/components/tw/generic/PageShell";
 import { GridItem } from "@/components/tw/media/grid";
 import { MediaGridSkeleton, POSTER_GRID_WIDE } from "@/components/tw/media/gridSkeleton";
 import { Button } from "@/components/ui/button";
@@ -90,22 +90,21 @@ const MediaLogsPage = () => {
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   return (
-    <div className="w-full h-full">
-      <PageHeader
-        title={title}
-        description={t("logs.description")}
-        leading={
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => navigate(-1)}
-            className="shrink-0"
-            aria-label={t("actions.back", { ns: "common" })}
-          >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-          </Button>
-        }
-      />
+    <PageShell
+      title={title}
+      description={t("logs.description")}
+      leading={
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => navigate(-1)}
+          className="shrink-0"
+          aria-label={t("actions.back", { ns: "common" })}
+        >
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+        </Button>
+      }
+    >
 
       {isLoading ? (
         <MediaGridSkeleton count={SKELETON_COUNT} className={`${POSTER_GRID_WIDE} min-h-72`} />
@@ -157,7 +156,7 @@ const MediaLogsPage = () => {
           )}
         </>
       )}
-    </div>
+    </PageShell>
   );
 };
 

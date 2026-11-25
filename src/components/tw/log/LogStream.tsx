@@ -72,7 +72,7 @@ export const LogStream = ({ logs, filtered = false, viewMode = "list" }: LogStre
                 ))}
               </ul>
             ) : (
-              <ul className="mt-2">
+              <ul className="mt-4">
                 {group.map((log) => (
                   <li key={log.id}>
                     <LogRow log={log} onOpenDetails={() => setSelectedLog(log)} />

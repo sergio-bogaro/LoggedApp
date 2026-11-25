@@ -6,7 +6,7 @@ import { useParams } from "react-router";
 import { MediaStats } from "@/components/tw/charts/MediaStats";
 import { DataExhibition } from "@/components/tw/generic/dataExhibition";
 import { MediaCardSkeleton } from "@/components/tw/generic/mediaCardSkeleton";
-import { PageHeader } from "@/components/tw/generic/PageHeader";
+import { PageShell } from "@/components/tw/generic/PageShell";
 import { MediaLibrary } from "@/components/tw/media/mediaLibrary";
 import { Select } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -101,11 +101,9 @@ const MediaListPage = () => {
   const errorMessageCombined = error?.message || errorRecent?.message || "";
 
   return (
-    <div className="w-full h-full space-y-3">
-      <PageHeader title={title || t("label")} />
-
+    <PageShell title={title || t("label")} description={t("list.description")}>
       {tagOptions && tagOptions.length > 0 && (
-        <div className="max-w-[220px]">
+        <div className="max-w-56">
           <Select
             name="tagFilter"
             label={t("tags.label")}
@@ -117,7 +115,7 @@ const MediaListPage = () => {
         </div>
       )}
 
-      <Tabs defaultValue="list" className="mt-4">
+      <Tabs defaultValue="list">
         <TabsList>
           <TabsTrigger value="list">{t("home.tabs.list")}</TabsTrigger>
           <TabsTrigger value="stats">{t("home.tabs.stats")}</TabsTrigger>
@@ -135,11 +133,11 @@ const MediaListPage = () => {
           </DataExhibition>
         </TabsContent>
 
-        <TabsContent value="stats" className="mt-4 space-y-6">
+        <TabsContent value="stats">
           <MediaStats logs={logs} />
         </TabsContent>
       </Tabs>
-    </div>
+    </PageShell>
   );
 };
 
