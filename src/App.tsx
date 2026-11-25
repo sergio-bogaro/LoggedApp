@@ -36,7 +36,7 @@ function App() {
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
         <Toaster
-          position="top-right"
+          position="bottom-right"
           closeButton
         />
         <BrowserRouter>
