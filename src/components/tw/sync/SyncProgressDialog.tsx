@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import {
   AlertCircle,
   CheckCircle2,
@@ -17,10 +18,9 @@ import {
 import { cn } from "@/lib/utils";
 import type { SyncRun, SyncRunProvider } from "@/types/librarySync";
 
-function providerLabel(
-  providerId: string,
-  t: (key: string, options?: Record<string, unknown>) => string
-): string {
+type SyncT = TFunction<readonly ["librarySync", "suwayomi"]>;
+
+function providerLabel(providerId: string, t: SyncT): string {
   if (providerId === "suwayomi") {
     return t("title", { ns: "suwayomi" });
   }
@@ -35,7 +35,7 @@ function ProviderRow({
   t,
 }: {
   provider: SyncRunProvider;
-  t: (key: string, options?: Record<string, unknown>) => string;
+  t: SyncT;
 }) {
   const Icon =
     provider.status === "running"
@@ -70,10 +70,7 @@ function ProviderRow({
   );
 }
 
-function runTitle(
-  run: SyncRun,
-  t: (key: string, options?: Record<string, unknown>) => string
-): string {
+function runTitle(run: SyncRun, t: SyncT): string {
   if (run.scope === "all") return t("syncRun.titleAll");
   if (run.scope === "suwayomi") return t("syncRun.titleSuwayomi");
   return t("syncRun.titleProvider", {
