@@ -1,73 +1,200 @@
-# React + TypeScript + Vite
+# Logged App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend do [Logged](https://github.com/sergio-bogaro/Logged), um tracker pessoal de filmes,
+séries, animes, mangás, jogos, livros e músicas.
 
-Currently, two official plugins are available:
+A aplicação é uma SPA em React que conversa com a
+[LoggedApi](https://github.com/sergio-bogaro/LoggedApi). Ela inclui:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- biblioteca por tipo de mídia, com progresso, notas, reviews e status;
+- favoritos, backlog, logs e visualizações personalizadas;
+- busca de títulos e integração com provedores externos;
+- importação de históricos e fila de revisão;
+- estatísticas e gráficos da biblioteca;
+- onboarding, temas claro/escuro e interface em português e inglês.
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Tecnologia | Uso |
+|---|---|
+| React 19 + TypeScript | Interface |
+| Vite 7 | Dev server e build |
+| Tailwind CSS 4 | Estilos |
+| shadcn/ui (new-york) + Radix | Componentes |
+| TanStack Query | Estado de servidor |
+| Redux Toolkit | Estado de cliente (auth e preferências) |
+| React Router 7 | Rotas |
+| i18next | Internacionalização |
+| Chart.js | Gráficos |
 
-## Expanding the ESLint configuration
+## Requisitos
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Node.js 22 LTS** (o Docker usa `node:22-alpine`) e `npm`;
+- para desenvolvimento local, a **API rodando** em `http://localhost:8000`.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Se você só quer usar o Logged, não precisa rodar este projeto separadamente: o compose da
+raiz sobe frontend e backend juntos. Veja o [README principal](https://github.com/sergio-bogaro/Logged) para subir o projeto
+completo com Docker.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Rodar localmente
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Instale as dependências
+
+```bash
+cd LoggedApp
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Use `npm ci` para respeitar o `package-lock.json`. Se estiver desenvolvendo e alterar
+dependências, `npm install` também funciona.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 2. Configure a URL da API (opcional)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cp .env.example .env
 ```
+
+No Windows:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+O conteúdo padrão é:
+
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+Se o arquivo não existir, o código usa `http://localhost:8000` como fallback.
+
+### 3. Suba a API
+
+Em outro terminal, a partir da pasta `Logged` (que contém `LoggedApp` e `LoggedApi`, um
+nível acima deste projeto):
+
+```bash
+docker compose up -d --build api
+```
+
+Subir apenas o serviço `api` evita ocupar a porta 5173 com o container do frontend. Se
+preferir rodar a API sem Docker, siga o
+[README da API](https://github.com/sergio-bogaro/LoggedApi/blob/master/README.md).
+
+> Se você clonou apenas o repositório do frontend, será preciso subir a API separadamente
+> (pelo README acima) ou clonar o [repositório principal](https://github.com/sergio-bogaro/Logged).
+
+### 4. Suba o frontend
+
+```bash
+npm run dev
+```
+
+Acesse **http://localhost:5173**. O Vite recarrega a página automaticamente ao salvar
+arquivos.
+
+## Rodar com Docker
+
+Na raiz do **repositório principal Logged** (que contém `LoggedApp` e `LoggedApi`):
+
+```bash
+docker compose up -d --build
+```
+
+Ou, usando as imagens publicadas:
+
+```bash
+docker compose -f deploy/docker-compose.yml up -d
+```
+
+Se você clonou apenas este repositório, use a seção de build local com a API rodando
+separadamente; o compose do projeto completo está no
+[repositório principal](https://github.com/sergio-bogaro/Logged).
+
+O `Dockerfile` tem dois estágios:
+
+1. **build** — `node:22-alpine`, `npm ci` e `npm run build`;
+2. **runtime** — `nginx:alpine` servindo o `dist/` e fazendo proxy de `/api`, `/auth`,
+   `/uploads` e `/docs` para o serviço `api`.
+
+No build, `VITE_API_BASE_URL` fica **vazio**, então as chamadas usam URLs relativas
+(`/api/...`) e o Nginx resolve a API na rede interna do Docker. Isso mantém tudo na mesma
+origem, sem CORS.
+
+> Variáveis `VITE_*` são embutidas no bundle e ficam visíveis no navegador. Nunca coloque
+> chaves de API nelas. TMDB e IGDB são configurados no backend ou pelo usuário dentro do app.
+
+## Scripts
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Inicia o Vite em `http://localhost:5173` |
+| `npm run build` | Typecheck (`tsc -b`) e build de produção em `dist/` |
+| `npm run preview` | Serve o `dist/` (rode `npm run build` antes) em `http://localhost:4173` |
+| `npm run lint` | Roda ESLint com correção automática (`--fix`) |
+| `npx tsc -b` | Apenas o typecheck |
+| `npx eslint .` | Apenas a checagem de lint, sem corrigir |
+
+Não há suíte de testes no frontend. Use typecheck, lint e build como validação.
+
+## Configuração
+
+| Variável | Padrão | Descrição |
+|---|---|---|
+| `VITE_API_BASE_URL` | `http://localhost:8000` | URL base da API no desenvolvimento local |
+
+No Docker, a variável é um `ARG` de build e o valor padrão é vazio, para usar URLs relativas.
+Alterações em `VITE_*` exigem reiniciar o dev server ou refazer o build.
+
+## Estrutura
+
+```text
+LoggedApp/
+├── src/
+│   ├── components/ui/      # primitivas shadcn/ui
+│   ├── components/tw/      # componentes de negócio
+│   ├── pages/              # telas das rotas
+│   ├── querries/           # hooks do TanStack Query (com dois "r")
+│   ├── store/              # Redux Toolkit (auth e preferências)
+│   ├── i18n/               # configuração do i18next
+│   ├── layouts/
+│   ├── types/
+│   └── utils/
+├── public/locales/         # traduções (en e pt-BR)
+├── nginx.conf              # proxy e fallback da SPA
+├── Dockerfile
+└── vite.config.ts
+```
+
+## Convenções
+
+- O alias `@/*` aponta para `src/*`.
+- A pasta é `src/querries/` (com dois "r"); não renomeie sem ajustar os imports.
+- Todas as strings visíveis ao usuário usam `useTranslation()` e existem em
+  `public/locales/en/` e `public/locales/pt-BR/`.
+- Estado de servidor fica no TanStack Query; o Redux guarda apenas auth e preferências de UI.
+- Componentes shadcn/ui seguem o estilo **new-york** e ficam em `src/components/ui/`.
+- Temas disponíveis: claro, escuro, roxo claro/escuro e verde claro/escuro.
+
+## Checagens antes de enviar alterações
+
+```bash
+npx tsc -b
+npx eslint .
+npm run build
+```
+
+`npm run lint` também pode ser usado, mas ele aplica correções automaticamente.
+
+## Problemas comuns
+
+| Sintoma | Causa / solução |
+|---|---|
+| Tela vazia ou erros de rede | Confirme que a API está em `http://localhost:8000` (`/health`) |
+| Erro de CORS no console | Use o frontend em `http://localhost:5173` ou adicione a origem em `CORS_ORIGINS` na API |
+| `npm run preview` não acessa a API | A porta 4173 não está no CORS padrão; adicione `http://localhost:4173` em `CORS_ORIGINS` |
+| Porta 5173 em uso | Rode `npm run dev -- --port 5174` e libere a nova origem no backend |
+| `npm ci` falha | Verifique a versão do Node (22) e apague `node_modules` antes de tentar de novo |
+| Build Docker falha por pasta vazia | Inicialize os submodules: `git submodule update --init --recursive` |
+| Alterei o `.env` e nada mudou | Reinicie o dev server; em produção, refaça o build |
+| Imagens não aparecem | Confirme que a API está servindo `/uploads` e que o proxy do Nginx está ativo |
