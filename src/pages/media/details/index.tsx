@@ -168,7 +168,7 @@ function MediaDetailsPage() {
               <div className="w-full shrink-0 space-y-4 sm:mx-auto sm:max-w-[360px] md:mx-0 md:max-w-none md:w-72 lg:w-80">
                 <ImageWithSkeleton
                   alt={formatedData.title}
-                  className="aspect-2/3 w-full rounded-lg"
+                  className="aspect-2/3 w-full rounded-control shadow-xs"
                   src={mediaImage}
                   priority
                 />

@@ -36,7 +36,7 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" aria-label={t("settings.loggedInAs")}>
+        <Button variant="ghost" size="icon" aria-label={t("settings.loggedInAs")}>
           <CircleUser className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>

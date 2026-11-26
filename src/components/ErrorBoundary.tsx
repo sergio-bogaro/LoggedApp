@@ -1,5 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
+import { EntryCard } from "@/components/tw/generic/EntryCard";
+import { Button } from "@/components/ui/button";
 import i18n from "@/i18n/i18n";
 
 interface ErrorBoundaryProps {
@@ -33,21 +35,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (!this.state.hasError) return this.props.children;
 
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 p-6 text-center">
-        <h1 className="font-serif text-step-4 font-medium">
-          {i18n.t("errorBoundary.title", { ns: "common" })}
-        </h1>
-        <p className="max-w-prose text-step-1 text-muted-foreground">
-          {this.state.message || i18n.t("errorBoundary.description", { ns: "common" })}
-        </p>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="rounded-control bg-primary px-3 py-1.5 text-step-1 text-primary-foreground"
-        >
+      <EntryCard
+        title={i18n.t("errorBoundary.title", { ns: "common" })}
+        subtitle={this.state.message || i18n.t("errorBoundary.description", { ns: "common" })}
+      >
+        <Button className="w-full" onClick={() => window.location.reload()}>
           {i18n.t("errorBoundary.reload", { ns: "common" })}
-        </button>
-      </div>
+        </Button>
+      </EntryCard>
     );
   }
 }

@@ -157,7 +157,7 @@ export function ChangeImageDialog({ existingMedia, mediaData, mediaType, formate
               src={selectedImage}
             />
             {isProcessing && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 rounded-md gap-2">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 rounded-control gap-2">
                 <Loader2 className="h-8 w-8 text-white animate-spin" />
                 <span className="text-white text-step-1 font-medium">
                   {t("track.savingImage", { ns: "media" })}
@@ -233,7 +233,7 @@ export function ChangeImageDialog({ existingMedia, mediaData, mediaType, formate
                           type="button"
                           disabled={isPending}
                           onClick={() => handleSelectAlternative(img)}
-                          className={`relative aspect-2/3 rounded-md overflow-hidden border-2 transition-colors cursor-pointer disabled:opacity-50 group ${isCurrentlyProcessing
+                          className={`relative aspect-2/3 rounded-control overflow-hidden border-2 transition-colors cursor-pointer disabled:opacity-50 group ${isCurrentlyProcessing
                             ? "border-primary ring-2 ring-primary/30"
                             : "border-transparent hover:border-primary"
                           }`}
@@ -246,7 +246,7 @@ export function ChangeImageDialog({ existingMedia, mediaData, mediaType, formate
                           />
 
                           {img.label && (
-                            <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-[10px] px-1 py-0.5 truncate text-center">
+                            <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-step-0 px-1 py-0.5 truncate text-center">
                               {img.label}
                             </span>
                           )}

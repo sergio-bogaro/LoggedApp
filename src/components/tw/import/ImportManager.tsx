@@ -19,8 +19,8 @@ import { Link, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
 import { TypeMark } from "@/components/tw/generic/badges";
-import { Card } from "@/components/tw/generic/card";
 import { ConfirmDialog } from "@/components/tw/generic/confirmDialog";
+import { SectionHeading } from "@/components/tw/generic/SectionHeading";
 import { ImportCompareDialog } from "@/components/tw/import/ImportCompareDialog";
 import { ImportDropzone } from "@/components/tw/import/ImportDropzone";
 import { ImportExternalLink } from "@/components/tw/import/ImportExternalLink";
@@ -165,14 +165,17 @@ function StepHeading({
   editLabel?: string;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
-      <h2 className="min-w-0 truncate font-serif text-step-3 font-medium">{title}</h2>
-      {collapsed && onEdit && (
-        <Button type="button" variant="ghost" size="sm" onClick={onEdit} className="shrink-0">
-          {editLabel}
-        </Button>
-      )}
-    </div>
+    <SectionHeading
+      actions={
+        collapsed && onEdit ? (
+          <Button type="button" variant="ghost" size="sm" onClick={onEdit} className="shrink-0">
+            {editLabel}
+          </Button>
+        ) : undefined
+      }
+    >
+      {title}
+    </SectionHeading>
   );
 }
 
@@ -927,17 +930,15 @@ function ImportManager() {
     listTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
-    <div className="w-full space-y-5">
-      <Card>
-        <StepRail
-          step={step}
-          canReview={!!job && job.status !== "done"}
-          canResult={summary !== null}
-          onSelect={setStep}
-        />
-      </Card>
+    <div className="w-full space-y-6">
+      <StepRail
+        step={step}
+        canReview={!!job && job.status !== "done"}
+        canResult={summary !== null}
+        onSelect={setStep}
+      />
 
-      <Card>
+      <div className="space-y-4">
         <StepHeading
           title={t(step === 1 ? "steps.source" : step === 2 ? "steps.review" : "steps.result")}
         />
@@ -1405,7 +1406,7 @@ function ImportManager() {
             </div>
           </>
         )}
-      </Card>
+      </div>
 
       {detailEntry && (
         <ImportCompareDialog

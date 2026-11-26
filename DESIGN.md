@@ -9,6 +9,12 @@ The interface has four page families. They share the tokens in `src/index.css`; 
 | Detail | media details | 1100 px, centred | hero `step-6` | internal |
 | Entry | welcome, login, register, onboarding, 404 | 448 px centred | `step-5` | `EntryCard` |
 
+## App chrome
+
+- One sticky top bar: 56 px tall, 16 px gutter and the same 96 rem cap as the page shell, closed by a hairline.
+- Bar controls keep the 36 px control size (44 px on coarse pointers); never shrink the bar to the height of a single control. The sidebar trigger, separator and breadcrumbs share one row.
+- Breadcrumbs are UI text (`step-1`); the current crumb is `font-medium`. The user menu is an icon button aligned to the content's right edge.
+
 ## Data pages
 
 - One `PageShell`: `PageHeader`, then a 24 px gap and a 24 px stack. Pages do not add their own `p-*`, `mt-*` or `space-y-*` at the root.
