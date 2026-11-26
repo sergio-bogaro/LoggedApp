@@ -36,6 +36,7 @@ import { cn } from "@/lib/utils";
 import { searchImportCandidates } from "@/querries/import";
 import {
   commitReviewItems,
+  listReviewKeys,
   patchReviewItem,
   setReviewState,
 } from "@/querries/review";
@@ -513,6 +514,9 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
   const [filter, setFilter] = useState<ReviewFilter>("pending");
   const [source, setSource] = useState<SourceFilter>("all");
   const [deselected, setDeselected] = useState<Set<string>>(new Set());
+  const [extraSelected, setExtraSelected] = useState<string[]>([]);
+  const [allSelected, setAllSelected] = useState(false);
+  const [selectingAll, setSelectingAll] = useState(false);
   const [approving, setApproving] = useState(false);
   const [rowBusy, setRowBusy] = useState<string | null>(null);
   const [matchItem, setMatchItem] = useState<ReviewItem | null>(null);
@@ -544,13 +548,16 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
       ),
     [items]
   );
-  const selectedKeys = useMemo(
-    () =>
-      selectableItems
-        .filter((item) => !deselected.has(item.key))
-        .map((item) => item.key),
-    [selectableItems, deselected]
-  );
+  const selectedKeys = useMemo(() => {
+    const keys = new Set<string>();
+    for (const item of selectableItems) {
+      if (!deselected.has(item.key)) keys.add(item.key);
+    }
+    for (const key of extraSelected) {
+      if (!deselected.has(key)) keys.add(key);
+    }
+    return [...keys];
+  }, [selectableItems, deselected, extraSelected]);
   const canBulkApprove =
     filter === "pending" ||
     filter === "ready" ||
@@ -597,13 +604,43 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
     ]);
   };
 
+  useEffect(() => {
+    setDeselected(new Set());
+    setExtraSelected([]);
+    setAllSelected(false);
+  }, [filter, source, provider]);
+
   const toggle = (key: string) => {
+    setAllSelected(false);
     setDeselected((current) => {
       const next = new Set(current);
       if (next.has(key)) next.delete(key);
       else next.add(key);
       return next;
     });
+  };
+
+  const handleSelectAll = async () => {
+    if (!user || selectingAll) return;
+    setSelectingAll(true);
+    try {
+      // O lote sempre seleciona itens pendentes; o filtro "all" da UI
+      // inclui histórico e não deve entrar no commit.
+      const keys = await listReviewKeys(user.id, { ...params, state: "pending" });
+      setExtraSelected(keys);
+      setDeselected(new Set());
+      setAllSelected(true);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : t("automatic.error"));
+    } finally {
+      setSelectingAll(false);
+    }
+  };
+
+  const handleClearSelection = () => {
+    setDeselected(new Set(selectableItems.map((item) => item.key)));
+    setExtraSelected([]);
+    setAllSelected(false);
   };
 
   const handleCommit = async () => {
@@ -613,6 +650,8 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
       const result = await commitReviewItems(user.id, selectedKeys, true);
       await invalidate();
       setDeselected(new Set());
+      setExtraSelected([]);
+      setAllSelected(false);
       if (result.failed > 0) {
         toast.error(
           t("automatic.approvePartial", {
@@ -792,18 +831,17 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
                   type="button"
                   size="xs"
                   variant="outline"
-                  onClick={() => setDeselected(new Set())}
-                  disabled={selectedKeys.length === selectableItems.length}
+                  onClick={() => void handleSelectAll()}
+                  disabled={selectingAll || allSelected}
                 >
+                  {selectingAll ? <Loader2 className="animate-spin" /> : null}
                   {t("automatic.selectAll")}
                 </Button>
                 <Button
                   type="button"
                   size="xs"
                   variant="outline"
-                  onClick={() =>
-                    setDeselected(new Set(selectableItems.map((item) => item.key)))
-                  }
+                  onClick={handleClearSelection}
                   disabled={selectedKeys.length === 0}
                 >
                   {t("automatic.clearSelection")}
@@ -825,7 +863,7 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
                     : t("automatic.approve", { count: selectedKeys.length })}
                 </Button>
               </div>
-              {query.hasNextPage && (
+              {query.hasNextPage && !allSelected && (
                 <p className="text-step-0 text-muted-foreground">
                   {t("automatic.selectLoadedHint")}
                 </p>

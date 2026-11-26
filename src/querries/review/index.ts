@@ -23,6 +23,20 @@ export async function listReviewItems(
   return apiFetch<ReviewItemsResponse>(`/api/review/items?${search}`);
 }
 
+export async function listReviewKeys(
+  userId: number,
+  params: ReviewItemsParams = {}
+): Promise<string[]> {
+  const search = new URLSearchParams({ user_id: String(userId) });
+  if (params.state) search.set("state", params.state);
+  if (params.match) search.set("match", params.match);
+  if (params.source) search.set("source", params.source);
+  if (params.provider) search.set("provider", params.provider);
+  if (params.mediaType) search.set("media_type", params.mediaType);
+  if (params.search) search.set("search", params.search);
+  return apiFetch<string[]>(`/api/review/keys?${search}`);
+}
+
 export async function getReviewCounts(
   userId: number,
   provider?: string

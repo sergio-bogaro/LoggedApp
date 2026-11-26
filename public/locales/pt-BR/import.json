@@ -341,7 +341,7 @@
     "emptyHint": "Os títulos encontrados pelo sync aparecem aqui para revisão antes de entrar na biblioteca.",
     "selected": "{{count}} selecionado(s)",
     "selectAll": "Selecionar todos",
-    "selectLoadedHint": "A seleção vale para os itens já carregados. Role para carregar mais.",
+    "selectLoadedHint": "A seleção manual vale para os itens carregados. Use Selecionar todos para incluir o restante.",
     "clearSelection": "Limpar seleção",
     "approve": "Adicionar selecionados ({{count}})",
     "approving": "Adicionando…",

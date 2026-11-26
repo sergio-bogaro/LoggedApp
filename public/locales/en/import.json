@@ -341,7 +341,7 @@
     "emptyHint": "Titles found by sync show up here for review before entering the library.",
     "selected": "{{count}} selected",
     "selectAll": "Select all",
-    "selectLoadedHint": "Selection applies to the items loaded so far. Scroll to load more.",
+    "selectLoadedHint": "Manual selection applies to loaded items. Use Select all to include the rest.",
     "clearSelection": "Clear selection",
     "approve": "Add selected ({{count}})",
     "approving": "Adding…",
