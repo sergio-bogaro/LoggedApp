@@ -295,7 +295,6 @@
       "sync": "Sync"
     },
     "job": "Job #{{id}}",
-    "manualBulkHint": "Items from a manual import are confirmed together with the rest of the job.",
     "filters": {
       "label": "Filter",
       "source": "Source",
@@ -342,6 +341,7 @@
     "emptyHint": "Titles found by sync show up here for review before entering the library.",
     "selected": "{{count}} selected",
     "selectAll": "Select all",
+    "selectLoadedHint": "Selection applies to the items loaded so far. Scroll to load more.",
     "clearSelection": "Clear selection",
     "approve": "Add selected ({{count}})",
     "approving": "Adding…",

@@ -42,11 +42,9 @@ export interface SuwayomiConfig {
   username?: string | null;
   hasPassword: boolean;
   enabled: boolean;
-  updatesPerDay: number;
   lastSyncAt?: string | null;
   lastSyncStatus?: string | null;
   lastSyncSummary?: SuwayomiSyncSummary | null;
-  nextSyncAt?: string | null;
 }
 
 export interface SuwayomiConfigPayload {
@@ -56,7 +54,6 @@ export interface SuwayomiConfigPayload {
   password?: string;
   clearAuth?: boolean;
   enabled: boolean;
-  updatesPerDay: number;
 }
 
 export interface SuwayomiCategory {

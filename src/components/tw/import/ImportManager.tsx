@@ -591,7 +591,11 @@ function ImportManager() {
   const providerParam = searchParams.get("provider");
   const usernameParam = searchParams.get("username");
 
-  const { data: providers } = useQuery({
+  const {
+    data: providers,
+    isError: providersError,
+    refetch: refetchProviders,
+  } = useQuery({
     queryKey: ["import", "providers"],
     queryFn: listImportProviders,
     staleTime: Infinity,
@@ -671,11 +675,16 @@ function ImportManager() {
   useEffect(() => {
     if (!providerParam || providerId || !providers) return;
     const match = providers.find((item) => item.id === providerParam);
-    if (match) {
-      handleSelectProvider(match);
+    if (!match) return;
+    if (jobId) {
+      // Deep link com job: hidrata o provedor sem resetar o passo do job.
+      setProviderId(match.id);
       if (usernameParam) setUsername(usernameParam);
+      return;
     }
-  }, [providerParam, providerId, providers, usernameParam]);
+    handleSelectProvider(match);
+    if (usernameParam) setUsername(usernameParam);
+  }, [providerParam, providerId, providers, usernameParam, jobId]);
 
   const items = useMemo(
     () => itemsQuery.data?.pages.flatMap((page) => page.items) ?? [],
@@ -947,7 +956,21 @@ function ImportManager() {
           <>
             <p className="text-step-1 text-muted-foreground">{t("input.chooseProvider")}</p>
 
-            {providers ? (
+            {providersError ? (
+              <div className="space-y-3 rounded-control border border-dashed border-border p-4">
+                <p className="text-step-1 font-medium">
+                  {t("errorLoading", { ns: "common" })}
+                </p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => void refetchProviders()}
+                >
+                  {t("retry", { ns: "common" })}
+                </Button>
+              </div>
+            ) : providers ? (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {providers.map((item) => (
                   <ImportProviderCard
@@ -1276,6 +1299,20 @@ function ImportManager() {
 
                     {itemsQuery.isLoading ? (
                       <Skeleton className="h-24 w-full" />
+                    ) : itemsQuery.isError ? (
+                      <div className="space-y-3 rounded-control border border-dashed border-border p-4">
+                        <p className="text-step-1 font-medium">
+                          {t("errorLoading", { ns: "common" })}
+                        </p>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => void itemsQuery.refetch()}
+                        >
+                          {t("retry", { ns: "common" })}
+                        </Button>
+                      </div>
                     ) : items.length > 0 ? (
                       <div className="space-y-2">
                         <div

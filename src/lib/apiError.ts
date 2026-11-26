@@ -61,8 +61,7 @@ export async function parseApiError(response: Response): Promise<ApiError> {
     body && typeof body === "object" && "detail" in body
       ? (body as { detail?: unknown }).detail
       : body;
-  const message =
-    formatDetail(detail) ?? `A API respondeu com erro ${response.status}.`;
+  const message = formatDetail(detail) ?? `HTTP ${response.status}`;
 
   return new ApiError(response.status, message, detail);
 }

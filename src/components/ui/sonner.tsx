@@ -12,10 +12,12 @@ import { useAppSelector } from "@/store/settings/hooks"
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const theme = useAppSelector((state) => state.ui.theme)
+  const sonnerTheme: ToasterProps["theme"] =
+    theme.endsWith("dark") ? "dark" : "light"
 
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme={sonnerTheme}
       className="toaster group"
       toastOptions={{
         classNames: {

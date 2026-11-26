@@ -142,6 +142,7 @@
     "datePlaceholder": "mm/dd/yyyy"
   },
   "errorLoading": "Error loading data:",
+  "retry": "Try again",
   "errorBoundary": {
     "title": "Something went wrong",
     "description": "An unexpected error occurred. Reload the page to continue.",

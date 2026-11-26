@@ -81,6 +81,20 @@ function MediaSearchPage() {
   const { control, handleSubmit } = form;
   const watchedMediaType = useWatch({ control, name: "mediaType" });
 
+  useEffect(() => {
+    // Se o tipo salvo na última busca não estiver disponível (sem chave do
+    // TMDB/IGDB, por exemplo), acompanha a primeira opção válida.
+    if (isLoadingAvailability) return;
+    if (trackedOptions.some((option) => option.value === watchedMediaType)) return;
+    form.setValue("mediaType", resolvedMediaType, { shouldValidate: true });
+  }, [
+    form,
+    isLoadingAvailability,
+    resolvedMediaType,
+    trackedOptions,
+    watchedMediaType,
+  ]);
+
   function getSearchFuntion(mediaType: MediaTypeEnum) {
     switch (mediaType) {
       case MediaTypeEnum.MOVIES:

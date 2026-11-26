@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -18,6 +18,7 @@ import { setUser } from "@/store/auth/slice";
 export default function Login() {
   const { t } = useTranslation("auth");
   const navigate = useNavigate();
+  const location = useLocation();
   const dispatch = useAppDispatch();
 
   const schema = useMemo(
@@ -44,7 +45,12 @@ export default function Login() {
       const response = await authApi.login(data);
       dispatch(setUser(response.user));
       toast.success(t("login.feedback.success"));
-      navigate("/media/home");
+      const from = (location.state as { from?: unknown } | null)?.from;
+      const destination =
+        typeof from === "string" && from.startsWith("/") && !from.startsWith("//")
+          ? from
+          : "/media/home";
+      navigate(destination, { replace: true });
     } catch (error) {
       const message = error instanceof Error ? error.message : t("login.feedback.error");
       form.setError("root", { message });

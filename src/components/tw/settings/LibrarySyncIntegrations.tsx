@@ -15,6 +15,7 @@ import { Link } from "react-router";
 import { toast } from "sonner";
 
 import { TypeMark } from "@/components/tw/generic/badges";
+import { ConfirmDialog } from "@/components/tw/generic/confirmDialog";
 import SuwayomiIntegration from "@/components/tw/settings/SuwayomiIntegration";
 import { useSyncRun } from "@/components/tw/sync/SyncRunProvider";
 import { Button } from "@/components/ui/button";
@@ -235,7 +236,12 @@ export function LibrarySyncIntegrations() {
     });
   };
 
-  const { data, isLoading } = useQuery({
+  const {
+    data,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["integrations", user?.id],
     queryFn: () => listIntegrations(user!.id),
     enabled: !!user,
@@ -250,6 +256,7 @@ export function LibrarySyncIntegrations() {
   });
 
   const [selected, setSelected] = useState<string | null>(null);
+  const [confirmDisconnect, setConfirmDisconnect] = useState(false);
   const [suwayomiOpen, setSuwayomiOpen] = useState(false);
   const [enabled, setEnabled] = useState(true);
   const [globalEnabled, setGlobalEnabled] = useState(false);
@@ -301,7 +308,15 @@ export function LibrarySyncIntegrations() {
 
   useEffect(() => {
     if (!device || !selected || !user) return;
+    const expiresAt =
+      device.expiresIn > 0 ? Date.now() + device.expiresIn * 1000 : null;
     const interval = window.setInterval(async () => {
+      if (expiresAt !== null && Date.now() > expiresAt) {
+        window.clearInterval(interval);
+        setDevice(null);
+        toast.error(t("oauth.expired"));
+        return;
+      }
       try {
         const result = await pollIntegrationOAuth(selected, user.id);
         if (result.status === "connected") {
@@ -310,11 +325,16 @@ export function LibrarySyncIntegrations() {
           toast.success(t("oauth.connected"));
           await queryClient.invalidateQueries({ queryKey: ["integrations"] });
           await queryClient.invalidateQueries({ queryKey: ["integration-statuses"] });
+        } else if (result.status === "denied") {
+          window.clearInterval(interval);
+          setDevice(null);
+          toast.error(result.error || t("oauth.denied"));
         } else if (result.status === "expired" || result.status === "error") {
           window.clearInterval(interval);
           setDevice(null);
           toast.error(result.error || t("oauth.expired"));
         }
+        // `pending` e `slow_down` continuam; o deadline acima encerra o fluxo.
       } catch (error) {
         window.clearInterval(interval);
         setDevice(null);
@@ -352,6 +372,8 @@ export function LibrarySyncIntegrations() {
     await queryClient.invalidateQueries({ queryKey: ["integrations"] });
     await queryClient.invalidateQueries({ queryKey: ["integration-statuses"] });
     await queryClient.invalidateQueries({ queryKey: ["global-sync-settings"] });
+    await queryClient.invalidateQueries({ queryKey: ["review"] });
+    await queryClient.invalidateQueries({ queryKey: ["sync-suggestions"] });
   };
 
   const open = (provider: SyncProviderInfo) => {
@@ -464,6 +486,7 @@ export function LibrarySyncIntegrations() {
     try {
       await deleteIntegration(selected, user.id);
       setSelected(null);
+      setConfirmDisconnect(false);
       toast.success(t("disconnected"));
       await refresh();
     } catch (error) {
@@ -757,6 +780,20 @@ export function LibrarySyncIntegrations() {
             </div>
           ))}
         </div>
+      ) : isError ? (
+        <div className="space-y-3 rounded-control border border-dashed border-border p-4">
+          <p className="text-step-1 font-medium">
+            {t("errorLoading", { ns: "common" })}
+          </p>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => void refetch()}
+          >
+            {t("retry", { ns: "common" })}
+          </Button>
+        </div>
       ) : (
         <div className="space-y-6">
           <section className="space-y-1">
@@ -993,7 +1030,7 @@ export function LibrarySyncIntegrations() {
                     <Button
                       type="button"
                       variant="ghost"
-                      onClick={handleDisconnect}
+                      onClick={() => setConfirmDisconnect(true)}
                     >
                       <Unplug />
                       {t("disconnect")}
@@ -1240,6 +1277,15 @@ export function LibrarySyncIntegrations() {
           <SuwayomiIntegration />
         </DialogContent>
       </Dialog>
+
+      <ConfirmDialog
+        open={confirmDisconnect}
+        onOpenChange={setConfirmDisconnect}
+        title={t("disconnectConfirmTitle")}
+        description={t("disconnectConfirmDescription")}
+        confirmLabel={t("disconnect")}
+        onConfirm={() => void handleDisconnect()}
+      />
     </div>
   );
 }

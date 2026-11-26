@@ -142,6 +142,7 @@
     "datePlaceholder": "dd/mm/aaaa"
   },
   "errorLoading": "Erro ao carregar dados:",
+  "retry": "Tentar novamente",
   "errorBoundary": {
     "title": "Algo deu errado",
     "description": "Ocorreu um erro inesperado. Recarregue a página para continuar.",

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { toast } from "sonner";
 
+import { ConfirmDialog } from "@/components/tw/generic/confirmDialog";
 import { SuwayomiLinks } from "@/components/tw/settings/SuwayomiLinks";
 import { useSyncRun } from "@/components/tw/sync/SyncRunProvider";
 import { Button } from "@/components/ui/button";
@@ -120,6 +121,7 @@ function SuwayomiIntegration() {
   const [testing, setTesting] = useState(false);
   const [savingAuth, setSavingAuth] = useState(false);
   const [savingCategories, setSavingCategories] = useState(false);
+  const [confirmUrlChange, setConfirmUrlChange] = useState(false);
   const [initializedFor, setInitializedFor] = useState<number | null>(null);
 
   useEffect(() => {
@@ -187,7 +189,6 @@ function SuwayomiIntegration() {
         userId: user.id,
         baseUrl: url,
         enabled,
-        updatesPerDay: config?.updatesPerDay ?? 4,
         ...extra,
       });
       await refresh();
@@ -199,6 +200,24 @@ function SuwayomiIntegration() {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleSave = () => {
+    const url = baseUrl.trim();
+    if (!url) {
+      toast.error(t("errors.urlRequired"));
+      return;
+    }
+    const normalize = (value: string) => value.replace(/\/+$/, "");
+    if (
+      config?.configured &&
+      config.baseUrl &&
+      normalize(config.baseUrl) !== normalize(url)
+    ) {
+      setConfirmUrlChange(true);
+      return;
+    }
+    void persistConfig();
   };
 
   const handleTest = async () => {
@@ -327,7 +346,7 @@ function SuwayomiIntegration() {
             {testing && <Loader2 className="animate-spin" />}
             {testing ? t("connection.testing") : t("connection.test")}
           </Button>
-          <Button type="button" size="sm" onClick={() => void persistConfig()} disabled={saving}>
+          <Button type="button" size="sm" onClick={handleSave} disabled={saving}>
             {saving ? t("connection.saving") : t("connection.save")}
           </Button>
         </div>
@@ -616,6 +635,20 @@ function SuwayomiIntegration() {
           )}
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmUrlChange}
+        onOpenChange={setConfirmUrlChange}
+        title={t("connection.urlChangeTitle")}
+        description={t("connection.urlChangeDescription")}
+        confirmLabel={t("connection.save")}
+        isPending={saving}
+        onConfirm={() => {
+          void persistConfig().then((ok) => {
+            if (ok) setConfirmUrlChange(false);
+          });
+        }}
+      />
     </div>
   );
 }

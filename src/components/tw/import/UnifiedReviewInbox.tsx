@@ -8,7 +8,7 @@ import {
   Search,
   SkipForward,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import { toast } from "sonner";
@@ -129,6 +129,16 @@ function MatchDialog({
   const { user } = useAppSelector((state) => state.auth);
   const [query, setQuery] = useState(item.title);
   const [search, setSearch] = useState(item.title.trim());
+
+  useEffect(() => {
+    setQuery(item.title);
+    setSearch(item.title.trim());
+  }, [item.key, item.title]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSearch(query.trim()), 300);
+    return () => window.clearTimeout(timer);
+  }, [query]);
 
   const { data, isFetching } = useQuery({
     queryKey: [
@@ -286,7 +296,10 @@ function ReviewRow({
       ? t("actions.backlog", { ns: "librarySync" })
       : item.targetStatus
         ? t(`status.${item.targetStatus}`, { ns: "media" })
-        : item.action;
+        : t(`actions.${item.action}`, {
+          ns: "librarySync",
+          defaultValue: item.action,
+        });
   const sourceHref = item.sourceUrl;
   const selectedCandidate = item.selected ?? item.candidate;
   const metaHref = selectedCandidate ? metadataUrl(selectedCandidate) : null;
@@ -543,7 +556,6 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
     filter === "ready" ||
     filter === "needs_validation" ||
     filter === "all";
-  const hasManualSelected = selectedKeys.some((key) => key.startsWith("manual:"));
   const providerLabel = provider
     ? t(`providers.${provider}.label`, {
       ns: "librarySync",
@@ -738,6 +750,23 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
 
       {isLoading ? (
         <Skeleton className="h-24 w-full" />
+      ) : query.isError ? (
+        <div className="space-y-3 rounded-control border border-dashed border-border p-6 text-center">
+          <p className="text-step-1 font-medium">
+            {t("errorLoading", { ns: "common" })}
+          </p>
+          <p className="text-step-0 text-muted-foreground">
+            {query.error instanceof Error ? query.error.message : null}
+          </p>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => void query.refetch()}
+          >
+            {t("retry", { ns: "common" })}
+          </Button>
+        </div>
       ) : items.length === 0 ? (
         <div className="rounded-control border border-dashed border-border p-6 text-center">
           <p className="text-step-1 font-medium">
@@ -796,11 +825,9 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
                     : t("automatic.approve", { count: selectedKeys.length })}
                 </Button>
               </div>
-              {/* Aviso temporário da Fase 3A. Remover quando a Fase 3B
-                  (commit item a item para jobs manuais) for implementada. */}
-              {hasManualSelected && (
+              {query.hasNextPage && (
                 <p className="text-step-0 text-muted-foreground">
-                  {t("review.manualBulkHint")}
+                  {t("automatic.selectLoadedHint")}
                 </p>
               )}
             </div>
