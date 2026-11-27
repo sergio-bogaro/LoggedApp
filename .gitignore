@@ -26,3 +26,10 @@ dist-ssr
 
 # Local agent skills (installed locally, not part of the app)
 .agents/
+
+# Test artifacts
+coverage
+playwright-report
+blob-report
+test-results
+.e2e

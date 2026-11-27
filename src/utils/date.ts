@@ -137,8 +137,7 @@ export function formatDisplayDate(date: Date | undefined, language?: string): st
  * Calendar ranges, not rolling windows: "this month" means the current month,
  * matching the way the register groups entries.
  *
- * The week respects the active locale's first day — pt-BR and en disagree on
- * whether it starts on Sunday or Monday, and date-fns already knows that.
+ * The week follows the active locale's first day (date-fns locale data).
  */
 export function resolvePeriodRange(
   period: PeriodKey,

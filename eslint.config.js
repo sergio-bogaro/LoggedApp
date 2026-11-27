@@ -8,6 +8,15 @@ import globals from "globals";
 
 export default [
   {
+    ignores: [
+      "dist/**",
+      "coverage/**",
+      "playwright-report/**",
+      "blob-report/**",
+      "test-results/**",
+    ],
+  },
+  {
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
@@ -75,6 +84,20 @@ export default [
         "error",
         { props: "never", children: "never" },
       ],
+    },
+  },
+  {
+    /* Node-side tooling and E2E specs run outside the browser. */
+    files: [
+      "e2e/**/*.ts",
+      "playwright.config.ts",
+      "playwright.real.config.ts",
+      "vitest.config.ts",
+    ],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
     },
   },
 ];

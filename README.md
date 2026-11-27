@@ -134,8 +134,58 @@ origem, sem CORS.
 | `npm run lint` | Roda ESLint com correção automática (`--fix`) |
 | `npx tsc -b` | Apenas o typecheck |
 | `npx eslint .` | Apenas a checagem de lint, sem corrigir |
+| `npm test` | Roda Vitest uma vez |
+| `npm run test:watch` | Vitest em modo watch |
+| `npm run test:coverage` | Vitest com cobertura (utils, lib, store, hooks e estatísticas) |
+| `npm run test:e2e` | Playwright com API mockada (Chromium) |
+| `npm run test:e2e:ui` | Playwright em modo interativo |
+| `npm run test:e2e:real` | Smoke opcional contra uma API real local |
 
-Não há suíte de testes no frontend. Use typecheck, lint e build como validação.
+## Testes
+
+Testes unitários e de componentes ficam co-localizados (`*.test.ts` / `*.test.tsx`), com
+Vitest, jsdom e Testing Library. Helpers e fixtures compartilhados ficam em `src/test/`.
+
+```bash
+npm test
+npm run test:coverage
+```
+
+O E2E usa Playwright com a API inteiramente mockada por `page.route` — não precisa de
+backend nem banco. Na primeira vez, instale o navegador:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+A suíte cobre login/redirect, cadastro/onboarding/logout, biblioteca e filtros, favoritos e
+backlog, busca/detalhes com tracking e histórico de logs, estatísticas e períodos,
+importação manual, revisão (match/ignore/restore/commit) e configurações (tema, nota,
+idioma, tracking, chave TMDB e Suwayomi). O CI roda unitários e E2E em jobs separados.
+
+### Smoke contra a API real (opcional, fora do CI)
+
+Prepare um SQLite descartável na `LoggedApi` e suba a API na porta 8001:
+
+```bash
+cd ../LoggedApi
+export DATABASE_URL=sqlite:///./e2e.db
+export BACKUP_ON_STARTUP=false
+export LIBRARY_SYNC_SCHEDULER_ENABLED=false
+alembic upgrade head
+uvicorn main:app --port 8001
+```
+
+Em outro terminal, a partir de `LoggedApp`:
+
+```bash
+npm run test:e2e:real
+```
+
+O frontend sobe em `http://localhost:5173` e usa `http://127.0.0.1:8001` como API. Para
+outro endereço, defina `LOGGED_E2E_API_URL`. A lista de CORS padrão da API já inclui a
+porta 5173.
 
 ## Configuração
 
@@ -158,11 +208,15 @@ LoggedApp/
 │   ├── store/              # Redux Toolkit (auth e preferências)
 │   ├── i18n/               # configuração do i18next
 │   ├── layouts/
+│   ├── test/               # setup, i18n e helpers de teste
 │   ├── types/
 │   └── utils/
+├── e2e/                    # specs Playwright + mocks de API
 ├── public/locales/         # traduções (en e pt-BR)
 ├── nginx.conf              # proxy e fallback da SPA
 ├── Dockerfile
+├── playwright.config.ts
+├── vitest.config.ts
 └── vite.config.ts
 ```
 
@@ -181,10 +235,12 @@ LoggedApp/
 ```bash
 npx tsc -b
 npx eslint .
+npm test
 npm run build
 ```
 
-`npm run lint` também pode ser usado, mas ele aplica correções automaticamente.
+`npm run lint` também pode ser usado, mas ele aplica correções automaticamente. Rode
+`npm run test:e2e` quando alterar fluxos de navegação, importação ou preferências.
 
 ## Problemas comuns
 
@@ -195,6 +251,7 @@ npm run build
 | `npm run preview` não acessa a API | A porta 4173 não está no CORS padrão; adicione `http://localhost:4173` em `CORS_ORIGINS` |
 | Porta 5173 em uso | Rode `npm run dev -- --port 5174` e libere a nova origem no backend |
 | `npm ci` falha | Verifique a versão do Node (22) e apague `node_modules` antes de tentar de novo |
+| `playwright test` falha por navegador ausente | Rode `npx playwright install chromium` |
 | Build Docker falha por pasta vazia | Inicialize os submodules: `git submodule update --init --recursive` |
 | Alterei o `.env` e nada mudou | Reinicie o dev server; em produção, refaça o build |
 | Imagens não aparecem | Confirme que a API está servindo `/uploads` e que o proxy do Nginx está ativo |
