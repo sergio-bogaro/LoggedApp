@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Navigate, Routes, Route } from "react-router";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+import PublicOnlyRoute from "./components/PublicOnlyRoute";
+import RootRedirect from "./components/RootRedirect";
 import InternalLayout from "./layouts/internal";
 
 const LoginPage = lazy(() => import("./pages/auth/login"));
@@ -21,7 +23,6 @@ const MediaCollectionPage = lazy(() => import("./pages/media/views/collection"))
 const NotFoundPage = lazy(() => import("./pages/notFound"));
 const OnboardingPage = lazy(() => import("./pages/onboarding"));
 const SettingsPage = lazy(() => import("./pages/settings"));
-const WelcomePage = lazy(() => import("./pages/welcome"));
 
 export function Router() {
   const { t } = useTranslation("common");
@@ -35,10 +36,24 @@ export function Router() {
       }
     >
       <Routes>
-        <Route path="/" element={<WelcomePage />} />
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/" element={<RootRedirect />} />
+        <Route
+          path="/login"
+          element={
+            <PublicOnlyRoute>
+              <LoginPage />
+            </PublicOnlyRoute>
+          }
+        />
         <Route path="/logout" element={<LogoutPage />} />
-        <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/register"
+          element={
+            <PublicOnlyRoute>
+              <RegisterPage />
+            </PublicOnlyRoute>
+          }
+        />
 
         <Route
           path="/onboarding"

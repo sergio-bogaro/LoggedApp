@@ -18,6 +18,38 @@ test.describe("authentication", () => {
     await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
   });
 
+  test("redirects the root to login when signed out", async ({ page }) => {
+    await mockApi(page);
+
+    await page.goto("/");
+
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
+  });
+
+  test("redirects the root to the logbook when signed in", async ({ page }) => {
+    await signIn(page);
+    await mockApi(page, { logs: [MATRIX_LOG] });
+
+    await page.goto("/");
+
+    await expect(page).toHaveURL(/\/media\/home$/);
+    await expect(page.getByRole("heading", { name: "Logbook" })).toBeVisible();
+  });
+
+  test("redirects authenticated users away from login and register", async ({
+    page,
+  }) => {
+    await signIn(page);
+    await mockApi(page);
+
+    await page.goto("/login");
+    await expect(page).toHaveURL(/\/media\/home$/);
+
+    await page.goto("/register");
+    await expect(page).toHaveURL(/\/media\/home$/);
+  });
+
   test("shows an error for invalid credentials", async ({ page }) => {
     await mockApi(page);
     await page.goto("/login");
@@ -176,10 +208,8 @@ test.describe("authentication", () => {
     await page.getByRole("button", { name: "Logged in as" }).click();
     await page.getByRole("menuitem", { name: "Logout" }).click();
 
-    await expect(page).toHaveURL(/\/$/);
-    await expect(
-      page.getByRole("heading", { name: "Hello, welcome to our application!" })
-    ).toBeVisible();
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem("user"))).toBeNull();
   });
 });

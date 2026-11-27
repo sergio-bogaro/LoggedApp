@@ -15,7 +15,7 @@ vi.mock("sonner", () => ({
 }));
 
 describe("LogoutPage", () => {
-  it("clears the session and returns to the welcome page", async () => {
+  it("clears the session and returns to the login page", async () => {
     const user = makeUser();
     localStorage.setItem("user", JSON.stringify(user));
     const store = createTestStore({
@@ -25,13 +25,13 @@ describe("LogoutPage", () => {
     renderWithProviders(
       <Routes>
         <Route path="/logout" element={<LogoutPage />} />
-        <Route path="/" element={<p>Welcome home</p>} />
+        <Route path="/login" element={<p>Login screen</p>} />
       </Routes>,
       { route: "/logout", store }
     );
 
     await waitFor(() =>
-      expect(screen.getByText("Welcome home")).toBeInTheDocument()
+      expect(screen.getByText("Login screen")).toBeInTheDocument()
     );
 
     expect(store.getState().auth.isAuthenticated).toBe(false);

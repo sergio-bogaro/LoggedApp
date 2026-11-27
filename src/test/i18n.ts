@@ -8,7 +8,6 @@ import { initReactI18next } from "react-i18next";
 const EMPTY_NAMESPACES = {
   common: {},
   themes: {},
-  welcome: {},
   media: {},
   auth: {},
   onboarding: {},

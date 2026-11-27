@@ -10,7 +10,7 @@ import { logout } from "@/store/auth/slice";
 /*
  * Logout happens on a public route so the ProtectedRoute of the page the user
  * was on cannot race the redirect and send them to /login. The effect clears
- * the session, drops cached server data and lands on the welcome page.
+ * the session, drops cached server data and lands on the login page.
  */
 export default function LogoutPage() {
   const dispatch = useAppDispatch();
@@ -26,7 +26,7 @@ export default function LogoutPage() {
     dispatch(logout());
     queryClient.clear();
     toast.success(t("settings.logoutSuccess"));
-    navigate("/", { replace: true });
+    navigate("/login", { replace: true });
   }, [dispatch, navigate, queryClient, t]);
 
   return (

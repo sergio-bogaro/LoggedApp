@@ -16,8 +16,8 @@ interface EntryCardProps {
 
 /*
  * The shell for the screens that are a single object in the middle of the
- * viewport — welcome, sign in, sign up, onboarding. Content stays left aligned
- * inside the card: the card is what is centred, not the text.
+ * viewport — sign in, sign up, onboarding. Content stays left aligned inside
+ * the card: the card is what is centred, not the text.
  *
  * Onboarding uses `align="start"` because its sync step can grow past the
  * viewport; the page scrolls instead of clipping the top of the card.
