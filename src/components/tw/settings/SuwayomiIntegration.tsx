@@ -91,11 +91,18 @@ function SummaryList({
   );
 }
 
-function SuwayomiIntegration() {
+type SuwayomiIntegrationProps = {
+  variant?: "settings" | "onboarding";
+};
+
+function SuwayomiIntegration({
+  variant = "settings",
+}: SuwayomiIntegrationProps) {
   const { t, i18n } = useTranslation(["suwayomi", "media"]);
   const { user } = useAppSelector((state) => state.auth);
   const queryClient = useQueryClient();
   const { isRunning, startSync } = useSyncRun();
+  const onboarding = variant === "onboarding";
 
   const { data: config, isLoading } = useQuery({
     queryKey: ["suwayomi", "config", user?.id],
@@ -107,7 +114,7 @@ function SuwayomiIntegration() {
   const { data: categoriesData, isLoading: categoriesLoading } = useQuery({
     queryKey: ["suwayomi", "categories", user?.id, config?.baseUrl],
     queryFn: () => suwayomiApi.getCategories(user!.id),
-    enabled: !!user && !!config?.configured,
+    enabled: !!user && !!config?.configured && !onboarding,
     refetchOnWindowFocus: false,
   });
 
@@ -128,10 +135,10 @@ function SuwayomiIntegration() {
     if (!config || !user) return;
     if (initializedFor === user.id) return;
     setBaseUrl(config.baseUrl ?? "");
-    setEnabled(config.enabled);
+    setEnabled(onboarding ? true : config.enabled);
     setUsername(config.username ?? "");
     setInitializedFor(user.id);
-  }, [config, user, initializedFor]);
+  }, [config, user, initializedFor, onboarding]);
 
   useEffect(() => {
     if (!categoriesData) return;
@@ -188,7 +195,7 @@ function SuwayomiIntegration() {
       await suwayomiApi.saveConfig({
         userId: user.id,
         baseUrl: url,
-        enabled,
+        enabled: onboarding ? true : enabled,
         ...extra,
       });
       await refresh();
@@ -347,21 +354,27 @@ function SuwayomiIntegration() {
             {testing ? t("connection.testing") : t("connection.test")}
           </Button>
           <Button type="button" size="sm" onClick={handleSave} disabled={saving}>
-            {saving ? t("connection.saving") : t("connection.save")}
+            {saving
+              ? t("connection.saving")
+              : t(onboarding ? "connection.connect" : "connection.save")}
           </Button>
         </div>
 
-        <div className="space-y-1">
-          <label className="flex items-center gap-2">
-            <Switch checked={enabled} onCheckedChange={setEnabled} />
-            <span className="text-step-1">{t("connection.includeInGlobal")}</span>
-          </label>
-          <p className="text-step-0 text-muted-foreground">
-            {t("connection.includeInGlobalHint")}
-          </p>
-        </div>
+        {!onboarding && (
+          <div className="space-y-1">
+            <label className="flex items-center gap-2">
+              <Switch checked={enabled} onCheckedChange={setEnabled} />
+              <span className="text-step-1">
+                {t("connection.includeInGlobal")}
+              </span>
+            </label>
+            <p className="text-step-0 text-muted-foreground">
+              {t("connection.includeInGlobalHint")}
+            </p>
+          </div>
+        )}
 
-        {configured && !config?.lastSyncAt && (
+        {!onboarding && configured && !config?.lastSyncAt && (
           <div className="rounded-control border border-primary/30 bg-primary/5 p-3">
             <p className="text-step-1 font-medium">
               {t("connection.initialSyncHint")}
@@ -369,42 +382,51 @@ function SuwayomiIntegration() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-step-0 text-muted-foreground">
-          <span>
-            {t("connection.lastSync")}:{" "}
-            {formatDateTime(config?.lastSyncAt, language) ?? t("connection.never")}
-          </span>
-          {config?.lastSyncStatus && (
+        {!onboarding && (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-step-0 text-muted-foreground">
             <span>
-              {t(`syncStatus.${config.lastSyncStatus}`, {
-                defaultValue: config.lastSyncStatus,
-              })}
+              {t("connection.lastSync")}:{" "}
+              {formatDateTime(config?.lastSyncAt, language) ??
+                t("connection.never")}
             </span>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={handleSync}
-            disabled={!configured}
-          >
-            {isRunning ? (
-              <Loader2 className="animate-spin" />
-            ) : (
-              <RefreshCw />
+            {config?.lastSyncStatus && (
+              <span>
+                {t(`syncStatus.${config.lastSyncStatus}`, {
+                  defaultValue: config.lastSyncStatus,
+                })}
+              </span>
             )}
-            {isRunning
-              ? t("connection.viewProgress")
-              : t("connection.syncNow")}
-          </Button>
-          <Button asChild type="button" size="sm" variant="outline">
-            <Link to="/import">{t("connection.importLibrary")}</Link>
-          </Button>
-        </div>
-        <p className="text-step-0 text-muted-foreground">{t("connection.importHint")}</p>
+          </div>
+        )}
+
+        {!onboarding && (
+          <>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={handleSync}
+                disabled={!configured}
+              >
+                {isRunning ? (
+                  <Loader2 className="animate-spin" />
+                ) : (
+                  <RefreshCw />
+                )}
+                {isRunning
+                  ? t("connection.viewProgress")
+                  : t("connection.syncNow")}
+              </Button>
+              <Button asChild type="button" size="sm" variant="outline">
+                <Link to="/import">{t("connection.importLibrary")}</Link>
+              </Button>
+            </div>
+            <p className="text-step-0 text-muted-foreground">
+              {t("connection.importHint")}
+            </p>
+          </>
+        )}
       </div>
 
       <div className="space-y-2 rounded-control border border-border p-3">
@@ -483,7 +505,7 @@ function SuwayomiIntegration() {
         <p className="text-step-0 text-muted-foreground">{t("auth.hint")}</p>
       </div>
 
-      {summary && (
+      {!onboarding && summary && (
         <div className="space-y-3 rounded-control border border-border p-3">
           <p className="font-medium text-step-1">{t("summary.title")}</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -559,7 +581,7 @@ function SuwayomiIntegration() {
         </div>
       )}
 
-      {configured && (
+      {!onboarding && configured && (
         <div className="space-y-3">
           <SuwayomiLinks />
 

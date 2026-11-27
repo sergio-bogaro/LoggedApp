@@ -1436,10 +1436,12 @@ export function LibrarySyncIntegrations({
           <DialogHeader>
             <DialogTitle>{t("title", { ns: "suwayomi" })}</DialogTitle>
             <DialogDescription>
-              {t("description", { ns: "suwayomi" })}
+              {onboarding
+                ? t("connection.onboardingDescription", { ns: "suwayomi" })
+                : t("description", { ns: "suwayomi" })}
             </DialogDescription>
           </DialogHeader>
-          <SuwayomiIntegration />
+          <SuwayomiIntegration variant={onboarding ? "onboarding" : "settings"} />
         </DialogContent>
       </Dialog>
 

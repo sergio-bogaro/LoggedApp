@@ -6,6 +6,7 @@ import {
   ANILIST_SYNC_PROVIDER,
   E2E_USER,
   MATRIX_LOG,
+  SUWAYOMI_CONFIG_SAVED,
 } from "./fixtures/data";
 
 test.describe("authentication", () => {
@@ -196,6 +197,39 @@ test.describe("authentication", () => {
     await expect(
       page.getByText("Setup complete. Your libraries are syncing")
     ).toBeVisible();
+  });
+
+  test("keeps the Suwayomi onboarding dialog to connection fields", async ({
+    page,
+  }) => {
+    await signIn(page);
+    await mockApi(page, { suwayomiConfig: SUWAYOMI_CONFIG_SAVED });
+
+    await page.goto("/onboarding");
+    for (let index = 0; index < 4; index += 1) {
+      await page.getByRole("button", { name: "Next" }).click();
+    }
+
+    await page.getByRole("button", { name: /Suwayomi/ }).first().click();
+
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByLabel("Server URL")).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Test connection" })
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Connect", exact: true })
+    ).toBeVisible();
+
+    await expect(
+      dialog.getByRole("button", { name: "Sync now" })
+    ).toHaveCount(0);
+    await expect(
+      dialog.getByRole("button", { name: "Import library" })
+    ).toHaveCount(0);
+    await expect(dialog.getByText("Categories")).toHaveCount(0);
+    await expect(dialog.getByText("Last sync")).toHaveCount(0);
+    await expect(dialog.getByText("Include in global sync")).toHaveCount(0);
   });
 
   test("logs out from the user menu", async ({ page }) => {
