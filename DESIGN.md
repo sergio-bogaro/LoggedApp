@@ -111,8 +111,9 @@ jacking and no runtime motion library. Reduced motion inherits the app-wide 0.01
   accessible names.
 - Onboarding keeps the existing selects and tracking list. It adds a wider top-aligned card,
   labelled progress and a final library-sync step that reuses the provider dialog from
-  Settings; Suwayomi uses a connection-only variant there. The root route redirects to the
-  logbook or login based on the session.
+  Settings; Suwayomi uses a connection-only variant there. Provider fields carry a help
+  popover with where-to-find instructions. The root route redirects to the logbook or login
+  based on the session.
 - No backend, route or database changes. No new runtime dependencies.
 - The sidebar foreground token was darkened and the group-label opacity removed to pass AA on the
   sidebar plane; the breadcrumb line height was raised to 24 px for the mobile tap target.

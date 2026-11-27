@@ -16,6 +16,7 @@ import { toast } from "sonner";
 
 import { TypeMark } from "@/components/tw/generic/badges";
 import { ConfirmDialog } from "@/components/tw/generic/confirmDialog";
+import { ProviderFieldHelp } from "@/components/tw/settings/ProviderFieldHelp";
 import SuwayomiIntegration from "@/components/tw/settings/SuwayomiIntegration";
 import { useSyncRun } from "@/components/tw/sync/SyncRunProvider";
 import { Button } from "@/components/ui/button";
@@ -1028,9 +1029,15 @@ export function LibrarySyncIntegrations({
 
                 {current.authKind === "username" && (
                   <div className="space-y-1.5">
-                    <label className="text-step-1" htmlFor="sync-username">
-                      {t("username")}
-                    </label>
+                    <div className="flex items-center gap-1">
+                      <label className="text-step-1" htmlFor="sync-username">
+                        {t("username")}
+                      </label>
+                      <ProviderFieldHelp
+                        provider={current.id}
+                        field="username"
+                      />
+                    </div>
                     <Input
                       id="sync-username"
                       name="sync-username"
@@ -1054,9 +1061,15 @@ export function LibrarySyncIntegrations({
 
                 {current.id === "mal" && (
                   <div className="space-y-1.5">
-                    <label className="text-step-1" htmlFor="sync-client-id">
-                      {t("clientId")}
-                    </label>
+                    <div className="flex items-center gap-1">
+                      <label className="text-step-1" htmlFor="sync-client-id">
+                        {t("clientId")}
+                      </label>
+                      <ProviderFieldHelp
+                        provider={current.id}
+                        field="clientId"
+                      />
+                    </div>
                     <Input
                       id="sync-client-id"
                       name="sync-client-id"
@@ -1073,9 +1086,12 @@ export function LibrarySyncIntegrations({
 
                 {current.authKind === "token" && (
                   <div className="space-y-1.5">
-                    <label className="text-step-1" htmlFor="sync-token">
-                      {t("token")}
-                    </label>
+                    <div className="flex items-center gap-1">
+                      <label className="text-step-1" htmlFor="sync-token">
+                        {t("token")}
+                      </label>
+                      <ProviderFieldHelp provider={current.id} field="token" />
+                    </div>
                     <Input
                       id="sync-token"
                       name="sync-token"

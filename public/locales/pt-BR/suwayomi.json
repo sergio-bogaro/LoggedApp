@@ -12,6 +12,25 @@
     "saving": "Salvando…",
     "saved": "Configuração salva",
     "onboardingDescription": "Informe a URL do seu servidor Suwayomi e as credenciais de acesso, se necessário.",
+    "urlHelp": {
+      "title": "Onde encontro a URL do servidor?",
+      "steps": [
+        "Use o endereço que abre o Suwayomi no seu navegador.",
+        "Em Docker, geralmente é http://localhost:4567 ou http://IP-DO-SERVIDOR:4567."
+      ],
+      "linkLabel": "Abrir o repositório do Suwayomi",
+      "linkUrl": "https://github.com/Suwayomi/Suwayomi-Server"
+    },
+    "authHelp": {
+      "title": "Onde encontro as credenciais?",
+      "steps": [
+        "Só são necessárias se a autenticação estiver ativada no Suwayomi.",
+        "No server.conf, use server.authUsername e server.authPassword.",
+        "No Docker, use as variáveis AUTH_USERNAME e AUTH_PASSWORD."
+      ],
+      "linkLabel": "Abrir o repositório do Suwayomi",
+      "linkUrl": "https://github.com/Suwayomi/Suwayomi-Server"
+    },
     "urlChangeTitle": "Trocar o servidor do Suwayomi?",
     "urlChangeDescription": "Trocar a URL limpa as credenciais, os mapeamentos de categoria e os vínculos de títulos do servidor anterior. O conteúdo já importado permanece no Logged.",
     "enabled": "Sincronização automática",

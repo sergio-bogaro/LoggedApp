@@ -124,6 +124,17 @@
     "anilist": {
       "label": "AniList",
       "description": "Public anime and manga lists. Uses AniList IDs directly.",
+      "help": {
+        "username": {
+          "title": "Where do I find my username?",
+          "steps": [
+            "Open your AniList profile in the browser.",
+            "The username is the last part of the profile URL: anilist.co/user/your-name."
+          ],
+          "linkLabel": "Open AniList",
+          "linkUrl": "https://anilist.co/"
+        }
+      },
       "statuses": {
         "CURRENT": "Watching/reading",
         "REPEATING": "Rewatching/rereading",
@@ -136,6 +147,26 @@
     "mal": {
       "label": "MyAnimeList",
       "description": "Public anime and manga lists via the official API.",
+      "help": {
+        "username": {
+          "title": "Where do I find my username?",
+          "steps": [
+            "Open your MyAnimeList profile in the browser.",
+            "The username is the last part of the profile URL: myanimelist.net/profile/your-name."
+          ],
+          "linkLabel": "Open MyAnimeList",
+          "linkUrl": "https://myanimelist.net/"
+        },
+        "clientId": {
+          "title": "Where do I find the Client ID?",
+          "steps": [
+            "Sign in to MyAnimeList and open the API settings.",
+            "Create an app or open an existing one and copy the Client ID."
+          ],
+          "linkLabel": "Open MyAnimeList API settings",
+          "linkUrl": "https://myanimelist.net/apiconfig"
+        }
+      },
       "statuses": {
         "watching": "Watching",
         "reading": "Reading",
@@ -149,6 +180,17 @@
     "kitsu": {
       "label": "Kitsu",
       "description": "Public anime and manga library.",
+      "help": {
+        "username": {
+          "title": "Where do I find my username?",
+          "steps": [
+            "Open your Kitsu profile in the browser.",
+            "The username is the last part of the profile URL: kitsu.app/users/your-name."
+          ],
+          "linkLabel": "Open Kitsu",
+          "linkUrl": "https://kitsu.app/"
+        }
+      },
       "statuses": {
         "current": "Watching/reading",
         "completed": "Completed",
@@ -180,6 +222,17 @@
     "letterboxd": {
       "label": "Letterboxd",
       "description": "Recent diary entries via RSS. Full history and watchlist come from the CSV export.",
+      "help": {
+        "username": {
+          "title": "Where do I find my username?",
+          "steps": [
+            "Open your Letterboxd profile in the browser.",
+            "The username is the last part of the profile URL: letterboxd.com/your-name/."
+          ],
+          "linkLabel": "Open Letterboxd",
+          "linkUrl": "https://letterboxd.com/"
+        }
+      },
       "syncPartial": "The sync reads only the ~50 most recent diary entries. Full history and watchlist must be imported from the ZIP export.",
       "statuses": {
         "watched": "Watched"
@@ -188,6 +241,17 @@
     "hardcover": {
       "label": "Hardcover",
       "description": "Reading status, ratings and reviews from Hardcover.",
+      "help": {
+        "token": {
+          "title": "Where do I find my API token?",
+          "steps": [
+            "Sign in to Hardcover and open Account → API.",
+            "Create a new API token and copy it here."
+          ],
+          "linkLabel": "Open Hardcover API settings",
+          "linkUrl": "https://hardcover.app/account/api"
+        }
+      },
       "statuses": {
         "1": "Want to read",
         "2": "Reading",
@@ -200,6 +264,17 @@
     "openlibrary": {
       "label": "Open Library",
       "description": "Public reading log from Open Library.",
+      "help": {
+        "username": {
+          "title": "Where do I find my username?",
+          "steps": [
+            "Open your Open Library profile in the browser.",
+            "The username is the last part of the profile URL: openlibrary.org/people/your-name."
+          ],
+          "linkLabel": "Open Open Library",
+          "linkUrl": "https://openlibrary.org/"
+        }
+      },
       "statuses": {
         "want-to-read": "Want to read",
         "currently-reading": "Currently reading",

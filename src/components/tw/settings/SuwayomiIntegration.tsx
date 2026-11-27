@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/tw/generic/confirmDialog";
+import { FieldHelp } from "@/components/tw/settings/FieldHelp";
 import { SuwayomiLinks } from "@/components/tw/settings/SuwayomiLinks";
 import { useSyncRun } from "@/components/tw/sync/SyncRunProvider";
 import { Button } from "@/components/ui/button";
@@ -152,6 +153,19 @@ function SuwayomiIntegration({
   const configured = config?.configured ?? false;
   const summary: SuwayomiSyncSummary | null = config?.lastSyncSummary ?? null;
   const language = i18n.resolvedLanguage ?? i18n.language;
+
+  const urlHelpStepsRaw = t("connection.urlHelp.steps", {
+    returnObjects: true,
+  });
+  const urlHelpSteps = Array.isArray(urlHelpStepsRaw)
+    ? (urlHelpStepsRaw as string[])
+    : [];
+  const authHelpStepsRaw = t("connection.authHelp.steps", {
+    returnObjects: true,
+  });
+  const authHelpSteps = Array.isArray(authHelpStepsRaw)
+    ? (authHelpStepsRaw as string[])
+    : [];
 
   const actionOptions = useMemo(
     () => [
@@ -329,9 +343,17 @@ function SuwayomiIntegration({
     <div className="max-w-2xl space-y-6">
       <div className="space-y-3">
         <div className="space-y-1.5">
-          <label className="text-step-1" htmlFor="suwayomi-url">
-            {t("connection.url")}
-          </label>
+          <div className="flex items-center gap-1">
+            <label className="text-step-1" htmlFor="suwayomi-url">
+              {t("connection.url")}
+            </label>
+            <FieldHelp
+              title={t("connection.urlHelp.title")}
+              steps={urlHelpSteps}
+              linkLabel={t("connection.urlHelp.linkLabel")}
+              linkUrl={t("connection.urlHelp.linkUrl")}
+            />
+          </div>
           <Input
             id="suwayomi-url"
             name="suwayomi-url"
@@ -346,17 +368,22 @@ function SuwayomiIntegration({
           <Button
             type="button"
             size="sm"
-            variant="outline"
-            onClick={handleTest}
-            disabled={testing || saving}
+            onClick={handleSave}
+            disabled={saving || testing}
           >
-            {testing && <Loader2 className="animate-spin" />}
-            {testing ? t("connection.testing") : t("connection.test")}
-          </Button>
-          <Button type="button" size="sm" onClick={handleSave} disabled={saving}>
             {saving
               ? t("connection.saving")
               : t(onboarding ? "connection.connect" : "connection.save")}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={handleTest}
+            disabled={testing || saving || !configured}
+          >
+            {testing && <Loader2 className="animate-spin" />}
+            {testing ? t("connection.testing") : t("connection.test")}
           </Button>
         </div>
 
@@ -431,7 +458,15 @@ function SuwayomiIntegration({
 
       <div className="space-y-2 rounded-control border border-border p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-medium text-step-1">{t("auth.label")}</p>
+          <div className="flex items-center gap-1">
+            <p className="font-medium text-step-1">{t("auth.label")}</p>
+            <FieldHelp
+              title={t("connection.authHelp.title")}
+              steps={authHelpSteps}
+              linkLabel={t("connection.authHelp.linkLabel")}
+              linkUrl={t("connection.authHelp.linkUrl")}
+            />
+          </div>
           <span className="text-step-0 text-muted-foreground">
             {config?.hasPassword ? t("auth.configured") : t("auth.notConfigured")}
           </span>

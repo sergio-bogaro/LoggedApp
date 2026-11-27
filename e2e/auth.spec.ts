@@ -140,7 +140,20 @@ test.describe("authentication", () => {
     await page.getByRole("button", { name: /AniList/ }).first().click();
 
     const dialog = page.getByRole("dialog");
-    await dialog.getByLabel("Username").fill("e2e-anilist");
+    await expect(
+      dialog.getByRole("button", { name: "Where do I find my username?" })
+    ).toBeVisible();
+    await dialog
+      .getByRole("button", { name: "Where do I find my username?" })
+      .click();
+    await expect(
+      page.getByText("anilist.co/user/your-name.")
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await dialog
+      .getByRole("textbox", { name: "Username" })
+      .fill("e2e-anilist");
 
     const configRequest = page.waitForRequest(
       (request) =>
@@ -213,12 +226,20 @@ test.describe("authentication", () => {
     await page.getByRole("button", { name: /Suwayomi/ }).first().click();
 
     const dialog = page.getByRole("dialog");
-    await expect(dialog.getByLabel("Server URL")).toBeVisible();
+    await expect(
+      dialog.getByRole("textbox", { name: "Server URL" })
+    ).toBeVisible();
     await expect(
       dialog.getByRole("button", { name: "Test connection" })
     ).toBeVisible();
     await expect(
       dialog.getByRole("button", { name: "Connect", exact: true })
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Where do I find the server URL?" })
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Where do I find the credentials?" })
     ).toBeVisible();
 
     await expect(
@@ -230,6 +251,73 @@ test.describe("authentication", () => {
     await expect(dialog.getByText("Categories")).toHaveCount(0);
     await expect(dialog.getByText("Last sync")).toHaveCount(0);
     await expect(dialog.getByText("Include in global sync")).toHaveCount(0);
+  });
+
+  test("enables the Suwayomi connection test only after connecting", async ({
+    page,
+  }) => {
+    await signIn(page);
+    await mockApi(page);
+
+    await page.goto("/onboarding");
+    for (let index = 0; index < 4; index += 1) {
+      await page.getByRole("button", { name: "Next" }).click();
+    }
+
+    await page.getByRole("button", { name: /Suwayomi/ }).first().click();
+
+    const dialog = page.getByRole("dialog");
+    const connectButton = dialog.getByRole("button", {
+      name: "Connect",
+      exact: true,
+    });
+    const testButton = dialog.getByRole("button", {
+      name: "Test connection",
+    });
+
+    await expect(testButton).toBeDisabled();
+
+    await dialog
+      .getByRole("button", { name: "Where do I find the server URL?" })
+      .click();
+    await expect(
+      page.getByText(
+        "In Docker it is usually http://localhost:4567 or http://YOUR-SERVER-IP:4567."
+      )
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await dialog
+      .getByRole("button", { name: "Where do I find the credentials?" })
+      .click();
+    await expect(
+      page.getByText(
+        "Find them in server.conf as server.authUsername and server.authPassword."
+      )
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    const connectBox = await connectButton.boundingBox();
+    const testBox = await testButton.boundingBox();
+    expect(connectBox?.x ?? 0).toBeLessThan(testBox?.x ?? 0);
+
+    await dialog
+      .getByRole("textbox", { name: "Server URL" })
+      .fill("http://suwayomi.local:4567");
+
+    const saveRequest = page.waitForRequest(
+      (request) =>
+        request.method() === "PUT" &&
+        new URL(request.url()).pathname === "/api/suwayomi/config"
+    );
+
+    await connectButton.click();
+
+    expect((await saveRequest).postDataJSON()).toMatchObject({
+      baseUrl: "http://suwayomi.local:4567",
+      enabled: true,
+    });
+    await expect(testButton).toBeEnabled();
   });
 
   test("logs out from the user menu", async ({ page }) => {

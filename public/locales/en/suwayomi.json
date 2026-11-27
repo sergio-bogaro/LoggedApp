@@ -12,6 +12,25 @@
     "saving": "Saving…",
     "saved": "Configuration saved",
     "onboardingDescription": "Enter your Suwayomi server URL and access credentials, if needed.",
+    "urlHelp": {
+      "title": "Where do I find the server URL?",
+      "steps": [
+        "Use the address that opens Suwayomi in your browser.",
+        "In Docker it is usually http://localhost:4567 or http://YOUR-SERVER-IP:4567."
+      ],
+      "linkLabel": "Open the Suwayomi repository",
+      "linkUrl": "https://github.com/Suwayomi/Suwayomi-Server"
+    },
+    "authHelp": {
+      "title": "Where do I find the credentials?",
+      "steps": [
+        "Only needed when authentication is enabled in Suwayomi.",
+        "Find them in server.conf as server.authUsername and server.authPassword.",
+        "In Docker, use the AUTH_USERNAME and AUTH_PASSWORD variables."
+      ],
+      "linkLabel": "Open the Suwayomi repository",
+      "linkUrl": "https://github.com/Suwayomi/Suwayomi-Server"
+    },
     "urlChangeTitle": "Change the Suwayomi server?",
     "urlChangeDescription": "Changing the URL clears credentials, category mappings and title links from the previous server. Content already imported stays in Logged.",
     "enabled": "Automatic sync",

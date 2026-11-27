@@ -139,7 +139,20 @@ test.describe("settings", () => {
     const dialog = page.getByRole("dialog", { name: "Suwayomi" });
     await expect(dialog).toBeVisible();
 
-    await dialog.getByLabel("Server URL").fill("http://suwayomi.local:4567");
+    await dialog
+      .getByRole("textbox", { name: "Server URL" })
+      .fill("http://suwayomi.local:4567");
+
+    const saveButton = dialog
+      .getByRole("button", { name: "Save", exact: true })
+      .first();
+    const testButton = dialog.getByRole("button", { name: "Test connection" });
+
+    await expect(testButton).toBeDisabled();
+
+    const saveBox = await saveButton.boundingBox();
+    const testBox = await testButton.boundingBox();
+    expect(saveBox?.x ?? 0).toBeLessThan(testBox?.x ?? 0);
 
     const saveRequest = page.waitForRequest(
       (request) =>
@@ -147,10 +160,7 @@ test.describe("settings", () => {
         new URL(request.url()).pathname === "/api/suwayomi/config"
     );
 
-    await dialog
-      .getByRole("button", { name: "Save", exact: true })
-      .first()
-      .click();
+    await saveButton.click();
 
     const save = await saveRequest;
     expect(save.postDataJSON()).toMatchObject({
@@ -158,6 +168,7 @@ test.describe("settings", () => {
       enabled: false,
     });
     await expect(page.getByText("Configuration saved")).toBeVisible();
+    await expect(testButton).toBeEnabled();
 
     const testRequest = page.waitForRequest(
       (request) =>
@@ -165,7 +176,7 @@ test.describe("settings", () => {
         new URL(request.url()).pathname === "/api/suwayomi/test"
     );
 
-    await dialog.getByRole("button", { name: "Test connection" }).click();
+    await testButton.click();
     await testRequest;
 
     await expect(
