@@ -353,6 +353,8 @@ export function LibrarySyncIntegrations({
           window.clearInterval(interval);
           setDevice(null);
           toast.error(result.error || t("oauth.expired"));
+          await queryClient.invalidateQueries({ queryKey: ["integrations"] });
+          await queryClient.invalidateQueries({ queryKey: ["integration-statuses"] });
         }
         // `pending` e `slow_down` continuam; o deadline acima encerra o fluxo.
       } catch (error) {
@@ -426,7 +428,7 @@ export function LibrarySyncIntegrations({
     try {
       await refresh();
 
-      if (onboarding && current.authKind !== "oauth") {
+      if (current.authKind !== "oauth") {
         setTesting(true);
         const result = await testIntegration(selected, user.id);
         await refresh();
@@ -438,14 +440,19 @@ export function LibrarySyncIntegrations({
           return;
         }
 
-        toast.success(
-          t("onboarding.connected", {
-            account:
-              result.account || username.trim() || current.account || current.label,
-          })
-        );
-        setSelected(null);
-        return;
+        if (onboarding) {
+          toast.success(
+            t("onboarding.connected", {
+              account:
+                result.account ||
+                username.trim() ||
+                current.account ||
+                current.label,
+            })
+          );
+          setSelected(null);
+          return;
+        }
       }
 
       toast.success(t("saved"));
@@ -471,10 +478,10 @@ export function LibrarySyncIntegrations({
       const result = await testIntegration(selected, user.id);
       if (result.ok) {
         toast.success(t("testOk", { account: result.account || "" }));
-        await refresh();
       } else {
         toast.error(result.error || t("errors.test"));
       }
+      await refresh();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : t("errors.test"));
       await refresh();
@@ -558,7 +565,8 @@ export function LibrarySyncIntegrations({
 
   const includedCount = useMemo(() => {
     const generic = (data ?? []).filter(
-      (provider) => provider.connected && provider.enabled
+      (provider) =>
+        provider.connected && !provider.needsReauth && provider.enabled
     ).length;
     const suwayomi =
       suwayomiConfig?.configured && suwayomiConfig.enabled ? 1 : 0;
@@ -646,6 +654,7 @@ export function LibrarySyncIntegrations({
   visibleProviders.forEach((provider) => {
     const last = formatDateTime(provider.lastSyncAt);
     const notes: ReactNode[] = [];
+    const connected = provider.connected && !provider.needsReauth;
 
     if (provider.needsReauth) {
       notes.push(
@@ -655,7 +664,7 @@ export function LibrarySyncIntegrations({
       );
     }
 
-    if (provider.connected && !provider.baselineCompletedAt) {
+    if (connected && !provider.baselineCompletedAt) {
       notes.push(
         <p key="baseline" className="text-primary">
           {t("initialSync.badge")}
@@ -683,7 +692,7 @@ export function LibrarySyncIntegrations({
       );
     }
 
-    const meta = provider.connected ? (
+    const meta = connected ? (
       <>
         <span>{last ? t("lastSync", { date: last }) : t("neverSynced")}</span>
         <span
@@ -698,7 +707,7 @@ export function LibrarySyncIntegrations({
       </>
     ) : undefined;
 
-    (provider.connected ? configured : pending).push({
+    (connected ? configured : pending).push({
       key: provider.id,
       label: t(`providers.${provider.id}.label`, {
         defaultValue: provider.label,
@@ -710,8 +719,8 @@ export function LibrarySyncIntegrations({
             defaultValue: t("connected"),
           })
         : undefined,
-      connected: provider.connected,
-      statusLabel: provider.connected ? t("connected") : t("connect"),
+      connected,
+      statusLabel: connected ? t("connected") : t("connect"),
       onClick: () => open(provider),
       meta,
       notes: notes.length > 0 ? notes : undefined,

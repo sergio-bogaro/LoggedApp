@@ -71,6 +71,8 @@ export interface ApiScenario {
   suwayomiConfig?: SuwayomiConfig;
   globalSettings?: GlobalSyncSettings;
   syncProviders?: SyncProviderInfo[];
+  syncTestOk?: boolean;
+  suwayomiTestOk?: boolean;
 }
 
 interface ApiState {
@@ -88,6 +90,8 @@ interface ApiState {
   suwayomiConfig: SuwayomiConfig;
   globalSettings: GlobalSyncSettings;
   syncProviders: SyncProviderInfo[];
+  syncTestOk: boolean;
+  suwayomiTestOk: boolean;
 }
 
 async function json(route: Route, body: unknown, status = 200) {
@@ -326,6 +330,8 @@ export async function mockApi(page: Page, scenario: ApiScenario = {}) {
     suwayomiConfig: { ...(scenario.suwayomiConfig ?? SUWAYOMI_CONFIG) },
     globalSettings: { ...(scenario.globalSettings ?? GLOBAL_SYNC_SETTINGS) },
     syncProviders: structuredClone(scenario.syncProviders ?? SYNC_PROVIDERS),
+    syncTestOk: scenario.syncTestOk ?? true,
+    suwayomiTestOk: scenario.suwayomiTestOk ?? true,
   };
 
   await page.route(`${API_ORIGIN}/**`, async (route) => {
@@ -886,10 +892,13 @@ export async function mockApi(page: Page, scenario: ApiScenario = {}) {
     if (/^\/api\/integrations\/[^/]+\/test$/.test(path) && method === "POST") {
       const providerId = path.split("/")[3];
       const provider = state.syncProviders.find((item) => item.id === providerId);
+      if (provider) provider.needsReauth = !state.syncTestOk;
       await json(route, {
-        ok: true,
-        account: provider?.username ?? provider?.label ?? providerId,
-        error: null,
+        ok: state.syncTestOk,
+        account: state.syncTestOk
+          ? provider?.username ?? provider?.label ?? providerId
+          : null,
+        error: state.syncTestOk ? null : "Test failed",
       });
       return;
     }
@@ -923,10 +932,10 @@ export async function mockApi(page: Page, scenario: ApiScenario = {}) {
 
     if (path === "/api/suwayomi/test" && method === "POST") {
       await json(route, {
-        ok: true,
-        serverName: "Suwayomi",
-        version: "1.0.0",
-        error: null,
+        ok: state.suwayomiTestOk,
+        serverName: state.suwayomiTestOk ? "Suwayomi" : null,
+        version: state.suwayomiTestOk ? "1.0.0" : null,
+        error: state.suwayomiTestOk ? null : "Test failed",
       });
       return;
     }

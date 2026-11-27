@@ -27,6 +27,7 @@ import type {
   SuwayomiCategory,
   SuwayomiConfigPayload,
   SuwayomiSyncSummary,
+  SuwayomiTestResponse,
 } from "@/types/suwayomi";
 
 const noAutofillProps = {
@@ -223,6 +224,44 @@ function SuwayomiIntegration({
     }
   };
 
+  const runConnectionTest = async (): Promise<SuwayomiTestResponse | null> => {
+    if (!user) return null;
+
+    const url = baseUrl.trim();
+    if (!url) {
+      toast.error(t("errors.urlRequired"));
+      return null;
+    }
+    if (authOpen && (!username.trim() || !password)) {
+      toast.error(t("auth.required"));
+      return null;
+    }
+
+    setTesting(true);
+    try {
+      const result = await suwayomiApi.testConnection({
+        userId: user.id,
+        baseUrl: url,
+        ...(authOpen ? { username: username.trim(), password } : {}),
+      });
+      if (!result.ok) {
+        toast.error(result.error || t("errors.test"));
+      }
+      return result;
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : t("errors.test"));
+      return null;
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  const saveWithVerification = async (): Promise<boolean> => {
+    const result = await runConnectionTest();
+    if (!result?.ok) return false;
+    return persistConfig();
+  };
+
   const handleSave = () => {
     const url = baseUrl.trim();
     if (!url) {
@@ -238,42 +277,18 @@ function SuwayomiIntegration({
       setConfirmUrlChange(true);
       return;
     }
-    void persistConfig();
+    void saveWithVerification();
   };
 
   const handleTest = async () => {
-    if (!user) return;
-    const url = baseUrl.trim();
-    if (!url) {
-      toast.error(t("errors.urlRequired"));
-      return;
-    }
-    if (authOpen && (!username.trim() || !password)) {
-      toast.error(t("auth.required"));
-      return;
-    }
-
-    setTesting(true);
-    try {
-      const result = await suwayomiApi.testConnection({
-        userId: user.id,
-        baseUrl: url,
-        ...(authOpen ? { username: username.trim(), password } : {}),
-      });
-      if (result.ok) {
-        toast.success(
-          t("connection.success", {
-            name: result.serverName ?? "Suwayomi",
-            version: result.version ?? "",
-          })
-        );
-      } else {
-        toast.error(result.error || t("errors.test"));
-      }
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : t("errors.test"));
-    } finally {
-      setTesting(false);
+    const result = await runConnectionTest();
+    if (result?.ok) {
+      toast.success(
+        t("connection.success", {
+          name: result.serverName ?? "Suwayomi",
+          version: result.version ?? "",
+        })
+      );
     }
   };
 
@@ -283,6 +298,11 @@ function SuwayomiIntegration({
       return;
     }
     setSavingAuth(true);
+    const verified = await runConnectionTest();
+    if (!verified?.ok) {
+      setSavingAuth(false);
+      return;
+    }
     const ok = await persistConfig({
       username: username.trim(),
       password,
@@ -701,7 +721,7 @@ function SuwayomiIntegration({
         confirmLabel={t("connection.save")}
         isPending={saving}
         onConfirm={() => {
-          void persistConfig().then((ok) => {
+          void saveWithVerification().then((ok) => {
             if (ok) setConfirmUrlChange(false);
           });
         }}

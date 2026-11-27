@@ -320,6 +320,80 @@ test.describe("authentication", () => {
     await expect(testButton).toBeEnabled();
   });
 
+  test("does not keep a provider connected when verification fails", async ({
+    page,
+  }) => {
+    await signIn(page);
+    await mockApi(page, {
+      syncProviders: [{ ...ANILIST_SYNC_PROVIDER }],
+      syncTestOk: false,
+    });
+
+    await page.goto("/onboarding");
+    for (let index = 0; index < 4; index += 1) {
+      await page.getByRole("button", { name: "Next" }).click();
+    }
+
+    await page.getByRole("button", { name: /AniList/ }).first().click();
+
+    const dialog = page.getByRole("dialog");
+    await dialog
+      .getByRole("textbox", { name: "Username" })
+      .fill("e2e-anilist");
+    await dialog.getByRole("button", { name: "Connect", exact: true }).click();
+
+    await expect(dialog.getByText("Test failed")).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await expect(
+      page.getByRole("checkbox", { name: "Sync my libraries now" })
+    ).toHaveCount(0);
+  });
+
+  test("does not save Suwayomi when its connection test fails", async ({
+    page,
+  }) => {
+    await signIn(page);
+    await mockApi(page, { suwayomiTestOk: false });
+
+    await page.goto("/onboarding");
+    for (let index = 0; index < 4; index += 1) {
+      await page.getByRole("button", { name: "Next" }).click();
+    }
+
+    await page.getByRole("button", { name: /Suwayomi/ }).first().click();
+
+    const dialog = page.getByRole("dialog");
+    await dialog
+      .getByRole("textbox", { name: "Server URL" })
+      .fill("http://suwayomi.local:4567");
+
+    let saved = false;
+    page.on("request", (request) => {
+      if (
+        request.method() === "PUT" &&
+        new URL(request.url()).pathname === "/api/suwayomi/config"
+      ) {
+        saved = true;
+      }
+    });
+
+    const testRequest = page.waitForRequest(
+      (request) =>
+        request.method() === "POST" &&
+        new URL(request.url()).pathname === "/api/suwayomi/test"
+    );
+
+    await dialog.getByRole("button", { name: "Connect", exact: true }).click();
+    await testRequest;
+
+    await expect(page.getByText("Test failed")).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Test connection" })
+    ).toBeDisabled();
+    expect(saved).toBe(false);
+  });
+
   test("logs out from the user menu", async ({ page }) => {
     await signIn(page);
     await mockApi(page, { logs: [MATRIX_LOG] });

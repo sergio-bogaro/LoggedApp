@@ -154,6 +154,11 @@ test.describe("settings", () => {
     const testBox = await testButton.boundingBox();
     expect(saveBox?.x ?? 0).toBeLessThan(testBox?.x ?? 0);
 
+    const firstTestRequest = page.waitForRequest(
+      (request) =>
+        request.method() === "POST" &&
+        new URL(request.url()).pathname === "/api/suwayomi/test"
+    );
     const saveRequest = page.waitForRequest(
       (request) =>
         request.method() === "PUT" &&
@@ -162,6 +167,7 @@ test.describe("settings", () => {
 
     await saveButton.click();
 
+    await firstTestRequest;
     const save = await saveRequest;
     expect(save.postDataJSON()).toMatchObject({
       baseUrl: "http://suwayomi.local:4567",
@@ -170,14 +176,14 @@ test.describe("settings", () => {
     await expect(page.getByText("Configuration saved")).toBeVisible();
     await expect(testButton).toBeEnabled();
 
-    const testRequest = page.waitForRequest(
+    const manualTestRequest = page.waitForRequest(
       (request) =>
         request.method() === "POST" &&
         new URL(request.url()).pathname === "/api/suwayomi/test"
     );
 
     await testButton.click();
-    await testRequest;
+    await manualTestRequest;
 
     await expect(
       page.getByText("Connected to Suwayomi 1.0.0")
