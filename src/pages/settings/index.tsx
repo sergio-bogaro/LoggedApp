@@ -65,7 +65,7 @@ function SettingsPage() {
   );
 
   return (
-    <div className="w-full max-w-[96rem] pb-12">
+    <div className="w-full pb-12">
       <header className="border-b border-border pb-4">
         <h1 className="font-serif text-step-5 font-medium">
           {t("settings.title")}

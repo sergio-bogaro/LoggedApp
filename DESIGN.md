@@ -4,14 +4,14 @@ The interface has four page families. They share the tokens in `src/index.css`; 
 
 | Family | Screens | Width | Title | Rhythm |
 | --- | --- | --- | --- | --- |
-| Data | home, list, logs, favorites, backlog, views, collection, import, search | 96 rem, 16 px gutter | `PageHeader`, `step-5` | header to content 24 px; blocks 24 px; sections 32 px |
-| Document | settings | 96 rem | `step-5` | the colophon below |
+| Data | home, list, logs, favorites, backlog, views, collection, import, search | available width, 16 px gutter | `PageHeader`, `step-5` | header to content 24 px; blocks 24 px; sections 32 px |
+| Document | settings | available width, 16 px gutter | `step-5` | the colophon below |
 | Detail | media details | 1100 px, centred | hero `step-6` | internal |
 | Entry | login, register, onboarding, 404 | 448 px centred; onboarding 672 px top-aligned | `step-5` | `EntryCard` |
 
 ## App chrome
 
-- One sticky top bar: 56 px tall, 16 px gutter and the same 96 rem cap as the page shell, closed by a hairline.
+- One sticky top bar: 56 px tall, 16 px gutter and the same available width as the page shell, closed by a hairline.
 - Bar controls keep the 36 px control size (44 px on coarse pointers); never shrink the bar to the height of a single control. The sidebar trigger, separator and breadcrumbs share one row.
 - Breadcrumbs are UI text (`step-1`); the current crumb is `font-medium`. The user menu is an icon button aligned to the content's right edge.
 
@@ -65,11 +65,11 @@ summary bar shows which types are on at a glance.
 - **Type:** Newsreader for display, numerals and section headings; Archivo for UI and body. The
   page title uses `text-step-5` (28 px); section titles `text-step-4` (23 px); body `step-1`. The
   specimen is compact: `Aa` at 2.5 rem and its headline at `step-3`.
-- **Grid:** a single column. The page shell caps at 96 rem (1536 px) and stays aligned to the app's
-  left gutter. At 1440 it fills the 1152 px content width; at 1920 and 2560 it stops at 1536 px.
-  The chapter index is a horizontal strip above the sections at every breakpoint. The tracking
-  list caps at 56 rem and the appearance pair at 64 rem, so controls stay attached to their labels
-  on wide screens.
+- **Grid:** a single column. The page shell fills the width left by the sidebar and stays aligned
+  to the app's left gutter. Collapsing the sidebar gives the extra space to the content. Local
+  reading and control measures still cap long text, the tracking list at 56 rem and the appearance
+  pair at 64 rem, so controls stay attached to their labels on wide screens. The chapter index is
+  a horizontal strip above the sections at every breakpoint.
 - **Rhythm:** four numbered sections separated by hairlines and `py-6`. Each section is a different
   layout family: asymmetric pair (appearance), index list (tracking), definition rows (keys),
   schedule band plus provider index (libraries). Content hangs from the same 32 px indent as the
@@ -123,15 +123,15 @@ jacking and no runtime motion library. Reduced motion inherits the app-wide 0.01
 Checked at 2560, 1920, 1440 and 390 px, in all six themes. The top-strip pass has 55 checks: the
 title at 28 px, the four section titles at 23 px, the strip above the first section at every
 width, no vertical marker, one active underline, the strip without scroll at 1440 and scrollable
-at 390, content at 1152 px and 1536 px, the specimen at 288 px, the tracking list at 896 px, the
-switch 816 px from its label, the 32 px gap between controls and specimen, the index click and
+at 390, content filling the available width, the specimen at 288 px, the tracking list at 896 px,
+the switch 816 px from its label, the 32 px gap between controls and specimen, the index click and
 destination lock, the scroll spy, no horizontal overflow, console errors, and axe. The theme pass
 adds 12 checks for the class names, planes and overflow of light, dark, purple-light, purple-dark,
 green-light and green-dark. The earlier behavior pass still covers reduced motion, theme and
 palette, rating, switches, key editing, sync states and the provider dialog. Axe reports no
-serious or critical violations on desktop and mobile. At 1440 the page fills the 1152 px content
-width; at 1920 and 2560 the shell stops at 1536 px and keeps the app's left gutter. No console
-errors, no targets below 24 px, and all content remains visible under reduced motion.
+serious or critical violations on desktop and mobile. At 1440, 1920 and 2560 the page fills the
+width left by the sidebar and keeps the app's left gutter. No console errors, no targets below
+24 px, and all content remains visible under reduced motion.
 
 ## Files
 

@@ -16,7 +16,7 @@ function InternalLayout() {
         <SidebarInset>
           <header className="sticky top-0 z-10 shrink-0 border-b bg-background">
             <div className="flex h-14 w-full items-center px-4">
-              <div className="flex w-full min-w-0 max-w-[96rem] items-center gap-2">
+              <div className="flex w-full min-w-0 items-center gap-2">
                 <SidebarTrigger />
                 <Separator orientation="vertical" className="h-4" />
                 <Header />
@@ -25,7 +25,7 @@ function InternalLayout() {
           </header>
 
           <div className="flex min-w-0 flex-1 flex-col gap-4 p-4">
-            <div className="w-full max-w-[96rem] flex-1">
+            <div data-slot="app-content" className="w-full flex-1">
               <Outlet />
             </div>
           </div>
