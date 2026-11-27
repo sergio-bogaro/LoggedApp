@@ -6,6 +6,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import InternalLayout from "./layouts/internal";
 
 const LoginPage = lazy(() => import("./pages/auth/login"));
+const LogoutPage = lazy(() => import("./pages/auth/logout"));
 const RegisterPage = lazy(() => import("./pages/auth/register"));
 const ImportPage = lazy(() => import("./pages/import"));
 const BacklogPage = lazy(() => import("./pages/media/backlog/BacklogPage"));
@@ -36,6 +37,7 @@ export function Router() {
       <Routes>
         <Route path="/" element={<WelcomePage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/logout" element={<LogoutPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
         <Route

@@ -41,7 +41,7 @@ export function getTrackFlags(user: User | null): MediaTrackValues {
   const result = {} as MediaTrackValues;
   for (const type of Object.values(MediaTypeEnum)) {
     const camelValue = user?.[trackFlagByType[type]];
-    const legacyValue = legacyUser[legacyTrackFlagByType[type]];
+    const legacyValue = legacyUser?.[legacyTrackFlagByType[type]];
     result[type] = camelValue ?? legacyValue ?? true;
   }
 
