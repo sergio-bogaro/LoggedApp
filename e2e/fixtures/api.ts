@@ -87,6 +87,7 @@ interface ApiState {
   igdbConfigured: boolean;
   suwayomiConfig: SuwayomiConfig;
   globalSettings: GlobalSyncSettings;
+  syncProviders: SyncProviderInfo[];
 }
 
 async function json(route: Route, body: unknown, status = 200) {
@@ -324,6 +325,7 @@ export async function mockApi(page: Page, scenario: ApiScenario = {}) {
     igdbConfigured: scenario.igdbConfigured ?? true,
     suwayomiConfig: { ...(scenario.suwayomiConfig ?? SUWAYOMI_CONFIG) },
     globalSettings: { ...(scenario.globalSettings ?? GLOBAL_SYNC_SETTINGS) },
+    syncProviders: structuredClone(scenario.syncProviders ?? SYNC_PROVIDERS),
   };
 
   await page.route(`${API_ORIGIN}/**`, async (route) => {
@@ -796,6 +798,31 @@ export async function mockApi(page: Page, scenario: ApiScenario = {}) {
       return;
     }
 
+    if (path === "/api/integrations/sync-runs" && method === "POST") {
+      await json(route, {
+        started: true,
+        run: {
+          id: "sync-run-e2e",
+          userId: 1,
+          scope: "all",
+          status: "running",
+          phase: "working",
+          label: "Sync",
+          providerIndex: 0,
+          providerTotal: state.syncProviders.filter(
+            (provider) => provider.connected && provider.enabled
+          ).length,
+          done: 0,
+          total: 0,
+          providers: [],
+          startedAt: "2026-11-27T10:00:00Z",
+          finishedAt: null,
+          summary: null,
+        },
+      });
+      return;
+    }
+
     if (path.startsWith("/api/integrations/sync-runs/") && method === "GET") {
       await json(route, {
         id: path.split("/").pop(),
@@ -828,7 +855,42 @@ export async function mockApi(page: Page, scenario: ApiScenario = {}) {
     }
 
     if (path === "/api/integrations" && method === "GET") {
-      await json(route, scenario.syncProviders ?? SYNC_PROVIDERS);
+      await json(route, state.syncProviders);
+      return;
+    }
+
+    if (/^\/api\/integrations\/[^/]+\/config$/.test(path) && method === "PUT") {
+      const providerId = path.split("/")[3];
+      const provider = state.syncProviders.find((item) => item.id === providerId);
+      if (!provider) {
+        await json(route, { detail: "Not found" }, 404);
+        return;
+      }
+
+      const body = readBody(route);
+      const username = optionalStr(body.username);
+      const token = optionalStr(body.token);
+      provider.enabled = Boolean(body.enabled);
+      provider.updatesPerDay = optionalNumber(body.updatesPerDay) ?? 4;
+      provider.username = username ?? provider.username;
+      provider.connected = Boolean(
+        username || token || provider.connected
+      );
+      provider.hasToken = Boolean(token || provider.hasToken);
+      provider.account = username ?? provider.account;
+
+      await json(route, provider);
+      return;
+    }
+
+    if (/^\/api\/integrations\/[^/]+\/test$/.test(path) && method === "POST") {
+      const providerId = path.split("/")[3];
+      const provider = state.syncProviders.find((item) => item.id === providerId);
+      await json(route, {
+        ok: true,
+        account: provider?.username ?? provider?.label ?? providerId,
+        error: null,
+      });
       return;
     }
 

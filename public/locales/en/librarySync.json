@@ -107,6 +107,19 @@
     "noneConfigured": "No integration configured yet. Choose a provider below.",
     "allConfigured": "All integrations are configured."
   },
+  "onboarding": {
+    "connectionHint": "We will verify the connection before adding it.",
+    "groups": {
+      "connected": "Connected",
+      "available": "Available"
+    },
+    "connect": "Connect",
+    "connected": "Connected as {{account}}.",
+    "filteredHint": "{{count}} more provider(s) match other media types.",
+    "showAll": "Show all providers",
+    "showRecommended": "Show recommended only",
+    "empty": "No providers match the selected media types."
+  },
   "providers": {
     "anilist": {
       "label": "AniList",

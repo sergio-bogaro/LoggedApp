@@ -107,6 +107,19 @@
     "noneConfigured": "Nenhuma integração configurada ainda. Escolha um provedor abaixo.",
     "allConfigured": "Todas as integrações estão configuradas."
   },
+  "onboarding": {
+    "connectionHint": "Vamos verificar a conexão antes de adicioná-la.",
+    "groups": {
+      "connected": "Conectadas",
+      "available": "Disponíveis"
+    },
+    "connect": "Conectar",
+    "connected": "Conectado como {{account}}.",
+    "filteredHint": "Mais {{count}} provedor(es) correspondem a outros tipos de mídia.",
+    "showAll": "Mostrar todos os provedores",
+    "showRecommended": "Mostrar apenas recomendados",
+    "empty": "Nenhum provedor corresponde aos tipos de mídia selecionados."
+  },
   "providers": {
     "anilist": {
       "label": "AniList",

@@ -7,7 +7,7 @@ The interface has four page families. They share the tokens in `src/index.css`; 
 | Data | home, list, logs, favorites, backlog, views, collection, import, search | 96 rem, 16 px gutter | `PageHeader`, `step-5` | header to content 24 px; blocks 24 px; sections 32 px |
 | Document | settings | 96 rem | `step-5` | the colophon below |
 | Detail | media details | 1100 px, centred | hero `step-6` | internal |
-| Entry | welcome, login, register, onboarding, 404 | 448 px centred | `step-5` | `EntryCard` |
+| Entry | welcome, login, register, onboarding, 404 | 448 px centred; onboarding 672 px top-aligned | `step-5` | `EntryCard` |
 
 ## App chrome
 
@@ -109,7 +109,9 @@ jacking and no runtime motion library. Reduced motion inherits the app-wide 0.01
   disables without credentials, with the hint attached to the field) and the status mapping behind
   a native disclosure. The Suwayomi dialog keeps its internals; its category selects now have
   accessible names.
-- Onboarding and welcome keep the existing selects and tracking list.
+- Onboarding and welcome keep the existing selects and tracking list. Onboarding adds a
+  wider top-aligned card, labelled progress and a final library-sync step that reuses the
+  provider dialog from Settings.
 - No backend, route or database changes. No new runtime dependencies.
 - The sidebar foreground token was darkened and the group-label opacity removed to pass AA on the
   sidebar plane; the breadcrumb line height was raised to 24 px for the mobile tap target.

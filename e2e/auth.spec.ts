@@ -2,7 +2,11 @@ import { expect, test } from "@playwright/test";
 
 import { mockApi } from "./fixtures/api";
 import { signIn } from "./fixtures/auth";
-import { E2E_USER, MATRIX_LOG } from "./fixtures/data";
+import {
+  ANILIST_SYNC_PROVIDER,
+  E2E_USER,
+  MATRIX_LOG,
+} from "./fixtures/data";
 
 test.describe("authentication", () => {
   test("redirects protected pages to login", async ({ page }) => {
@@ -58,6 +62,7 @@ test.describe("authentication", () => {
     await page.getByRole("button", { name: "Next" }).click();
     await page.getByRole("button", { name: "Next" }).click();
     await page.getByRole("button", { name: "Next" }).click();
+    await page.getByRole("button", { name: "Next" }).click();
 
     const updateUser = page.waitForRequest(
       (request) =>
@@ -78,6 +83,87 @@ test.describe("authentication", () => {
 
     const stored = await page.evaluate(() => localStorage.getItem("user"));
     expect(stored).toContain("new-reader");
+  });
+
+  test("connects a library during onboarding and starts the first sync", async ({
+    page,
+  }) => {
+    await signIn(page);
+    await mockApi(page, {
+      syncProviders: [{ ...ANILIST_SYNC_PROVIDER }],
+    });
+
+    await page.goto("/onboarding");
+    await expect(page.getByText("Welcome to Logged")).toBeVisible();
+
+    for (let index = 0; index < 4; index += 1) {
+      await page.getByRole("button", { name: "Next" }).click();
+    }
+
+    await expect(
+      page.getByRole("heading", { name: "Bring your library" })
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: /AniList/ }).first().click();
+
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Username").fill("e2e-anilist");
+
+    const configRequest = page.waitForRequest(
+      (request) =>
+        request.method() === "PUT" &&
+        new URL(request.url()).pathname === "/api/integrations/anilist/config"
+    );
+    const testRequest = page.waitForRequest(
+      (request) =>
+        request.method() === "POST" &&
+        new URL(request.url()).pathname === "/api/integrations/anilist/test"
+    );
+
+    await dialog.getByRole("button", { name: "Connect", exact: true }).click();
+
+    const config = await configRequest;
+    expect(config.postDataJSON()).toMatchObject({
+      userId: 1,
+      enabled: true,
+      username: "e2e-anilist",
+    });
+    await testRequest;
+    await expect(dialog).not.toBeVisible();
+
+    const syncSwitch = page.getByRole("checkbox", {
+      name: "Sync my libraries now",
+    });
+    await expect(syncSwitch).toBeChecked();
+
+    const updateUser = page.waitForRequest(
+      (request) =>
+        request.method() === "PUT" &&
+        new URL(request.url()).pathname === "/auth/users/1"
+    );
+    const startSync = page.waitForRequest(
+      (request) =>
+        request.method() === "POST" &&
+        new URL(request.url()).pathname === "/api/integrations/sync-runs"
+    );
+
+    await page.getByRole("button", { name: "Finish" }).click();
+
+    const update = await updateUser;
+    expect(update.postDataJSON()).toMatchObject({
+      trackMovies: true,
+      trackAnime: true,
+      trackBooks: true,
+    });
+    expect((await startSync).postDataJSON()).toMatchObject({
+      userId: 1,
+      scope: "all",
+    });
+
+    await expect(page).toHaveURL(/\/media\/home$/);
+    await expect(
+      page.getByText("Setup complete. Your libraries are syncing")
+    ).toBeVisible();
   });
 
   test("logs out from the user menu", async ({ page }) => {

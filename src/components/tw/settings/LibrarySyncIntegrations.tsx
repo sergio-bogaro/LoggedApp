@@ -206,11 +206,24 @@ function ProviderRow({
   );
 }
 
-export function LibrarySyncIntegrations() {
+type LibrarySyncIntegrationsProps = {
+  variant?: "settings" | "onboarding";
+  visibleTypes?: Partial<Record<MediaTypeEnum, boolean>>;
+  onSyncableCountChange?: (count: number) => void;
+};
+
+export function LibrarySyncIntegrations({
+  variant = "settings",
+  visibleTypes,
+  onSyncableCountChange,
+}: LibrarySyncIntegrationsProps = {}) {
   const { t } = useTranslation("librarySync");
   const { user } = useAppSelector((state) => state.auth);
   const queryClient = useQueryClient();
   const { isRunning, startSync } = useSyncRun();
+  const onboarding = variant === "onboarding";
+  const [showAll, setShowAll] = useState(false);
+  const [connectionError, setConnectionError] = useState<string | null>(null);
   const [dismissedPartial, setDismissedPartial] = useState<string[]>(() =>
     readDismissedPartial(user?.id)
   );
@@ -251,7 +264,7 @@ export function LibrarySyncIntegrations() {
   const { data: globalSettings, isLoading: globalLoading } = useQuery({
     queryKey: ["global-sync-settings", user?.id],
     queryFn: () => getGlobalSyncSettings(user!.id),
-    enabled: !!user,
+    enabled: !!user && !onboarding,
     refetchOnWindowFocus: false,
   });
 
@@ -287,18 +300,23 @@ export function LibrarySyncIntegrations() {
   const statusesQuery = useQuery({
     queryKey: ["integration-statuses", user?.id, selected],
     queryFn: () => listIntegrationStatuses(selected!, user!.id),
-    enabled: !!user && !!selected && current?.statusMapping !== false,
+    enabled:
+      !!user &&
+      !!selected &&
+      !onboarding &&
+      current?.statusMapping !== false,
     refetchOnWindowFocus: false,
   });
 
   useEffect(() => {
     if (!current) return;
-    setEnabled(current.enabled);
+    setEnabled(onboarding && !current.connected ? true : current.enabled);
     setUsername(current.username ?? "");
     setClientId(current.clientId ?? "");
     setToken("");
     setDevice(null);
-  }, [current?.id]);  
+    setConnectionError(null);
+  }, [current?.id, onboarding]);
 
   useEffect(() => {
     if (statusesQuery.data?.statuses) {
@@ -325,6 +343,7 @@ export function LibrarySyncIntegrations() {
           toast.success(t("oauth.connected"));
           await queryClient.invalidateQueries({ queryKey: ["integrations"] });
           await queryClient.invalidateQueries({ queryKey: ["integration-statuses"] });
+          if (onboarding) setSelected(null);
         } else if (result.status === "denied") {
           window.clearInterval(interval);
           setDevice(null);
@@ -342,7 +361,7 @@ export function LibrarySyncIntegrations() {
       }
     }, Math.max(device.interval || 5, 2) * 1000);
     return () => window.clearInterval(interval);
-  }, [device, selected, user, queryClient, t]);
+  }, [device, selected, user, queryClient, t, onboarding]);
 
   const actionLabel = (action: SyncAction) =>
     t(`actions.${action}`, { defaultValue: action });
@@ -384,6 +403,8 @@ export function LibrarySyncIntegrations() {
   const handleSave = async () => {
     if (!user || !selected || !current) return;
     setSaving(true);
+    setConnectionError(null);
+
     try {
       await saveIntegrationConfig(selected, {
         userId: user.id,
@@ -393,12 +414,52 @@ export function LibrarySyncIntegrations() {
         clientId: clientId.trim() || undefined,
         token: current.authKind === "token" ? token.trim() || undefined : undefined,
       });
-      toast.success(t("saved"));
-      await refresh();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : t("errors.save"));
+      const message = error instanceof Error ? error.message : t("errors.save");
+      setConnectionError(message);
+      toast.error(message);
+      setSaving(false);
+      return;
+    }
+
+    try {
+      await refresh();
+
+      if (onboarding && current.authKind !== "oauth") {
+        setTesting(true);
+        const result = await testIntegration(selected, user.id);
+        await refresh();
+
+        if (!result.ok) {
+          const message = result.error || t("errors.test");
+          setConnectionError(message);
+          toast.error(message);
+          return;
+        }
+
+        toast.success(
+          t("onboarding.connected", {
+            account:
+              result.account || username.trim() || current.account || current.label,
+          })
+        );
+        setSelected(null);
+        return;
+      }
+
+      toast.success(t("saved"));
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : onboarding
+            ? t("errors.test")
+            : t("errors.save");
+      setConnectionError(message);
+      toast.error(message);
     } finally {
       setSaving(false);
+      setTesting(false);
     }
   };
 
@@ -503,6 +564,36 @@ export function LibrarySyncIntegrations() {
     return generic + suwayomi;
   }, [data, suwayomiConfig]);
 
+  useEffect(() => {
+    onSyncableCountChange?.(includedCount);
+  }, [includedCount, onSyncableCountChange]);
+
+  const hasTypeFilter = Boolean(
+    visibleTypes && Object.values(visibleTypes).some(Boolean)
+  );
+  const isRelevant = (types: MediaTypeEnum[]) =>
+    !hasTypeFilter || types.some((type) => visibleTypes?.[type]);
+
+  const providers = data ?? [];
+  const visibleProviders =
+    onboarding && !showAll
+      ? providers.filter(
+        (provider) =>
+          provider.connected || isRelevant(provider.mediaTypes ?? [])
+      )
+      : providers;
+
+  const suwayomiConfigured = Boolean(suwayomiConfig?.configured);
+  const showSuwayomi =
+    !onboarding ||
+    showAll ||
+    suwayomiConfigured ||
+    isRelevant([MediaTypeEnum.MANGA]);
+  const hiddenCount =
+    providers.length -
+    visibleProviders.length +
+    (showSuwayomi ? 0 : 1);
+
   const summary = current?.lastSyncSummary as Record<string, unknown> | null | undefined;
   const summaryNumber = (key: string) => Number(summary?.[key] ?? 0);
   const canSave = !current
@@ -515,7 +606,6 @@ export function LibrarySyncIntegrations() {
 
   const configured: ProviderView[] = [];
   const pending: ProviderView[] = [];
-  const suwayomiConfigured = Boolean(suwayomiConfig?.configured);
   const suwayomiLastSync = formatDateTime(suwayomiConfig?.lastSyncAt);
 
   const suwayomiMeta = suwayomiConfigured ? (
@@ -539,18 +629,20 @@ export function LibrarySyncIntegrations() {
     </>
   ) : undefined;
 
-  (suwayomiConfigured ? configured : pending).push({
-    key: "suwayomi",
-    label: t("title", { ns: "suwayomi" }),
-    mediaTypes: [MediaTypeEnum.MANGA],
-    subtitle: suwayomiConfigured ? suwayomiConfig?.baseUrl ?? "" : undefined,
-    connected: suwayomiConfigured,
-    statusLabel: suwayomiConfigured ? t("connected") : t("connect"),
-    onClick: () => setSuwayomiOpen(true),
-    meta: suwayomiMeta,
-  });
+  if (showSuwayomi) {
+    (suwayomiConfigured ? configured : pending).push({
+      key: "suwayomi",
+      label: t("title", { ns: "suwayomi" }),
+      mediaTypes: [MediaTypeEnum.MANGA],
+      subtitle: suwayomiConfigured ? suwayomiConfig?.baseUrl ?? "" : undefined,
+      connected: suwayomiConfigured,
+      statusLabel: suwayomiConfigured ? t("connected") : t("connect"),
+      onClick: () => setSuwayomiOpen(true),
+      meta: suwayomiMeta,
+    });
+  }
 
-  (data ?? []).forEach((provider) => {
+  visibleProviders.forEach((provider) => {
     const last = formatDateTime(provider.lastSyncAt);
     const notes: ReactNode[] = [];
 
@@ -570,7 +662,11 @@ export function LibrarySyncIntegrations() {
       );
     }
 
-    if (provider.syncPartial && !dismissedPartial.includes(provider.id)) {
+    if (
+      !onboarding &&
+      provider.syncPartial &&
+      !dismissedPartial.includes(provider.id)
+    ) {
       notes.push(
         <p key="partial" className="text-muted-foreground">
           {t("partialSync.badge")}
@@ -578,7 +674,7 @@ export function LibrarySyncIntegrations() {
       );
     }
 
-    if (provider.pendingReview > 0) {
+    if (!onboarding && provider.pendingReview > 0) {
       notes.push(
         <p key="review" className="text-amber-600 dark:text-amber-400">
           {t("summary.pendingReview", { count: provider.pendingReview })}
@@ -623,7 +719,7 @@ export function LibrarySyncIntegrations() {
 
   return (
     <div className="space-y-4">
-      {globalLoading ? (
+      {!onboarding && (globalLoading ? (
         <Skeleton className="h-28 w-full" />
       ) : (
         <div className="border-y border-border py-4">
@@ -768,7 +864,7 @@ export function LibrarySyncIntegrations() {
             </div>
           </div>
         </div>
-      )}
+      ))}
 
       {isLoading ? (
         <div className="space-y-6">
@@ -796,29 +892,35 @@ export function LibrarySyncIntegrations() {
         </div>
       ) : (
         <div className="space-y-6">
-          <section className="space-y-1">
-            <GroupHeading
-              title={t("groups.configured")}
-              count={configured.length}
-            />
+          {(configured.length > 0 || !onboarding) && (
+            <section className="space-y-1">
+              <GroupHeading
+                title={t(
+                  onboarding ? "onboarding.groups.connected" : "groups.configured"
+                )}
+                count={configured.length}
+              />
 
-            {configured.length > 0 ? (
-              <div className="divide-y divide-border">
-                {configured.map(({ key, ...provider }) => (
-                  <ProviderRow key={key} {...provider} />
-                ))}
-              </div>
-            ) : (
-              <p className="pt-1 text-step-0 text-muted-foreground">
-                {t("groups.noneConfigured")}
-              </p>
-            )}
-          </section>
+              {configured.length > 0 ? (
+                <div className="divide-y divide-border">
+                  {configured.map(({ key, ...provider }) => (
+                    <ProviderRow key={key} {...provider} />
+                  ))}
+                </div>
+              ) : (
+                <p className="pt-1 text-step-0 text-muted-foreground">
+                  {t("groups.noneConfigured")}
+                </p>
+              )}
+            </section>
+          )}
 
           {(configured.length > 0 || pending.length > 0) && (
             <section className="space-y-1">
               <GroupHeading
-                title={t("groups.pending")}
+                title={t(
+                  onboarding ? "onboarding.groups.available" : "groups.pending"
+                )}
                 count={pending.length}
               />
 
@@ -834,6 +936,43 @@ export function LibrarySyncIntegrations() {
                 </p>
               )}
             </section>
+          )}
+
+          {onboarding &&
+            configured.length === 0 &&
+            pending.length === 0 && (
+            <p className="text-step-1 text-muted-foreground">
+              {t("onboarding.empty")}
+            </p>
+          )}
+
+          {onboarding && hasTypeFilter && hiddenCount > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+              <p className="text-step-0 text-muted-foreground">
+                {t("onboarding.filteredHint", { count: hiddenCount })}
+              </p>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={() => setShowAll(true)}
+              >
+                {t("onboarding.showAll")}
+              </Button>
+            </div>
+          )}
+
+          {onboarding && hasTypeFilter && showAll && (
+            <div className="flex justify-end border-t border-border pt-3">
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={() => setShowAll(false)}
+              >
+                {t("onboarding.showRecommended")}
+              </Button>
+            </div>
           )}
         </div>
       )}
@@ -874,6 +1013,18 @@ export function LibrarySyncIntegrations() {
 
               <div className="space-y-4">
                 <h3 className="text-step-1 font-medium">{t("connection")}</h3>
+
+                {onboarding && (
+                  <p className="text-step-1 text-muted-foreground">
+                    {t("onboarding.connectionHint")}
+                  </p>
+                )}
+
+                {connectionError && (
+                  <p role="alert" className="text-step-1 text-destructive">
+                    {connectionError}
+                  </p>
+                )}
 
                 {current.authKind === "username" && (
                   <div className="space-y-1.5">
@@ -997,31 +1148,41 @@ export function LibrarySyncIntegrations() {
                   </div>
                 )}
 
-                <div className="space-y-1">
-                  <label className="flex items-center gap-2">
-                    <Switch checked={enabled} onCheckedChange={setEnabled} />
-                    <span className="text-step-1">{t("includeInGlobal")}</span>
-                  </label>
-                  <p className="text-step-1 text-muted-foreground">
-                    {t("includeInGlobalHint")}
-                  </p>
-                </div>
+                {!onboarding && (
+                  <div className="space-y-1">
+                    <label className="flex items-center gap-2">
+                      <Switch checked={enabled} onCheckedChange={setEnabled} />
+                      <span className="text-step-1">{t("includeInGlobal")}</span>
+                    </label>
+                    <p className="text-step-1 text-muted-foreground">
+                      {t("includeInGlobalHint")}
+                    </p>
+                  </div>
+                )}
 
                 <div className="flex flex-wrap gap-2">
-                  <Button
-                    type="button"
-                    variant={canSave ? "default" : "outline"}
-                    onClick={handleSave}
-                    disabled={saving || !canSave}
-                  >
-                    {saving ? <Loader2 className="animate-spin" /> : <Check />}
-                    {t("saveConnection")}
-                  </Button>
+                  {!(onboarding && current.authKind === "oauth") && (
+                    <Button
+                      type="button"
+                      variant={canSave ? "default" : "outline"}
+                      onClick={handleSave}
+                      disabled={saving || testing || !canSave}
+                    >
+                      {saving || testing ? (
+                        <Loader2 className="animate-spin" />
+                      ) : (
+                        <Check />
+                      )}
+                      {onboarding
+                        ? t("onboarding.connect")
+                        : t("saveConnection")}
+                    </Button>
+                  )}
                   <Button
                     type="button"
                     variant="outline"
                     onClick={handleTest}
-                    disabled={testing || !current.connected}
+                    disabled={testing || saving || !current.connected}
                   >
                     {testing ? <Loader2 className="animate-spin" /> : <Settings2 />}
                     {t("test")}
@@ -1038,38 +1199,40 @@ export function LibrarySyncIntegrations() {
                   )}
                 </div>
 
-                <div className="space-y-2 border-t border-border pt-3">
-                  <h3 className="text-step-1 font-medium">{t("libraryActions")}</h3>
-                  <p className="text-step-1 text-muted-foreground">
-                    {t("syncVsImportHint")}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {current.connected && (
-                      <Button type="button" variant="outline" onClick={handleSync}>
-                        {isRunning ? (
-                          <Loader2 className="animate-spin" />
-                        ) : (
-                          <RefreshCw />
-                        )}
-                        {isRunning ? t("syncRun.viewProgress") : t("syncNow")}
+                {!onboarding && (
+                  <div className="space-y-2 border-t border-border pt-3">
+                    <h3 className="text-step-1 font-medium">{t("libraryActions")}</h3>
+                    <p className="text-step-1 text-muted-foreground">
+                      {t("syncVsImportHint")}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {current.connected && (
+                        <Button type="button" variant="outline" onClick={handleSync}>
+                          {isRunning ? (
+                            <Loader2 className="animate-spin" />
+                          ) : (
+                            <RefreshCw />
+                          )}
+                          {isRunning ? t("syncRun.viewProgress") : t("syncNow")}
+                        </Button>
+                      )}
+                      <Button type="button" variant="outline" asChild>
+                        <Link
+                          to={`/import?provider=${current.id}${
+                            current.username
+                              ? `&username=${encodeURIComponent(current.username)}`
+                              : ""
+                          }`}
+                        >
+                          <Upload />
+                          {t("importLibrary")}
+                        </Link>
                       </Button>
-                    )}
-                    <Button type="button" variant="outline" asChild>
-                      <Link
-                        to={`/import?provider=${current.id}${
-                          current.username
-                            ? `&username=${encodeURIComponent(current.username)}`
-                            : ""
-                        }`}
-                      >
-                        <Upload />
-                        {t("importLibrary")}
-                      </Link>
-                    </Button>
+                    </div>
                   </div>
-                </div>
+                )}
 
-                {current.connected && !current.baselineCompletedAt && (
+                {!onboarding && current.connected && !current.baselineCompletedAt && (
                   <div className="space-y-1 rounded-control border border-primary/30 bg-primary/5 p-3">
                     <p className="text-step-1 font-medium">
                       {t("initialSync.title")}
@@ -1080,7 +1243,9 @@ export function LibrarySyncIntegrations() {
                   </div>
                 )}
 
-                {current.syncPartial && !dismissedPartial.includes(current.id) && (
+                {!onboarding &&
+                  current.syncPartial &&
+                  !dismissedPartial.includes(current.id) && (
                   <div className="space-y-2 rounded-control border border-amber-500/30 bg-amber-500/5 p-3">
                     <p className="text-step-1 font-medium">
                       {t("partialSync.title")}
@@ -1109,7 +1274,7 @@ export function LibrarySyncIntegrations() {
                   </div>
                 )}
 
-                {current.statusMapping !== false && (
+                {!onboarding && current.statusMapping !== false && (
                   <details className="group border-t border-border pt-3">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-control py-1 text-step-1 font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
                       <span>{t("mappings.title")}</span>
@@ -1194,7 +1359,7 @@ export function LibrarySyncIntegrations() {
                   </details>
                 )}
 
-                {summary && (
+                {!onboarding && summary && (
                   <div className="space-y-2 border-t border-border pt-3">
                     <p className="text-step-1 font-medium">{t("summary.title")}</p>
                     <p className={cn("text-step-0", statusTone(current.lastSyncStatus))}>

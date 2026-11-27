@@ -243,6 +243,29 @@ export const GLOBAL_SYNC_SETTINGS = {
 
 export const SYNC_PROVIDERS: SyncProviderInfo[] = [];
 
+export const ANILIST_SYNC_PROVIDER: SyncProviderInfo = {
+  id: "anilist",
+  label: "AniList",
+  mediaTypes: [MediaTypeEnum.ANIME, MediaTypeEnum.MANGA],
+  authKind: "username",
+  connected: false,
+  account: null,
+  enabled: false,
+  updatesPerDay: 4,
+  baselineCompletedAt: null,
+  lastSyncAt: null,
+  lastSyncStatus: null,
+  lastSyncSummary: null,
+  nextSyncAt: null,
+  needsReauth: false,
+  username: null,
+  clientId: null,
+  hasToken: false,
+  pendingReview: 0,
+  syncPartial: false,
+  statusMapping: true,
+};
+
 export const MATRIX_LOG_RESPONSE = {
   id: 1,
   userId: 1,

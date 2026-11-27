@@ -11,7 +11,8 @@ A aplicação é uma SPA em React que conversa com a
 - busca de títulos e integração com provedores externos;
 - importação de históricos e fila de revisão;
 - estatísticas e gráficos da biblioteca;
-- onboarding, temas claro/escuro e interface em português e inglês.
+- onboarding com preferências, chaves de busca e conexão de bibliotecas externas;
+- temas claro/escuro e interface em português e inglês.
 
 ## Stack
 
@@ -159,10 +160,11 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-A suíte cobre login/redirect, cadastro/onboarding/logout, biblioteca e filtros, favoritos e
-backlog, busca/detalhes com tracking e histórico de logs, estatísticas e períodos,
-importação manual, revisão (match/ignore/restore/commit) e configurações (tema, nota,
-idioma, tracking, chave TMDB e Suwayomi). O CI roda unitários e E2E em jobs separados.
+A suíte cobre login/redirect, cadastro/onboarding/logout, conexão de biblioteca e primeiro
+sync no onboarding, biblioteca e filtros, favoritos e backlog, busca/detalhes com tracking e
+histórico de logs, estatísticas e períodos, importação manual, revisão
+(match/ignore/restore/commit) e configurações (tema, nota, idioma, tracking, chave TMDB e
+Suwayomi). O CI roda unitários e E2E em jobs separados.
 
 ### Smoke contra a API real (opcional, fora do CI)
 
