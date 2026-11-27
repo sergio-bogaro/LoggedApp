@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient, type InfiniteData } from "@tanstack/react-query";
 import {
+  ArrowLeft,
   ArrowUp,
-  Check,
   ExternalLink,
   ImageOff,
   Loader2,
@@ -13,7 +13,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import { toast } from "sonner";
@@ -79,105 +79,6 @@ const EMPTY_CANDIDATES: ImportCandidate[] = [];
 
 type ImportStep = 1 | 2 | 3;
 type ConfirmAction = { type: "cancel" | "delete"; job: ImportJob };
-
-function StepRail({
-  step,
-  canReview,
-  canResult,
-  onSelect,
-}: {
-  step: ImportStep;
-  canReview: boolean;
-  canResult: boolean;
-  onSelect: (step: ImportStep) => void;
-}) {
-  const { t } = useTranslation("import");
-
-  const steps: { id: ImportStep; label: string }[] = [
-    { id: 1, label: t("steps.source") },
-    { id: 2, label: t("steps.review") },
-    { id: 3, label: t("steps.result") },
-  ];
-
-  const reachable = (id: ImportStep) =>
-    id === 1 || (id === 2 && canReview) || (id === 3 && canResult);
-
-  return (
-    <ol className="flex items-center gap-2 sm:gap-3">
-      {steps.map((item, index) => {
-        const state = item.id < step ? "done" : item.id === step ? "current" : "upcoming";
-        const enabled = reachable(item.id);
-
-        return (
-          <Fragment key={item.id}>
-            <li className="flex min-w-0 items-center">
-              <button
-                type="button"
-                disabled={!enabled}
-                onClick={() => onSelect(item.id)}
-                aria-current={state === "current" ? "step" : undefined}
-                className={cn(
-                  "flex min-w-0 items-center gap-2 rounded-control text-left",
-                  "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                  enabled ? "cursor-pointer" : "cursor-default"
-                )}
-              >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "flex size-6 shrink-0 items-center justify-center rounded-full border text-step-0 tabular-nums transition-colors",
-                    state === "current" && "border-primary bg-primary text-primary-foreground",
-                    state === "done" && "border-primary bg-primary/10 text-primary",
-                    state === "upcoming" && "border-border text-muted-foreground"
-                  )}
-                >
-                  {state === "done" ? <Check className="size-3" /> : item.id}
-                </span>
-                <span
-                  className={cn(
-                    "truncate text-step-1",
-                    state === "upcoming" ? "text-muted-foreground" : "text-foreground"
-                  )}
-                >
-                  {item.label}
-                </span>
-              </button>
-            </li>
-            {index < steps.length - 1 && (
-              <li aria-hidden="true" className="h-px flex-1 bg-border" />
-            )}
-          </Fragment>
-        );
-      })}
-    </ol>
-  );
-}
-
-function StepHeading({
-  title,
-  collapsed = false,
-  onEdit,
-  editLabel,
-}: {
-  title: string;
-  collapsed?: boolean;
-  onEdit?: () => void;
-  editLabel?: string;
-}) {
-  return (
-    <SectionHeading
-      actions={
-        collapsed && onEdit ? (
-          <Button type="button" variant="ghost" size="sm" onClick={onEdit} className="shrink-0">
-            {editLabel}
-          </Button>
-        ) : undefined
-      }
-    >
-      {title}
-    </SectionHeading>
-  );
-}
 
 function StatCell({ label, value }: { label: string; value: number }) {
   return (
@@ -940,21 +841,19 @@ function ImportManager() {
 
   return (
     <div className="w-full space-y-6">
-      <StepRail
-        step={step}
-        canReview={!!job && job.status !== "done"}
-        canResult={summary !== null}
-        onSelect={setStep}
-      />
-
       <div className="space-y-4">
-        <StepHeading
-          title={t(step === 1 ? "steps.source" : step === 2 ? "steps.review" : "steps.result")}
-        />
-
         {step === 1 && (
           <>
             <p className="text-step-1 text-muted-foreground">{t("input.chooseProvider")}</p>
+            <p className="text-step-0 text-muted-foreground">
+              {t("input.syncHint")}{" "}
+              <Link
+                to="/settings"
+                className="text-primary underline-offset-4 hover:underline"
+              >
+                {t("input.openIntegrations")}
+              </Link>
+            </p>
 
             {providersError ? (
               <div className="space-y-3 rounded-control border border-dashed border-border p-4">
@@ -1137,6 +1036,8 @@ function ImportManager() {
 
         {step === 2 && (
           <>
+            <SectionHeading>{t("steps.check")}</SectionHeading>
+
             {jobQuery.isLoading && <Skeleton className="h-24 w-full" />}
 
             {jobQuery.error && (
@@ -1181,7 +1082,7 @@ function ImportManager() {
                       variant="ghost"
                       onClick={handleNewImport}
                     >
-                      <Plus /> {t("jobs.retry")}
+                      <ArrowLeft /> {t("steps.changeSource")}
                     </Button>
                     {(active || job.status === "ready") && (
                       <Button

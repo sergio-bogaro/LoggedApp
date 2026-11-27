@@ -1228,7 +1228,7 @@ export function LibrarySyncIntegrations({
                   <div className="space-y-2 border-t border-border pt-3">
                     <h3 className="text-step-1 font-medium">{t("libraryActions")}</h3>
                     <p className="text-step-1 text-muted-foreground">
-                      {t("syncVsImportHint")}
+                      {t(current.syncPartial ? "syncVsImportHint" : "syncOnlyHint")}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {current.connected && (
@@ -1241,18 +1241,20 @@ export function LibrarySyncIntegrations({
                           {isRunning ? t("syncRun.viewProgress") : t("syncNow")}
                         </Button>
                       )}
-                      <Button type="button" variant="outline" asChild>
-                        <Link
-                          to={`/import?provider=${current.id}${
-                            current.username
-                              ? `&username=${encodeURIComponent(current.username)}`
-                              : ""
-                          }`}
-                        >
-                          <Upload />
-                          {t("importLibrary")}
-                        </Link>
-                      </Button>
+                      {current.syncPartial && (
+                        <Button type="button" variant="outline" asChild>
+                          <Link
+                            to={`/import?provider=${current.id}${
+                              current.username
+                                ? `&username=${encodeURIComponent(current.username)}`
+                                : ""
+                            }`}
+                          >
+                            <Upload />
+                            {t("importLibrary")}
+                          </Link>
+                        </Button>
+                      )}
                     </div>
                   </div>
                 )}

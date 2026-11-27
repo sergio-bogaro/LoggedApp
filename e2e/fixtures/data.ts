@@ -202,26 +202,47 @@ export const REVIEW_COMMIT = {
 
 export const IMPORT_PROVIDERS = [
   {
-    id: "trakt",
-    label: "Trakt",
-    mediaTypes: [MediaTypeEnum.MOVIES, MediaTypeEnum.SERIES],
-    inputType: "username",
-    accepts: null,
-  },
-  {
     id: "letterboxd",
     label: "Letterboxd",
     mediaTypes: [MediaTypeEnum.MOVIES],
     inputType: "file",
     accepts: ".zip,.csv",
   },
+  {
+    id: "goodreads",
+    label: "Goodreads",
+    mediaTypes: [MediaTypeEnum.BOOK],
+    inputType: "file",
+    accepts: ".csv",
+  },
+  {
+    id: "imdb",
+    label: "IMDb",
+    mediaTypes: [MediaTypeEnum.MOVIES, MediaTypeEnum.SERIES],
+    inputType: "file",
+    accepts: ".csv",
+  },
+  {
+    id: "grouvee",
+    label: "Grouvee",
+    mediaTypes: [MediaTypeEnum.GAME],
+    inputType: "file",
+    accepts: ".csv",
+  },
+  {
+    id: "infinitebacklog",
+    label: "Infinite Backlog",
+    mediaTypes: [MediaTypeEnum.GAME],
+    inputType: "file",
+    accepts: ".csv",
+  },
 ] satisfies ImportProviderInfo[];
 
 export const READY_IMPORT_JOB = {
   id: 7,
-  provider: "trakt",
+  provider: "letterboxd",
   mediaType: MediaTypeEnum.MOVIES,
-  inputType: "username",
+  inputType: "file",
   status: "ready",
   progressDone: 1,
   progressTotal: 1,
@@ -264,6 +285,29 @@ export const ANILIST_SYNC_PROVIDER: SyncProviderInfo = {
   pendingReview: 0,
   syncPartial: false,
   statusMapping: true,
+};
+
+export const LETTERBOXD_SYNC_PROVIDER: SyncProviderInfo = {
+  id: "letterboxd",
+  label: "Letterboxd",
+  mediaTypes: [MediaTypeEnum.MOVIES],
+  authKind: "username",
+  connected: false,
+  account: null,
+  enabled: false,
+  updatesPerDay: 4,
+  baselineCompletedAt: null,
+  lastSyncAt: null,
+  lastSyncStatus: null,
+  lastSyncSummary: null,
+  nextSyncAt: null,
+  needsReauth: false,
+  username: null,
+  clientId: null,
+  hasToken: false,
+  pendingReview: 0,
+  syncPartial: true,
+  statusMapping: false,
 };
 
 export const MATRIX_LOG_RESPONSE = {

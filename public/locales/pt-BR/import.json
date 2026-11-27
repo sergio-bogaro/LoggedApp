@@ -6,7 +6,7 @@
   },
   "page": {
     "title": "Importar e revisar",
-    "description": "Envie um arquivo ou conta para importar de uma vez, ou revise o que o sync encontrou antes de adicionar ao Logged."
+    "description": "Envie um arquivo de exportação para importar de uma vez, ou revise o que o sync encontrou antes de adicionar ao Logged. Serviços conectados são sincronizados em Configurações → Integrações."
   },
   "providers": {
     "letterboxd": {
@@ -115,14 +115,13 @@
     }
   },
   "steps": {
-    "source": "Origem",
-    "review": "Revisão",
-    "result": "Concluído",
-    "edit": "Trocar",
-    "summary": "{{provider}} · {{count}} itens"
+    "check": "Conferir importação",
+    "changeSource": "Trocar origem"
   },
   "input": {
     "chooseProvider": "Escolha de onde importar.",
+    "syncHint": "Serviços com integração são sincronizados em Configurações → Integrações.",
+    "openIntegrations": "Abrir integrações",
     "mediaTypeLabel": "Tipo",
     "fileLabel": "Arquivo do export",
     "usernameLabel": "Username",
@@ -389,5 +388,5 @@
     },
     "loadMore": "Carregar mais"
   },
-  "supported": "Letterboxd, AniList, MyAnimeList, Goodreads, Trakt, IMDb e Grouvee"
+  "supported": "Letterboxd, Goodreads, IMDb, Grouvee e Infinite Backlog"
 }

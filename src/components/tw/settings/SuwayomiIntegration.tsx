@@ -2,7 +2,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, RefreshCw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/tw/generic/confirmDialog";
@@ -465,13 +464,7 @@ function SuwayomiIntegration({
                   ? t("connection.viewProgress")
                   : t("connection.syncNow")}
               </Button>
-              <Button asChild type="button" size="sm" variant="outline">
-                <Link to="/import">{t("connection.importLibrary")}</Link>
-              </Button>
             </div>
-            <p className="text-step-0 text-muted-foreground">
-              {t("connection.importHint")}
-            </p>
           </>
         )}
       </div>

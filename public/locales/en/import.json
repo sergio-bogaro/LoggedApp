@@ -6,7 +6,7 @@
   },
   "page": {
     "title": "Import and review",
-    "description": "Upload a file or account to import in one go, or review what sync found before adding it to Logged."
+    "description": "Upload an export file to import in one go, or review what sync found before adding it to Logged. Connected services are synced in Settings → Integrations."
   },
   "providers": {
     "letterboxd": {
@@ -115,14 +115,13 @@
     }
   },
   "steps": {
-    "source": "Source",
-    "review": "Review",
-    "result": "Done",
-    "edit": "Change",
-    "summary": "{{provider}} · {{count}} items"
+    "check": "Check import",
+    "changeSource": "Change source"
   },
   "input": {
     "chooseProvider": "Choose where to import from.",
+    "syncHint": "Services with an integration are synced in Settings → Integrations.",
+    "openIntegrations": "Open integrations",
     "mediaTypeLabel": "Type",
     "fileLabel": "Export file",
     "usernameLabel": "Username",
@@ -389,5 +388,5 @@
     },
     "loadMore": "Load more"
   },
-  "supported": "Letterboxd, AniList, MyAnimeList, Goodreads, Trakt, IMDb and Grouvee"
+  "supported": "Letterboxd, Goodreads, IMDb, Grouvee and Infinite Backlog"
 }

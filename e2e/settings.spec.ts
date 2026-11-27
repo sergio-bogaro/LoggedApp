@@ -2,7 +2,11 @@ import { expect, test } from "@playwright/test";
 
 import { mockApi } from "./fixtures/api";
 import { signIn } from "./fixtures/auth";
-import { E2E_USER } from "./fixtures/data";
+import {
+  ANILIST_SYNC_PROVIDER,
+  E2E_USER,
+  LETTERBOXD_SYNC_PROVIDER,
+} from "./fixtures/data";
 
 test.describe("settings", () => {
   test("changes theme, rating mode and language", async ({ page }) => {
@@ -46,6 +50,27 @@ test.describe("settings", () => {
     expect(await page.evaluate(() => localStorage.getItem("i18nextLng"))).toBe(
       "pt-BR"
     );
+  });
+
+  test("only offers file import for partial sync sources", async ({ page }) => {
+    await signIn(page);
+    await mockApi(page, {
+      syncProviders: [ANILIST_SYNC_PROVIDER, LETTERBOXD_SYNC_PROVIDER],
+    });
+
+    await page.goto("/settings");
+    await page.getByRole("link", { name: "Libraries" }).click();
+
+    await page.getByRole("button", { name: /AniList/ }).first().click();
+    await expect(
+      page.getByRole("dialog").getByRole("link", { name: "Import library" })
+    ).toHaveCount(0);
+    await page.keyboard.press("Escape");
+
+    await page.getByRole("button", { name: /Letterboxd/ }).first().click();
+    await expect(
+      page.getByRole("dialog").getByRole("link", { name: "Import library" })
+    ).toBeVisible();
   });
 
   test("toggles a tracked media type", async ({ page }) => {

@@ -8,7 +8,7 @@ import {
 } from "./fixtures/data";
 
 test.describe("manual import", () => {
-  test("imports a provider account through the manual flow", async ({ page }) => {
+  test("imports an export file through the manual flow", async ({ page }) => {
     await signIn(page);
     await mockApi(page, { importJobItems: [IMPORT_JOB_ITEM] });
 
@@ -18,9 +18,21 @@ test.describe("manual import", () => {
       page.getByRole("heading", { name: "Import and review" })
     ).toBeVisible();
     await expect(page.getByText("Choose where to import from.")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Source", exact: true })
+    ).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Trakt/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /AniList/ })).toHaveCount(0);
 
-    await page.getByRole("button", { name: /Trakt/ }).click();
-    await page.getByLabel("Username").fill("reader");
+    await page.getByRole("button", { name: /Letterboxd/ }).click();
+    await page.locator("#import-file").setInputFiles({
+      name: "watched.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(
+        "Date,Name,Year,Letterboxd URI\n" +
+          "2024-01-01,The Matrix,1999,https://boxd.it/abc\n"
+      ),
+    });
     await expect(page.getByRole("button", { name: "Analyze" })).toBeVisible();
 
     const createJob = page.waitForRequest(
@@ -56,6 +68,8 @@ test.describe("manual import", () => {
     await page.goto("/import");
 
     await expect(page.getByText("Recent imports")).toBeVisible();
+    // O toast de "importação pronta" cobre os botões do job no canto inferior.
+    await page.getByRole("button", { name: "Close toast" }).first().click();
     await page.getByRole("button", { name: "Cancel" }).first().click();
 
     const confirm = page.getByRole("dialog", { name: "Cancel import?" });

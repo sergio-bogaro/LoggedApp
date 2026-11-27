@@ -34,6 +34,7 @@
   "disconnected": "Integration disconnected.",
   "saved": "Settings saved.",
   "syncVsImportHint": "Sync now keeps the library up to date. Import library brings a full history in one go.",
+  "syncOnlyHint": "Sync now keeps the library up to date. This source does not need a file import.",
   "initialSync": {
     "badge": "Initial sync pending",
     "title": "Initial sync pending",
