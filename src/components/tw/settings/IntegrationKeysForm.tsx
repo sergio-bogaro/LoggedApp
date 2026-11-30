@@ -3,9 +3,11 @@ import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import IntegrationHelp from "@/components/tw/settings/IntegrationHelp";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import {
   authApi,
@@ -93,6 +95,47 @@ function RegisterService({
   );
 }
 
+function IntegrationKeysSkeleton({
+  variant,
+}: {
+  variant: "register" | "stacked";
+}) {
+  if (variant === "register") {
+    return (
+      <SkeletonGroup className="divide-y divide-border">
+        {[0, 1].map((index) => (
+          <div key={index} className="py-5 first:pt-0 last:pb-0">
+            <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+              <div className="min-w-0 space-y-2">
+                <Skeleton className="h-4 w-28" />
+                <Skeleton className="h-3 w-72 max-w-full" />
+              </div>
+
+              <Skeleton className="h-8 w-20 rounded-control" />
+            </div>
+          </div>
+        ))}
+      </SkeletonGroup>
+    );
+  }
+
+  return (
+    <SkeletonGroup className="space-y-6">
+      {[0, 1].map((index) => (
+        <div key={index} className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <Skeleton className="h-4 w-28" />
+            <Skeleton className="h-3 w-20" />
+          </div>
+
+          <Skeleton className="h-9 w-full rounded-control" />
+          <Skeleton className="h-3 w-64 max-w-full" />
+        </div>
+      ))}
+    </SkeletonGroup>
+  );
+}
+
 function IntegrationKeysForm({ variant = "stacked" }: IntegrationKeysFormProps) {
   const { t } = useTranslation("common");
   const { user } = useAppSelector((state) => state.auth);
@@ -108,7 +151,7 @@ function IntegrationKeysForm({ variant = "stacked" }: IntegrationKeysFormProps) 
     igdb: null,
   });
 
-  const { data: status, refetch } = useQuery({
+  const { data: status, isLoading: statusLoading, refetch } = useQuery({
     queryKey: ["integrations", "status", user?.id],
     queryFn: () => integrationsApi.getStatus(user!.id),
     enabled: !!user,
@@ -189,6 +232,10 @@ function IntegrationKeysForm({ variant = "stacked" }: IntegrationKeysFormProps) 
       setEditing((prev) => ({ ...prev, [group]: false }));
     }
   };
+
+  if (statusLoading) {
+    return <IntegrationKeysSkeleton variant={variant} />;
+  }
 
   if (variant === "register") {
     return (

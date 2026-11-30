@@ -6,6 +6,7 @@ import { useSearchParams } from "react-router";
 import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/tw/generic/confirmDialog";
+import { ImportRowsSkeleton } from "@/components/tw/import/ImportSkeletons";
 import { ReviewActionBar } from "@/components/tw/import/review/ReviewActionBar";
 import { ReviewCommitSummary } from "@/components/tw/import/review/ReviewCommitSummary";
 import { ReviewFilters } from "@/components/tw/import/review/ReviewFilters";
@@ -17,7 +18,6 @@ import type {
   ReviewSourceFilter,
 } from "@/components/tw/import/review/types";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useReviewItems } from "@/hooks/useReviewItems";
 import { useReviewSelection } from "@/hooks/useReviewSelection";
 import {
@@ -352,7 +352,7 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
       )}
 
       {isLoading ? (
-        <Skeleton className="h-24 w-full" />
+        <ImportRowsSkeleton />
       ) : query.isError ? (
         <div className="space-y-3 rounded-control border border-dashed border-border p-6 text-center">
           <p className="text-step-1 font-medium">

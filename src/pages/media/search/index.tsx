@@ -1,5 +1,5 @@
 
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -120,6 +120,7 @@ function MediaSearchPage() {
     queryKey: ["media", watchedMediaType, searchName, user?.id],
     queryFn: () => getSearchFuntion(watchedMediaType)(searchName),
     enabled: searchName.trim().length > 0,
+    placeholderData: keepPreviousData,
     staleTime: 1000 * 60 * 5,
   });
 
@@ -187,7 +188,13 @@ function MediaSearchPage() {
         </form>
       </Form>
 
-      <MediaView error={error} isLoading={isFetching} mediaData={data} existingMedia={existingMedia} />
+      <MediaView
+        error={error}
+        isLoading={isFetching && !data}
+        isFetching={isFetching}
+        mediaData={searchName.trim() ? data : undefined}
+        existingMedia={existingMedia}
+      />
     </PageShell>
   );
 }

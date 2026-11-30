@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { toast } from "sonner";
 
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -126,7 +127,26 @@ export function SuwayomiLinks() {
       </div>
 
       {isLoading ? (
-        <Skeleton className="h-16 w-full" />
+        <SkeletonGroup className="space-y-2">
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div
+              key={index}
+              className="space-y-2 border-t border-border pt-2 first:border-t-0 first:pt-0"
+            >
+              <div className="flex flex-wrap items-start gap-2">
+                <div className="min-w-0 flex-1 space-y-1">
+                  <Skeleton className="h-4 w-40 max-w-full" />
+                  <Skeleton className="h-3 w-64 max-w-full" />
+                </div>
+
+                <div className="flex gap-1">
+                  <Skeleton className="h-7 w-16 rounded-control" />
+                  <Skeleton className="h-7 w-16 rounded-control" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </SkeletonGroup>
       ) : !links || links.length === 0 ? (
         <p className="text-step-0 text-muted-foreground">
           {t(status === "pending" ? "links.emptyPending" : "links.emptyIgnored")}

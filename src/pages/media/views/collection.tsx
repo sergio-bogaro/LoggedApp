@@ -2,16 +2,18 @@ import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router";
 
+import { StatsHeadlineSkeleton } from "@/components/tw/charts/MediaStatsSkeleton";
 import { StatsHeadline } from "@/components/tw/charts/StatsHeadline";
 import { DataExhibition } from "@/components/tw/generic/dataExhibition";
 import { EmptyState } from "@/components/tw/generic/EmptyState";
 import { PageShell } from "@/components/tw/generic/PageShell";
 import { SectionHeading } from "@/components/tw/generic/SectionHeading";
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import { ViewModeToggle } from "@/components/tw/generic/ViewModeToggle";
 import { LogStreamSkeleton } from "@/components/tw/log/LogStreamSkeleton";
 import { GridItem } from "@/components/tw/media/grid";
 import { MediaGridSkeleton, POSTER_GRID_COLLECTION } from "@/components/tw/media/gridSkeleton";
-import MediaTypeFilter from "@/components/tw/media/MediaTypeFilter";
+import MediaTypeFilter, { MediaTypeFilterSkeleton } from "@/components/tw/media/MediaTypeFilter";
 import { RegisterRow } from "@/components/tw/media/RegisterRow";
 import { useMediaLibrary } from "@/hooks/useMediaLibrary";
 import { useMediaTypeFilter } from "@/hooks/useMediaTypeFilter";
@@ -58,6 +60,7 @@ const MediaCollectionPage = () => {
   }, [dispatch, t, collection]);
 
   const { data, isFetching, isError, error } = useMediaLibrary();
+  const isInitialLoading = isFetching && !data;
 
   const collectionItems = useMemo(
     () => (collection ? filterByCollection(data ?? [], collection) : []),
@@ -116,7 +119,18 @@ const MediaCollectionPage = () => {
 
   return (
     <PageShell title={t(collection.titleKey)} description={t(collection.descriptionKey)}>
-      <StatsHeadline label={t("views.totalLabel")} value={collectionItems.length} index={index} indexPlacement="inline" />
+      {isInitialLoading ? (
+        <SkeletonGroup>
+          <StatsHeadlineSkeleton indexPlacement="inline" />
+        </SkeletonGroup>
+      ) : (
+        <StatsHeadline
+          label={t("views.totalLabel")}
+          value={collectionItems.length}
+          index={index}
+          indexPlacement="inline"
+        />
+      )}
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -124,15 +138,21 @@ const MediaCollectionPage = () => {
           <ViewModeToggle value={libraryViewMode} onChange={handleViewModeChange} />
         </div>
 
-        <MediaTypeFilter
-          value={selectedTypes}
-          onChange={setSelectedTypes}
-          availableTypes={availableTypes}
-        />
+        {isInitialLoading ? (
+          <SkeletonGroup>
+            <MediaTypeFilterSkeleton count={availableTypes.length || 4} />
+          </SkeletonGroup>
+        ) : (
+          <MediaTypeFilter
+            value={selectedTypes}
+            onChange={setSelectedTypes}
+            availableTypes={availableTypes}
+          />
+        )}
       </div>
 
       <DataExhibition
-        isLoading={isFetching && !data}
+        isLoading={isInitialLoading}
         isFetching={isFetching}
         isError={isError}
         errorMessage={`${t("errorLoading", { ns: "common" })} ${error?.message ?? ""}`}

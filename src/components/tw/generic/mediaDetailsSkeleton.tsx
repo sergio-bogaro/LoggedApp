@@ -1,5 +1,4 @@
-import { useTranslation } from "react-i18next";
-
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const TAG_COUNT = 3;
@@ -8,16 +7,9 @@ const TAB_COUNT = 4;
 const DETAILS_ROW_COUNT = 4;
 
 export const MediaDetailsSkeleton = () => {
-  const { t } = useTranslation("common");
-
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-label={t("a11y.loading")}
-      className="mx-auto w-full max-w-[1100px] pb-8"
-    >
-      <div className="flex flex-col gap-6 md:flex-row md:gap-10" aria-hidden="true">
+    <SkeletonGroup className="mx-auto w-full max-w-[1100px] pb-8">
+      <div className="flex flex-col gap-6 md:flex-row md:gap-10">
         {/* Poster + record */}
         <div className="w-full shrink-0 space-y-4 sm:mx-auto sm:max-w-[360px] md:mx-0 md:max-w-none md:w-72 lg:w-80">
           <Skeleton className="aspect-2/3 w-full rounded-control shadow-xs" />
@@ -79,6 +71,6 @@ export const MediaDetailsSkeleton = () => {
           </div>
         </div>
       </div>
-    </div>
+    </SkeletonGroup>
   );
 };

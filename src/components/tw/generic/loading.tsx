@@ -12,6 +12,7 @@ export const Loading = ({ isLoading }: LoadingProps) => {
   return (
     <div
       role="status"
+      aria-label={t("a11y.loading")}
       className="absolute inset-0 z-10 flex items-center justify-center rounded-control bg-background/40"
     >
       <div className="flex items-center gap-2" aria-hidden="true">

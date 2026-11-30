@@ -37,7 +37,7 @@ export function ImageWithSkeleton({ src, alt, className, width, height, imgClass
   return (
     <div
       className={cn("relative overflow-hidden rounded-control bg-muted", className)}
-      aria-busy={!isLoaded}
+      aria-busy={!showPlaceholder && !isLoaded}
       style={{
         ...(width !== undefined ? { width: `${width}px` } : {}),
         ...(height !== undefined ? { height: `${height}px` } : {}),

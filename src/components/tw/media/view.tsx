@@ -1,5 +1,4 @@
 
-import { Loader2Icon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -7,7 +6,9 @@ import { GridItem } from "./grid";
 import ListItem from "./list";
 
 import { EmptyState } from "@/components/tw/generic/EmptyState";
-import { POSTER_GRID_WIDE } from "@/components/tw/media/gridSkeleton";
+import { Loading } from "@/components/tw/generic/loading";
+import { MediaGridSkeleton, POSTER_GRID_WIDE } from "@/components/tw/media/gridSkeleton";
+import { MediaSearchListSkeleton } from "@/components/tw/media/searchSkeleton";
 import { cn } from "@/lib/utils";
 import { getExistingMedia } from "@/querries/media/existingMedias";
 import { useAppSelector } from "@/store/settings/hooks";
@@ -16,6 +17,7 @@ import { MediaItem } from "@/types/media";
 
 interface MediaViewProps {
   isLoading: boolean;
+  isFetching?: boolean;
   error: Error | null;
   mediaData?: MediaItem[];
   existingMedia?: Record<string, MediaResponse>;
@@ -23,7 +25,7 @@ interface MediaViewProps {
   emptyDescription?: string;
 }
 
-const MediaView = ({ isLoading, error, mediaData, existingMedia, emptyTitle, emptyDescription }: MediaViewProps) => {
+const MediaView = ({ isLoading, isFetching = false, error, mediaData, existingMedia, emptyTitle, emptyDescription }: MediaViewProps) => {
   const { t } = useTranslation(["common", "media"]);
   const { viewMode } = useAppSelector(state => state.ui)
   const [switching, setSwitching] = useState(false)
@@ -44,14 +46,10 @@ const MediaView = ({ isLoading, error, mediaData, existingMedia, emptyTitle, emp
   }, [viewMode])
 
   if (isLoading) {
-    return (
-      <div
-        role="status"
-        className="flex items-center justify-center gap-2 py-16 text-muted-foreground"
-      >
-        <Loader2Icon aria-hidden="true" className="h-6 w-6 animate-spin motion-reduce:animate-none" />
-        <span className="sr-only">{t("a11y.loading", { ns: "common" })}</span>
-      </div>
+    return viewMode === "list" ? (
+      <MediaSearchListSkeleton />
+    ) : (
+      <MediaGridSkeleton className={POSTER_GRID_WIDE} />
     )
   }
 
@@ -83,24 +81,28 @@ const MediaView = ({ isLoading, error, mediaData, existingMedia, emptyTitle, emp
   }
 
   return (
-    <div className={cn(
-      "gap-4 transition-all duration-300 ease-in-out",
-      switching ? "opacity-80 translate-y-0.5" : "opacity-100 translate-0",
-      viewMode === "list" ? "flex flex-col gap-4" : POSTER_GRID_WIDE
-    )} >
-      {mediaData.map((mediaItem) => {
-        const existingItem = getExistingMedia(existingMedia, mediaItem.id, mediaItem.type);
+    <div className="relative">
+      <div className={cn(
+        "gap-4 transition-all duration-300 ease-in-out",
+        switching ? "opacity-80 translate-y-0.5" : "opacity-100 translate-0",
+        viewMode === "list" ? "flex flex-col gap-4" : POSTER_GRID_WIDE
+      )} >
+        {mediaData.map((mediaItem) => {
+          const existingItem = getExistingMedia(existingMedia, mediaItem.id, mediaItem.type);
 
-        return viewMode === "list" ? (
-          <div key={mediaItem.id}>
-            <ListItem item={mediaItem} existingItem={existingItem} />
-          </div>
-        ) : (
-          <div key={mediaItem.id}>
-            <GridItem item={mediaItem} existingItem={existingItem} />
-          </div>
-        )
-      })}
+          return viewMode === "list" ? (
+            <div key={mediaItem.id}>
+              <ListItem item={mediaItem} existingItem={existingItem} />
+            </div>
+          ) : (
+            <div key={mediaItem.id}>
+              <GridItem item={mediaItem} existingItem={existingItem} />
+            </div>
+          )
+        })}
+      </div>
+
+      <Loading isLoading={isFetching && !isLoading} />
     </div>
   )
 }

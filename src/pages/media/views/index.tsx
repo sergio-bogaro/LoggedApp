@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { DataExhibition } from "@/components/tw/generic/dataExhibition";
 import { PageShell } from "@/components/tw/generic/PageShell";
 import { SectionHeading } from "@/components/tw/generic/SectionHeading";
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import CollectionCard from "@/components/tw/media/CollectionCard";
 import MediaTypeFilter from "@/components/tw/media/MediaTypeFilter";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,20 +15,38 @@ import { setBreadcrumbs } from "@/store/settings/slice";
 import { collectionSections, filterByCollection, getCollection, MediaCollection } from "@/utils/mediaCollections";
 
 const ViewsHubSkeleton = () => (
-  <div className="space-y-8" aria-hidden="true">
+  <SkeletonGroup className="space-y-8">
     {collectionSections.map((section) => (
-      <div key={section.titleKey} className="space-y-4">
+      <section key={section.titleKey} className="space-y-4">
         <div className="border-b border-border pb-2">
-          <Skeleton className="h-7 w-48" />
+          <Skeleton className="h-8 w-48" />
         </div>
+
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {section.keys.map((key) => (
-            <Skeleton key={key} className="h-40 w-full" />
+            <div
+              key={key}
+              className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4"
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <Skeleton className="h-6 w-32" />
+                <Skeleton className="h-6 w-8" />
+              </div>
+
+              <div className="flex gap-2 overflow-hidden">
+                {Array.from({ length: 4 }).map((_, index) => (
+                  <Skeleton
+                    key={index}
+                    className="aspect-2/3 w-14 shrink-0 rounded-control"
+                  />
+                ))}
+              </div>
+            </div>
           ))}
         </div>
-      </div>
+      </section>
     ))}
-  </div>
+  </SkeletonGroup>
 );
 
 const ViewsHubPage = () => {

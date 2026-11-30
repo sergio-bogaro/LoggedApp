@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { ImportRowsSkeleton } from "@/components/tw/import/ImportSkeletons";
 import { ImportOutcomeMark } from "@/components/tw/import/ImportStatusMark";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,7 +30,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   type SyncSuggestionFilter,
   useSyncSuggestions,
@@ -714,7 +714,7 @@ export function AutomaticImports({ provider }: { provider?: string }) {
       )}
 
       {isLoading ? (
-        <Skeleton className="h-24 w-full" />
+        <ImportRowsSkeleton />
       ) : items.length === 0 ? (
         <div className="rounded-control border border-dashed border-border p-6 text-center">
           <p className="text-step-1 font-medium">

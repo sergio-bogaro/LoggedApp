@@ -1,3 +1,4 @@
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const GROUPS = 2;
@@ -9,11 +10,11 @@ const ROWS_PER_GROUP = 3;
  */
 export const LogStreamSkeleton = () => {
   return (
-    <div className="space-y-8" aria-hidden="true">
+    <SkeletonGroup className="space-y-8">
       {Array.from({ length: GROUPS }).map((_, group) => (
         <section key={group}>
           <div className="border-b border-border pb-2">
-            <Skeleton className="h-7 w-44" />
+            <Skeleton className="h-8 w-44" />
           </div>
 
           <div className="mt-4">
@@ -30,6 +31,6 @@ export const LogStreamSkeleton = () => {
           </div>
         </section>
       ))}
-    </div>
+    </SkeletonGroup>
   );
 };

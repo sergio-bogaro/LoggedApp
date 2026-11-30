@@ -1,6 +1,7 @@
 import { Loader2, Search, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import MediaTypeFilter from "@/components/tw/media/MediaTypeFilter";
 import { Button } from "@/components/ui/button";
 import { BaseInput } from "@/components/ui/input";
@@ -11,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { MediaTypeEnum } from "@/types/media";
 import type { ListItemsSort } from "@/utils/listItemsFilters";
 
@@ -37,6 +39,34 @@ const SORT_OPTIONS: { value: ListItemsSort; labelKey: string }[] = [
   { value: "release_desc", labelKey: "list.filters.sort.releaseDesc" },
   { value: "release_asc", labelKey: "list.filters.sort.releaseAsc" },
 ];
+
+export const ListItemsFiltersSkeleton = () => {
+  return (
+    <SkeletonGroup className="space-y-3">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+        <div className="min-w-0 flex-1 space-y-2">
+          <Skeleton className="h-4 w-24" />
+
+          <div className="flex flex-wrap gap-2">
+            {Array.from({ length: 7 }).map((_, index) => (
+              <Skeleton
+                key={index}
+                className="h-8 w-20 rounded-control"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-end gap-2">
+          <Skeleton className="h-9 w-56 rounded-control" />
+          <Skeleton className="h-9 w-52 rounded-control" />
+        </div>
+      </div>
+
+      <Skeleton className="h-3 w-48" />
+    </SkeletonGroup>
+  );
+};
 
 export function ListItemsFilters({
   availableTypes,

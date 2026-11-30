@@ -26,6 +26,11 @@ import { ImportDropzone } from "@/components/tw/import/ImportDropzone";
 import { ImportExternalLink } from "@/components/tw/import/ImportExternalLink";
 import { ImportFilters, type ImportFilterKey, type ImportFilterValue } from "@/components/tw/import/ImportFilters";
 import { ImportProviderCard } from "@/components/tw/import/ImportProviderCard";
+import {
+  ImportJobsSkeleton,
+  ImportProviderCardSkeleton,
+  ImportRowsSkeleton,
+} from "@/components/tw/import/ImportSkeletons";
 import { ImportMatchMark, ImportOutcomeMark } from "@/components/tw/import/ImportStatusMark";
 import { Button } from "@/components/ui/button";
 import { BaseInput } from "@/components/ui/input";
@@ -382,18 +387,29 @@ function JobStatusBadge({ status }: { status: ImportJobStatus }) {
 
 function RecentJobs({
   jobs,
+  loading = false,
   currentJobId,
   onOpen,
   onCancel,
   onDelete,
 }: {
   jobs: ImportJob[];
+  loading?: boolean;
   currentJobId: number | null;
   onOpen: (job: ImportJob) => void;
   onCancel: (job: ImportJob) => void;
   onDelete: (job: ImportJob) => void;
 }) {
   const { t } = useTranslation("import");
+
+  if (loading) {
+    return (
+      <div className="space-y-2 border-t border-border pt-4">
+        <p className="text-step-1 font-medium">{t("jobs.recent")}</p>
+        <ImportJobsSkeleton />
+      </div>
+    );
+  }
 
   if (jobs.length === 0) return null;
 
@@ -501,7 +517,7 @@ function ImportManager() {
     queryFn: listImportProviders,
     staleTime: Infinity,
   });
-  const { data: jobs } = useImportJobs(user?.id);
+  const { data: jobs, isLoading: jobsLoading } = useImportJobs(user?.id);
   const jobQuery = useImportJob(jobId, user?.id);
   const job = jobQuery.data;
 
@@ -884,7 +900,7 @@ function ImportManager() {
             ) : (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {[0, 1, 2].map((index) => (
-                  <Skeleton key={index} className="h-20" />
+                  <ImportProviderCardSkeleton key={index} />
                 ))}
               </div>
             )}
@@ -1022,6 +1038,7 @@ function ImportManager() {
 
             <RecentJobs
               jobs={jobs?.slice(0, 20) ?? []}
+              loading={jobsLoading}
               currentJobId={jobId}
               onOpen={handleOpenJob}
               onCancel={(selectedJob) =>
@@ -1038,7 +1055,33 @@ function ImportManager() {
           <>
             <SectionHeading>{t("steps.check")}</SectionHeading>
 
-            {jobQuery.isLoading && <Skeleton className="h-24 w-full" />}
+            {jobQuery.isLoading && (
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-border px-3 py-2">
+                  <div className="space-y-2">
+                    <Skeleton className="h-4 w-40 max-w-full" />
+                    <Skeleton className="h-3 w-56 max-w-full" />
+                  </div>
+                  <Skeleton className="h-7 w-24 rounded-control" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Skeleton
+                      key={index}
+                      className="h-16 w-full rounded-control"
+                    />
+                  ))}
+                </div>
+
+                <ImportRowsSkeleton
+                  count={6}
+                  showCheckbox={false}
+                  showActions={false}
+                  posterClassName="h-24 w-16"
+                />
+              </div>
+            )}
 
             {jobQuery.error && (
               <div className="space-y-2 rounded-control border border-destructive/40 p-3">
@@ -1199,7 +1242,12 @@ function ImportManager() {
                     </p>
 
                     {itemsQuery.isLoading ? (
-                      <Skeleton className="h-24 w-full" />
+                      <ImportRowsSkeleton
+                        count={6}
+                        showCheckbox={false}
+                        showActions={false}
+                        posterClassName="h-24 w-16"
+                      />
                     ) : itemsQuery.isError ? (
                       <div className="space-y-3 rounded-control border border-dashed border-border p-4">
                         <p className="text-step-1 font-medium">

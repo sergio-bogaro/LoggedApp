@@ -119,7 +119,7 @@ function MediaDetailsPage() {
   const handleBacklog = useHandleBacklog();
   const handleFavorites = useHandleFavorites();
 
-  const { data: existingMedia } = useQuery({
+  const { data: existingMedia, isLoading: existingMediaLoading } = useQuery({
     queryKey: ["existingMedia", user?.id, id, mediaType],
     queryFn: () => getMediaByExternalIdWithLogs(id!, mediaType, user!.id),
     enabled: !!id && !!mediaType && !!user,
@@ -176,6 +176,7 @@ function MediaDetailsPage() {
                 <MediaRecord
                   media={existingMedia}
                   lastLog={lastLog}
+                  isLoading={existingMediaLoading}
                   onOpenLogDetails={() => setLogDetailsOpen(true)}
                 >
                   <TrackMediaDialog

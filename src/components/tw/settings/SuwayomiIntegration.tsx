@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/tw/generic/confirmDialog";
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import { FieldHelp } from "@/components/tw/settings/FieldHelp";
 import { SuwayomiLinks } from "@/components/tw/settings/SuwayomiLinks";
 import { useSyncRun } from "@/components/tw/sync/SyncRunProvider";
@@ -355,7 +356,39 @@ function SuwayomiIntegration({
   };
 
   if (isLoading) {
-    return <Skeleton className="h-40 w-full max-w-2xl" />;
+    return (
+      <SkeletonGroup className="max-w-2xl space-y-6">
+        <div className="space-y-3">
+          <div className="space-y-1.5">
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-9 w-full rounded-control" />
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Skeleton className="h-8 w-24 rounded-control" />
+            <Skeleton className="h-8 w-20 rounded-control" />
+          </div>
+
+          <div className="space-y-1">
+            <Skeleton className="h-5 w-44" />
+            <Skeleton className="h-3 w-64 max-w-full" />
+          </div>
+
+          <div className="flex flex-wrap gap-4">
+            <Skeleton className="h-3 w-36" />
+            <Skeleton className="h-3 w-28" />
+          </div>
+        </div>
+
+        <div className="space-y-2 rounded-control border border-border p-3">
+          <div className="flex items-center justify-between gap-2">
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-3 w-20" />
+          </div>
+          <Skeleton className="h-3 w-48 max-w-full" />
+        </div>
+      </SkeletonGroup>
+    );
   }
 
   return (
@@ -647,7 +680,21 @@ function SuwayomiIntegration({
           )}
 
           {categoriesLoading ? (
-            <Skeleton className="h-24 w-full" />
+            <SkeletonGroup className="rounded-control border border-border px-3">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="flex flex-wrap items-center gap-3 border-b border-border py-2 last:border-b-0"
+                >
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <Skeleton className="h-4 w-32 max-w-full" />
+                    <Skeleton className="h-3 w-24 max-w-full" />
+                  </div>
+
+                  <Skeleton className="h-8 w-44 rounded-control" />
+                </div>
+              ))}
+            </SkeletonGroup>
           ) : categoriesData && categoriesData.categories.length > 0 ? (
             <>
               <div className="rounded-control border border-border px-3">

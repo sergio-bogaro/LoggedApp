@@ -4,6 +4,7 @@ import React, { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 
 import { ImageWithSkeleton } from "../generic/imageSkeleton";
 
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,6 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { mediaImageUrl } from "@/querries/media/logged";
 import { MediaWithLogsResponse } from "@/types/logged";
@@ -212,12 +214,14 @@ export function ChangeImageDialog({ existingMedia, mediaData, mediaType, formate
             <TabsContent value="browse">
               <div className="flex flex-col w-full gap-3">
                 {isLoadingAlternatives ? (
-                  <div className="flex flex-col items-center gap-2 py-6 text-muted-foreground">
-                    <Loader2 className="h-6 w-6 animate-spin" />
-                    <span className="text-step-1">
-                      {t("track.loadingAlternatives", { ns: "media" })}
-                    </span>
-                  </div>
+                  <SkeletonGroup className="grid max-h-[300px] grid-cols-3 gap-2 overflow-hidden pr-1">
+                    {Array.from({ length: 6 }).map((_, index) => (
+                      <Skeleton
+                        key={index}
+                        className="aspect-2/3 w-full rounded-control"
+                      />
+                    ))}
+                  </SkeletonGroup>
                 ) : alternatives.length === 0 ? (
                   <p className="text-step-1 text-muted-foreground text-center py-6">
                     {t("track.noAlternativesFound", { ns: "media" })}

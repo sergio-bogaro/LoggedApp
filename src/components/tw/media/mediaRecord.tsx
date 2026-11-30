@@ -6,7 +6,9 @@ import { StatusMark } from "../generic/badges";
 
 import { RatingDisplay } from "./ratingDisplay";
 
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { MediaLogResponse, MediaWithLogsResponse } from "@/types/logged";
 import { MediaTypeEnum } from "@/types/media";
 import { formatLongDate } from "@/utils/date";
@@ -29,6 +31,8 @@ const RecordRow = ({ label, children }: RecordRowProps) => {
 interface MediaRecordProps {
   media?: MediaWithLogsResponse | null;
   lastLog?: MediaLogResponse | null;
+  /** Keeps the record from flashing "not tracked" while it is fetched. */
+  isLoading?: boolean;
   /** When given, the last-log date becomes a button that opens its details. */
   onOpenLogDetails?: () => void;
   /** Actions that belong to the record, rendered under the definition list. */
@@ -40,7 +44,7 @@ interface MediaRecordProps {
  * Numbers are set in the display face with tabular figures so they line up as
  * a column, the way a register reads.
  */
-export const MediaRecord = ({ media, lastLog, onOpenLogDetails, children }: MediaRecordProps) => {
+export const MediaRecord = ({ media, lastLog, isLoading = false, onOpenLogDetails, children }: MediaRecordProps) => {
   const { i18n, t } = useTranslation("media");
 
   const rating = media?.rating ?? lastLog?.rating ?? null;
@@ -63,7 +67,20 @@ export const MediaRecord = ({ media, lastLog, onOpenLogDetails, children }: Medi
     <section className="space-y-3">
       <h2 className="font-serif text-step-3 font-medium">{t("record.title")}</h2>
 
-      {media ? (
+      {isLoading ? (
+        <SkeletonGroup className="space-y-3">
+          <div className="space-y-2 border-t border-border pt-3">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div key={index} className="flex items-center gap-4">
+                <Skeleton className="h-4 w-20 shrink-0" />
+                <Skeleton className="h-4 w-28" />
+              </div>
+            ))}
+          </div>
+
+          <Skeleton className="h-9 w-full rounded-control" />
+        </SkeletonGroup>
+      ) : media ? (
         <>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-t border-border pt-3">
             <RecordRow label={t("details.status")}>

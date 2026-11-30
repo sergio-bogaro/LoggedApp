@@ -1,5 +1,4 @@
-import { useTranslation } from "react-i18next";
-
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const GridItemSkeleton = () => {
@@ -46,13 +45,11 @@ export const MediaGridSkeleton = ({
   count?: number;
   className?: string;
 }) => {
-  const { t } = useTranslation("common");
-
   return (
-    <div className={className} role="status" aria-busy="true" aria-label={t("a11y.loading")}>
+    <SkeletonGroup className={className}>
       {Array.from({ length: count }).map((_, i) => (
         <GridItemSkeleton key={i} />
       ))}
-    </div>
+    </SkeletonGroup>
   );
 };

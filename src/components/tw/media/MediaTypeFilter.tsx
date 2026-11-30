@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { MediaTypeEnum } from "@/types/media";
 import { getMediaTypesOptions } from "@/utils/mediaText";
@@ -15,6 +16,16 @@ interface MediaTypeFilterProps {
   /** Com todos ativos, o primeiro clique isola o tipo em vez de desmarcá-lo. */
   focusOnSelect?: boolean;
 }
+
+export const MediaTypeFilterSkeleton = ({ count = 7 }: { count?: number }) => {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {Array.from({ length: count }).map((_, index) => (
+        <Skeleton key={index} className="h-8 w-20 rounded-control" />
+      ))}
+    </div>
+  );
+};
 
 /**
  * Multi-select filter of media types rendered as toggle chips.

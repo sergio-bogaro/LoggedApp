@@ -1,10 +1,10 @@
 import { lazy, Suspense } from "react";
-import { useTranslation } from "react-i18next";
 import { Navigate, Routes, Route } from "react-router";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicOnlyRoute from "./components/PublicOnlyRoute";
 import RootRedirect from "./components/RootRedirect";
+import { RouteFallback } from "./components/tw/generic/RouteFallback";
 import InternalLayout from "./layouts/internal";
 
 const LoginPage = lazy(() => import("./pages/auth/login"));
@@ -25,16 +25,8 @@ const OnboardingPage = lazy(() => import("./pages/onboarding"));
 const SettingsPage = lazy(() => import("./pages/settings"));
 
 export function Router() {
-  const { t } = useTranslation("common");
-
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center text-step-1 text-muted-foreground">
-          {t("a11y.loading")}
-        </div>
-      }
-    >
+    <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/" element={<RootRedirect />} />
         <Route

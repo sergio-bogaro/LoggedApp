@@ -8,7 +8,10 @@ import { ListItemSkeleton, ListItemsGrid } from "../listItems/ListItemsGrid";
 import { DataExhibition } from "@/components/tw/generic/dataExhibition";
 import { EmptyState } from "@/components/tw/generic/EmptyState";
 import { PageShell } from "@/components/tw/generic/PageShell";
-import { ListItemsFilters } from "@/components/tw/media/ListItemsFilters";
+import {
+  ListItemsFilters,
+  ListItemsFiltersSkeleton,
+} from "@/components/tw/media/ListItemsFilters";
 import { Button } from "@/components/ui/button";
 import { useListItemsFilters } from "@/hooks/useListItemsFilters";
 import { cn } from "@/lib/utils";
@@ -55,10 +58,13 @@ const BacklogPage = () => {
 
   const items = useMemo(() => data ?? [], [data]);
   const filters = useListItemsFilters(items, i18n.language);
+  const isInitialLoading = isFetching && !data;
 
   return (
     <PageShell title={t("list.backlog")} description={t("list.backlogDescription")}>
-      {items.length > 0 && (
+      {isInitialLoading ? (
+        <ListItemsFiltersSkeleton />
+      ) : items.length > 0 ? (
         <ListItemsFilters
           availableTypes={filters.availableTypes}
           selectedTypes={filters.selectedTypes}
@@ -74,7 +80,7 @@ const BacklogPage = () => {
           onSortChange={filters.setSort}
           onClear={filters.clear}
         />
-      )}
+      ) : null}
 
       <div
         aria-busy={filters.isFiltering}
@@ -83,7 +89,7 @@ const BacklogPage = () => {
           filters.isFiltering && "opacity-70"
         )}
       >
-        <DataExhibition isLoading={isFetching && !data} isFetching={isFetching} skeleton={<ListItemSkeleton />} isError={isError} errorMessage={`${t("errorLoading", { ns: "common" })} ${error?.message ?? ""}`}>
+        <DataExhibition isLoading={isInitialLoading} isFetching={isFetching} skeleton={<ListItemSkeleton />} isError={isError} errorMessage={`${t("errorLoading", { ns: "common" })} ${error?.message ?? ""}`}>
           {items.length === 0 ? (
             <ListItemsGrid items={[]} emptyMessage={t("list.addBacklog")} />
           ) : filters.filteredItems.length === 0 ? (

@@ -4,11 +4,14 @@ import { useTranslation } from "react-i18next";
 import { useParams } from "react-router";
 
 import { MediaStats } from "@/components/tw/charts/MediaStats";
+import { MediaStatsSkeleton } from "@/components/tw/charts/MediaStatsSkeleton";
 import { DataExhibition } from "@/components/tw/generic/dataExhibition";
 import { MediaCardSkeleton } from "@/components/tw/generic/mediaCardSkeleton";
 import { PageShell } from "@/components/tw/generic/PageShell";
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import { MediaLibrary } from "@/components/tw/media/mediaLibrary";
 import { Select } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useMediaLogs } from "@/hooks/useMediaLogs";
 import { getAllMedia, getMediaList, getTags } from "@/querries/media/logged";
@@ -70,7 +73,7 @@ const MediaListPage = () => {
     enabled: !!user,
   });
 
-  const { data: tagOptions } = useQuery<string[]>({
+  const { data: tagOptions, isFetching: tagsFetching } = useQuery<string[]>({
     queryKey: ["media", "tags", user?.id, mediaType],
     queryFn: () => getTags(user!.id, mediaType),
     staleTime: DEFAULT_STALE_TIME,
@@ -85,7 +88,12 @@ const MediaListPage = () => {
     ],
     [tagOptions, t]
   );
-  const { data: allLogs } = useMediaLogs({});
+  const {
+    data: allLogs,
+    isFetching: logsFetching,
+    isError: logsError,
+    error: logsErrorObj,
+  } = useMediaLogs({});
 
   const logs = useMemo(
     () =>
@@ -99,10 +107,17 @@ const MediaListPage = () => {
   const isInitialLoading = isLoading && (!data || !recentlyLoggedData);
   const isErrorCombined = isError || isErrorRecent;
   const errorMessageCombined = error?.message || errorRecent?.message || "";
+  const isLogsInitialLoading = logsFetching && !allLogs;
+  const logsErrorMessage = `${t("errorLoading", { ns: "common" })} ${logsErrorObj?.message ?? ""}`;
 
   return (
     <PageShell title={title || t("label")} description={t("list.description")}>
-      {tagOptions && tagOptions.length > 0 && (
+      {tagOptions === undefined && tagsFetching ? (
+        <SkeletonGroup className="max-w-56 space-y-1">
+          <Skeleton className="h-3 w-16" />
+          <Skeleton className="h-9 w-full rounded-control" />
+        </SkeletonGroup>
+      ) : tagOptions && tagOptions.length > 0 ? (
         <div className="max-w-56">
           <Select
             name="tagFilter"
@@ -113,7 +128,7 @@ const MediaListPage = () => {
             onValueChange={(value) => setTagFilter(value === ALL_TAGS ? "" : value)}
           />
         </div>
-      )}
+      ) : null}
 
       <Tabs defaultValue="list">
         <TabsList>
@@ -134,7 +149,15 @@ const MediaListPage = () => {
         </TabsContent>
 
         <TabsContent value="stats">
-          <MediaStats logs={logs} />
+          <DataExhibition
+            isLoading={isLogsInitialLoading}
+            isFetching={logsFetching}
+            isError={logsError}
+            errorMessage={logsErrorMessage}
+            skeleton={<MediaStatsSkeleton />}
+          >
+            <MediaStats logs={logs} />
+          </DataExhibition>
         </TabsContent>
       </Tabs>
     </PageShell>

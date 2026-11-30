@@ -7,6 +7,7 @@ import { MediaLogCard } from "../media/historyCard";
 import { EditLogDialog } from "@/components/tw/dialogs/editLogDialog";
 import { ConfirmDialog } from "@/components/tw/generic/confirmDialog";
 import { DataExhibition } from "@/components/tw/generic/dataExhibition";
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import {
   Dialog,
   DialogContent,
@@ -14,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import { getMediaLogs } from "@/querries/media/logged";
 import { useAppSelector } from "@/store/auth/hooks";
 import { MediaLogResponse, MediaResponse } from "@/types/logged";
@@ -62,9 +64,31 @@ export function MediaHistoryDialog({ media, open, onOpenChange }: MediaHistoryDi
 
         <div className="max-h-[70vh] overflow-y-auto pr-2">
           <DataExhibition
+            isLoading={isLoading}
             isFetching={isLoading}
             isError={isError}
             errorMessage={`${t("history.errorPrefix")} ${error?.message ?? ""}`}
+            skeleton={
+              <SkeletonGroup className="divide-y divide-border">
+                {Array.from({ length: 4 }).map((_, index) => (
+                  <div
+                    key={index}
+                    className="py-4 first:pt-0 last:pb-0"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Skeleton className="h-5 w-32" />
+                      <Skeleton className="h-5 w-16 rounded-full" />
+                    </div>
+
+                    <div className="mt-3 space-y-2">
+                      <Skeleton className="h-3 w-2/3" />
+                      <Skeleton className="h-3 w-1/2" />
+                      <Skeleton className="h-3 w-3/4" />
+                    </div>
+                  </div>
+                ))}
+              </SkeletonGroup>
+            }
           >
             <div className="divide-y divide-border">
               {logs?.length === 0 && (

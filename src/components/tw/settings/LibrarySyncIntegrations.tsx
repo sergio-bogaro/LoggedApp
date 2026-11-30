@@ -16,6 +16,7 @@ import { toast } from "sonner";
 
 import { TypeMark } from "@/components/tw/generic/badges";
 import { ConfirmDialog } from "@/components/tw/generic/confirmDialog";
+import { SkeletonGroup } from "@/components/tw/generic/SkeletonGroup";
 import { ProviderFieldHelp } from "@/components/tw/settings/ProviderFieldHelp";
 import SuwayomiIntegration from "@/components/tw/settings/SuwayomiIntegration";
 import { useSyncRun } from "@/components/tw/sync/SyncRunProvider";
@@ -730,7 +731,24 @@ export function LibrarySyncIntegrations({
   return (
     <div className="space-y-4">
       {!onboarding && (globalLoading ? (
-        <Skeleton className="h-28 w-full" />
+        <SkeletonGroup className="border-y border-border py-4">
+          <div className="space-y-1">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-3 w-full max-w-[62ch]" />
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-end gap-x-5 gap-y-3">
+            <Skeleton className="h-8 w-32 rounded-control" />
+            <Skeleton className="h-8 w-40 rounded-control" />
+            <Skeleton className="h-8 w-24 rounded-control" />
+          </div>
+
+          <div className="mt-3 flex flex-wrap gap-4">
+            <Skeleton className="h-3 w-28" />
+            <Skeleton className="h-3 w-32" />
+            <Skeleton className="h-3 w-36" />
+          </div>
+        </SkeletonGroup>
       ) : (
         <div className="border-y border-border py-4">
           <div>
@@ -877,15 +895,33 @@ export function LibrarySyncIntegrations({
       ))}
 
       {isLoading ? (
-        <div className="space-y-6">
+        <SkeletonGroup className="space-y-6">
           {[0, 1].map((group) => (
-            <div key={group} className="space-y-2">
+            <div key={group} className="space-y-1">
               <Skeleton className="h-4 w-36" />
-              <Skeleton className="h-16 w-full" />
-              <Skeleton className="h-16 w-full" />
+
+              <div className="divide-y divide-border">
+                {[0, 1].map((row) => (
+                  <div
+                    key={row}
+                    className="flex flex-col gap-3 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
+                  >
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Skeleton className="h-4 w-32 max-w-full" />
+                        <Skeleton className="h-5 w-12 rounded-full" />
+                      </div>
+                      <Skeleton className="h-3 w-56 max-w-full" />
+                      <Skeleton className="h-3 w-40 max-w-full" />
+                    </div>
+
+                    <Skeleton className="h-8 w-24 rounded-control" />
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
-        </div>
+        </SkeletonGroup>
       ) : isError ? (
         <div className="space-y-3 rounded-control border border-dashed border-border p-4">
           <p className="text-step-1 font-medium">
@@ -1317,7 +1353,17 @@ export function LibrarySyncIntegrations({
                       </p>
 
                       {statusesQuery.isLoading ? (
-                        <Skeleton className="h-24 w-full" />
+                        <SkeletonGroup className="space-y-1.5">
+                          {Array.from({ length: 3 }).map((_, index) => (
+                            <div
+                              key={index}
+                              className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-border px-2 py-1.5"
+                            >
+                              <Skeleton className="h-4 w-28 max-w-full" />
+                              <Skeleton className="h-8 w-44 rounded-control" />
+                            </div>
+                          ))}
+                        </SkeletonGroup>
                       ) : (
                         <>
                           <div className="space-y-1.5">
