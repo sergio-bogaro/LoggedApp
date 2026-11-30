@@ -1,116 +1,111 @@
 {
-  "settings": {
-    "title": "Importar",
-    "description": "Traga sua biblioteca de outro serviço.",
-    "open": "Abrir importador"
-  },
   "page": {
     "title": "Importar e revisar",
-    "description": "Revise o que o sync e as importações manuais trouxeram antes de adicionar ao Logged. Para trazer uma biblioteca de outro serviço, use a aba Importar; serviços conectados são sincronizados em Configurações → Integrações."
+    "description": "Revise as importações antes de adicioná-las à biblioteca."
   },
   "providers": {
     "letterboxd": {
       "label": "Letterboxd",
-      "description": "Envie o ZIP exportado pelo Letterboxd (Configurações → Import & Export). Os filmes são casados com o TMDB.",
+      "description": "Envie o ZIP do Letterboxd. Filmes são encontrados no TMDB.",
       "helpLabel": "Como exportar do Letterboxd",
       "helpUrl": "https://letterboxd.com/settings/data/",
       "notes": [
-        "As notas são convertidas da escala 0,5–5 para a 0–10 do Logged.",
-        "Os filmes são casados por título e ano no TMDB; remakes e homônimos podem precisar de correção manual.",
-        "Rewatches viram logs separados para o mesmo filme."
+        "As notas são convertidas da escala 0,5 a 5 para 0 a 10 do Logged.",
+        "Filmes são encontrados por título e ano. Remakes podem precisar de correção manual.",
+        "Reassistências viram registros separados."
       ]
     },
     "anilist": {
       "label": "AniList",
-      "description": "Informe seu username do AniList. As listas públicas são lidas direto e casadas pelo id do AniList (anime ou mangá).",
+      "description": "Leia um perfil público do AniList pelo nome de usuário.",
       "helpLabel": "Abrir minhas listas no AniList",
       "helpUrl": "https://anilist.co/settings/lists",
-      "usernamePlaceholder": "seu username do AniList",
+      "usernamePlaceholder": "seu usuário do AniList",
       "notes": [
-        "Só perfis públicos do AniList podem ser lidos (ainda sem login).",
-        "Os itens são casados pelo id do AniList, sem adivinhação por título.",
-        "Progresso (episódios/capítulos) não é importado."
+        "Só perfis públicos podem ser lidos.",
+        "Os itens são encontrados pelo ID do AniList.",
+        "Progresso de episódios e capítulos não é importado."
       ]
     },
     "mal": {
       "label": "MyAnimeList",
-      "description": "Envie o .xml.gz exportado pelo MyAnimeList. Anime ou mangá são casados com o AniList pelo id do MAL.",
+      "description": "Envie o arquivo exportado do MyAnimeList. Animes e mangás são encontrados no AniList.",
       "helpLabel": "Como exportar do MyAnimeList",
       "helpUrl": "https://myanimelist.net/panel.php?go=export",
       "notes": [
-        "Anime/mangá são casados com o AniList pelo id do MyAnimeList.",
-        "Episódios assistidos / capítulos lidos não são importados.",
-        "Plan to watch/read vai para o backlog."
+        "Animes e mangás são encontrados pelo ID do MyAnimeList.",
+        "Progresso de episódios e capítulos não é importado.",
+        "Planejar assistir ou ler vai para o backlog."
       ]
     },
     "goodreads": {
       "label": "Goodreads",
-      "description": "Envie o CSV exportado pelo Goodreads (My Books → Import and export → Export Library). Os livros são casados com a OpenLibrary pelo ISBN.",
+      "description": "Envie o CSV do Goodreads. Livros são encontrados na Open Library pelo ISBN.",
       "helpLabel": "Como exportar do Goodreads",
       "helpUrl": "https://www.goodreads.com/review/import",
       "notes": [
-        "Os livros são casados com a OpenLibrary pelo ISBN; sem ISBN, cai na busca por título.",
-        "O autor é gravado na descrição, pois o Logged não tem campo de autor.",
-        "To-read vai para o backlog."
+        "Livros são encontrados pelo ISBN; sem ISBN, a busca cai no título.",
+        "O autor é gravado na descrição.",
+        "Para ler vai para o backlog."
       ]
     },
     "trakt": {
       "label": "Trakt",
-      "description": "Envie o ZIP exportado pelo Trakt (Settings → Data → Export now). Filmes e séries são casados com o TMDB pelos ids TMDB/IMDb do arquivo.",
+      "description": "Envie o ZIP do Trakt. Filmes e séries são encontrados no TMDB.",
       "helpLabel": "Abrir configurações de dados do Trakt",
       "helpUrl": "https://trakt.tv/settings/data",
       "notes": [
-        "Séries entram como \"assistindo\" — o export não diz se você terminou.",
-        "As notas usam a escala 1–10 e são importadas como estão.",
+        "Séries entram como em andamento; o arquivo não diz se você terminou.",
+        "As notas mantêm a escala de 1 a 10.",
         "Itens da watchlist vão para o backlog."
       ]
     },
     "imdb": {
       "label": "IMDb",
-      "description": "Envie seu ratings.csv do IMDb (Your Ratings → Export) ou o watchlist.csv. Filmes e séries são casados com o TMDB pelo id do IMDb.",
+      "description": "Envie o CSV de notas ou watchlist do IMDb. Filmes e séries são encontrados no TMDB.",
       "helpLabel": "Abrir minhas notas no IMDb",
       "helpUrl": "https://www.imdb.com/list/ratings",
       "notes": [
-        "Só filmes e séries são importados; episódios, jogos e outros tipos são ignorados.",
-        "O IMDb só tem a data da nota, não a data em que você assistiu — o log usa a data da nota.",
-        "Os títulos são casados com o TMDB pelo id do IMDb (sem adivinhar por título)."
+        "Só filmes e séries são importados.",
+        "O registro usa a data da nota, já que o IMDb não tem data de exibição.",
+        "Os títulos são encontrados pelo ID do IMDb."
       ]
     },
     "grouvee": {
       "label": "Grouvee",
-      "description": "Envie o CSV exportado pelo Grouvee (Settings → \"Export your collection to a CSV file\"; o link chega por e-mail). Os jogos são casados com o IGDB por título e ano.",
-      "helpLabel": "Abrir a página de export do Grouvee",
+      "description": "Envie o CSV do Grouvee. Jogos são encontrados no IGDB.",
+      "helpLabel": "Abrir a página de exportação do Grouvee",
       "helpUrl": "https://www.grouvee.com/export/",
       "notes": [
-        "O Grouvee manda o link do export por e-mail — baixe o CSV e envie aqui.",
-        "As notas são convertidas da escala 1–5 para a 0–10 do Logged.",
-        "Shelves: Played → finalizado, Playing → em andamento, Backlog/Wishlist → backlog.",
-        "Os jogos são casados com o IGDB por título e ano; revise os matches."
+        "O Grouvee envia o link de exportação por e-mail. Baixe o CSV e envie aqui.",
+        "As notas são convertidas da escala 1 a 5 para 0 a 10 do Logged.",
+        "Shelves: Played vira concluído, Playing vira em andamento, Backlog e Wishlist vão para o backlog.",
+        "Jogos são encontrados por título e ano; revise as correspondências."
       ]
     },
     "infinitebacklog": {
       "label": "Infinite Backlog",
-      "description": "Envie o CSV exportado pelo Infinite Backlog (Settings → exportar a coleção). Os jogos são casados com o IGDB por título.",
+      "description": "Envie o CSV do Infinite Backlog. Jogos são encontrados no IGDB.",
       "helpLabel": "Abrir o Infinite Backlog",
       "helpUrl": "https://infinitebacklog.net/",
       "notes": [
-        "O layout do CSV não é documentado, então as colunas são detectadas pelo cabeçalho.",
-        "A escala da nota (0–5 ou 0–10) é detectada pelo maior valor do arquivo.",
-        "Os jogos são casados com o IGDB por título; revise os matches."
+        "As colunas são detectadas pelo cabeçalho.",
+        "A escala da nota é inferida pelo arquivo.",
+        "Jogos são encontrados por título; revise as correspondências."
       ]
     },
     "suwayomi": {
       "label": "Suwayomi",
-      "description": "Lê a biblioteca do seu Suwayomi. Só entram títulos que ainda não estão no Logged; cada categoria vira um status ou um item de backlog.",
+      "description": "Leia títulos do seu servidor Suwayomi. Só títulos novos são importados.",
       "helpLabel": "Abrir o Suwayomi",
       "helpUrl": "https://github.com/Suwayomi/Suwayomi-Server",
       "urlPlaceholder": "http://localhost:4567",
       "urlHint": "Use o endereço pelo qual o Logged consegue acessar o Suwayomi.",
-      "configureFirst": "Configure o servidor e as categorias em Configurações → Integrações primeiro.",
+      "configureFirst": "Configure o servidor e as categorias em Configurações → Bibliotecas primeiro.",
       "notes": [
-        "As categorias definem status/backlog; capítulos e progresso de leitura não são importados.",
-        "Os títulos são casados com o AniList; itens ambíguos podem ser corrigidos na revisão.",
-        "Apenas títulos que faltam no Logged são listados."
+        "As categorias definem status e backlog; progresso não é importado.",
+        "Os títulos são encontrados no AniList; itens ambíguos podem ser corrigidos na revisão.",
+        "Só títulos que faltam no Logged são listados."
       ]
     }
   },
@@ -119,22 +114,21 @@
     "changeSource": "Trocar origem"
   },
   "input": {
-    "chooseProvider": "Escolha de onde importar.",
-    "syncHint": "Serviços com integração são sincronizados em Configurações → Integrações.",
-    "openIntegrations": "Abrir integrações",
+    "chooseProvider": "Escolha uma origem.",
+    "syncHint": "Serviços conectados sincronizam automaticamente.",
+    "openIntegrations": "Abrir configurações",
     "mediaTypeLabel": "Tipo",
-    "fileLabel": "Arquivo do export",
-    "usernameLabel": "Username",
+    "fileLabel": "Arquivo exportado",
+    "usernameLabel": "Nome de usuário",
     "analyze": "Analisar",
     "analyzing": "Lendo…",
     "notesTitle": "Bom saber",
     "dropzone": {
-      "title": "Arraste seu export aqui",
+      "title": "Arraste seu arquivo aqui",
       "hint": "ou clique para escolher um arquivo",
       "remove": "Remover arquivo"
     },
     "urlLabel": "URL do servidor",
-    "connectionHint": "Esta fonte usa a conexão configurada em Configurações > Integrações.",
     "configureConnection": "Configurar conexão",
     "allMediaTypes": "Todos os tipos"
   },
@@ -149,23 +143,23 @@
   },
   "compare": {
     "label": "Comparar",
-    "source": "No {{name}}",
+    "source": "Em {{name}}",
     "open": "Abrir",
     "details": "Comparar detalhes"
   },
   "dialog": {
-    "open": "Ver detalhes de {{title}}",
+    "open": "Detalhes de {{title}}",
     "sourceTitle": "Origem",
     "source": "Ver na origem",
-    "candidatesTitle": "Mídias encontradas",
-    "noCandidates": "Nenhuma mídia encontrada para este item.",
+    "candidatesTitle": "Correspondências",
+    "noCandidates": "Nenhuma correspondência.",
     "use": "Usar esta",
     "selected": "Selecionada",
-    "score": "{{score}}% de semelhança"
+    "score": "{{score}}% de correspondência"
   },
   "counts": {
     "total": "itens",
-    "withLogs": "com log",
+    "withLogs": "com registro",
     "rated": "avaliados",
     "reviewed": "resenhas",
     "backlog": "backlog"
@@ -177,35 +171,33 @@
   "reviewYes": "sim",
   "reviewNo": "não",
   "match": {
-    "progress": "Casando com o provedor… {{done}}/{{total}}",
-    "choose": "Escolha um match",
+    "progress": "Buscando nos metadados… {{done}}/{{total}}",
+    "choose": "Escolha uma correspondência",
     "searchPlaceholder": "Buscar…",
     "search": "Buscar",
     "noResults": "Nenhum resultado.",
     "ignore": "Ignorar",
     "ignored": "Ignorado",
     "restore": "Restaurar",
-    "matching": "Casando…",
+    "matching": "Buscando…",
     "status": {
-      "matched": "Com match",
-      "ambiguous": "Precisa validar",
-      "not_found": "Sem match",
-      "already_in_library": "Já na biblioteca"
+      "matched": "Encontrado",
+      "ambiguous": "Revisar",
+      "not_found": "Sem correspondência",
+      "already_in_library": "Na biblioteca"
     }
   },
   "filters": {
     "label": "Filtro",
     "all": "Todos os itens",
-    "log": "Com log",
+    "log": "Com registro",
     "backlog": "No backlog",
     "validated": "Validados",
-    "attention": "Precisa validar",
+    "attention": "Revisar",
     "errors": "Com erro",
-    "clear": "Limpar filtros",
     "showing": "Mostrando {{shown}} de {{total}} itens",
-    "showMore": "Mostrar mais ({{count}} restantes)",
     "backToTop": "Voltar ao topo",
-    "empty": "Nenhum item corresponde aos filtros selecionados."
+    "empty": "Nenhum item corresponde aos filtros."
   },
   "result": {
     "imported": "Adicionado",
@@ -215,16 +207,18 @@
     "reason": "{{reason}}"
   },
   "commit": {
-    "action": "Importar {{count}} itens",
     "selected": "{{count}} selecionados",
     "working": "Importando…",
-    "success": "{{count}} itens importados"
+    "action_one": "Importar 1 item",
+    "action_other": "Importar {{count}} itens",
+    "success_one": "1 item importado",
+    "success_other": "{{count}} itens importados"
   },
   "summary": {
     "title": "Importação concluída",
     "imported": "Adicionados",
     "merged": "Mesclados",
-    "logs": "Logs criados",
+    "logs": "Registros criados",
     "backlog": "No backlog",
     "skippedCount": "{{count}} sem alterações",
     "failures": "{{count}} falharam",
@@ -233,23 +227,19 @@
   },
   "errors": {
     "noFile": "Escolha um arquivo.",
-    "noUsername": "Informe o username.",
-    "empty": "Nenhum item encontrado nesse export.",
+    "noUsername": "Informe o nome de usuário.",
     "parse": "Não foi possível ler os dados.",
-    "match": "Não foi possível buscar a metadata.",
+    "match": "Não foi possível buscar os metadados.",
     "commit": "Não foi possível importar.",
-    "nothingSelected": "Selecione ao menos um item para importar.",
     "noUrl": "Informe a URL do servidor."
   },
   "jobs": {
-    "title": "Histórico de importações",
     "recent": "Importações recentes",
-    "empty": "Nenhuma importação ainda.",
     "open": "Abrir",
     "review": "Revisar",
     "cancel": "Cancelar",
     "cancelTitle": "Cancelar importação?",
-    "cancelDescription": "O matching será interrompido e o job continuará no histórico.",
+    "cancelDescription": "A busca para e a importação continua no histórico.",
     "cancelSuccess": "Importação cancelada.",
     "delete": "Excluir",
     "deleteTitle": "Excluir importação?",
@@ -258,26 +248,23 @@
     "retry": "Nova importação",
     "status": {
       "queued": "Na fila",
-      "parsing": "Lendo a fonte",
-      "matching": "Casando metadata",
+      "parsing": "Lendo a origem",
+      "matching": "Buscando metadados",
       "ready": "Pronta para revisão",
       "done": "Concluída",
       "failed": "Falhou",
       "cancelled": "Cancelada"
     },
     "progress": "{{done}} de {{total}}",
-    "progressLabel": "Progresso do matching",
-    "leaveHint": "Você pode sair desta página. Avisaremos quando a revisão estiver pronta.",
+    "progressLabel": "Progresso da busca",
+    "leaveHint": "Você pode sair desta página. Avisamos quando a revisão estiver pronta.",
     "readyToastTitle": "Importação pronta para revisão",
-    "readyToastDescription": "{{provider}}: {{count}} itens casados aguardando revisão.",
+    "readyToastDescription": "{{provider}}: {{count}} itens encontrados aguardando revisão.",
     "failedTitle": "A importação falhou",
-    "emptyTitle": "Nenhum item para revisar",
     "loadMore": "Mostrar mais",
     "cancelConfirm": "Cancelar importação",
     "deleteConfirm": "Excluir importação",
-    "openResult": "Ver resultado",
-    "provider": "Origem",
-    "createdAt": "Criada em"
+    "openResult": "Ver resultado"
   },
   "tabs": {
     "manual": "Importar",
@@ -285,28 +272,25 @@
   },
   "review": {
     "inbox": {
-      "title": "Revisão pendente",
-      "description": "Importações manuais e títulos do sync no mesmo lugar.",
       "pendingItems_one": "{{count}} item aguardando decisão.",
       "pendingItems_other": "{{count}} itens aguardando decisão."
     },
     "source": {
       "manual": "Importação manual",
-      "sync": "Sync"
+      "sync": "Sincronização"
     },
-    "job": "Job #{{id}}",
     "filters": {
       "label": "Filtro",
       "source": "Origem",
-      "clearProvider": "Limpar provedor: {{provider}}",
+      "clearProvider": "Limpar serviço: {{provider}}",
       "allSources": "Todas as origens",
       "searchPlaceholder": "Buscar título…",
       "clearSearch": "Limpar busca",
       "pending": "Pendentes",
-      "ready": "Match 100%",
-      "needsValidation": "Precisa validar",
-      "noMatch": "Sem match",
-      "alreadyInLibrary": "Já na biblioteca",
+      "ready": "Encontrados",
+      "needsValidation": "Revisar",
+      "noMatch": "Sem correspondência",
+      "alreadyInLibrary": "Na biblioteca",
       "approved": "Aprovados",
       "dismissed": "Ignorados",
       "failed": "Falhas",
@@ -316,13 +300,13 @@
       "master": "Selecionar todos os itens da página",
       "selectedOf_one": "{{selected}} de {{total}} selecionado",
       "selectedOf_other": "{{selected}} de {{total}} selecionados",
-      "loaded": "Mostrando {{shown}} de {{total}}",
+      "loaded": "{{shown}} de {{total}} carregados",
       "selectAll_one": "Selecionar 1 item",
       "selectAll_other": "Selecionar todos os {{count}}",
       "clear": "Limpar seleção",
-      "none": "Nenhum item selecionável neste filtro.",
-      "warningValidation_one": "1 item selecionado precisa de validação.",
-      "warningValidation_other": "{{count}} itens selecionados precisam de validação.",
+      "none": "Nenhum item selecionável.",
+      "warningValidation_one": "1 item selecionado precisa de revisão.",
+      "warningValidation_other": "{{count}} itens selecionados precisam de revisão.",
       "warningAlready_one": "1 item já está na biblioteca e será mesclado.",
       "warningAlready_other": "{{count}} itens já estão na biblioteca e serão mesclados."
     },
@@ -339,103 +323,66 @@
       "ignoreSuccess_other": "{{count}} itens ignorados."
     },
     "row": {
-      "logs_one": "{{count}} log",
-      "logs_other": "{{count}} logs",
-      "mergeHint": "Já existe na biblioteca; será mesclado."
+      "logs_one": "{{count}} registro",
+      "logs_other": "{{count}} registros"
     },
     "summary": {
-      "title": "Lote concluído",
+      "title": "Revisão concluída",
       "imported": "Adicionados",
       "merged": "Mesclados",
       "skipped": "Sem alterações",
       "failed": "Falhas",
-      "logs": "Logs criados",
+      "logs": "Registros criados",
       "backlog": "No backlog",
       "failuresTitle": "Itens com falha",
       "failureItem": "{{name}}: {{reason}}",
       "dismiss": "Fechar"
     },
     "empty": {
-      "pending": "Nada aguardando revisão.",
+      "pending": "Nada para revisar.",
       "history": "Nenhum item no histórico.",
       "hint": "Sincronize ou importe uma biblioteca para começar."
-    },
-    "manual": {
-      "title": "Importações manuais prontas",
-      "description": "Revise os matches antes de confirmar a importação.",
-      "summary": "{{total}} títulos · {{matched}} com match · {{validation}} para validar · {{errors}} sem match",
-      "review": "Revisar"
     },
     "banner": {
       "title_one": "1 item pendente de revisão",
       "title_other": "{{count}} itens pendentes de revisão",
-      "description": "{{manual}} importações manuais e {{sync}} títulos do sync aguardando decisão.",
       "action": "Abrir revisão"
     }
   },
   "automatic": {
-    "title": "Títulos do sync",
-    "description": "Encontrados pelo sync e pelo Suwayomi. Aprove os que devem entrar na biblioteca.",
     "match": {
-      "exact": "Match 100%",
-      "validation": "Precisa validar",
-      "none": "Sem match",
-      "alreadyInLibrary": "Já na biblioteca"
+      "exact": "Encontrado",
+      "validation": "Revisar",
+      "none": "Sem correspondência",
+      "alreadyInLibrary": "Na biblioteca"
     },
-    "tabPending": "Pendentes",
-    "tabDismissed": "Ignorados",
-    "emptyPending": "Nenhum título do sync aguardando revisão.",
-    "emptyDismissed": "Nenhum título do sync ignorado.",
-    "emptyHint": "Os títulos encontrados pelo sync aparecem aqui para revisão antes de entrar na biblioteca.",
-    "selected": "{{count}} selecionado(s)",
-    "selectAll": "Selecionar todos",
-    "selectLoadedHint": "A seleção manual vale para os itens carregados. Use Selecionar todos para incluir o restante.",
-    "clearSelection": "Limpar seleção",
-    "approve": "Adicionar selecionados ({{count}})",
     "approving": "Adicionando…",
     "dismiss": "Ignorar",
     "restore": "Restaurar",
-    "approveSuccess": "{{count}} título(s) adicionado(s) à biblioteca.",
-    "approvePartial": "{{approved}} adicionado(s); {{failed}} falharam.",
+    "approvePartial": "{{approved}} adicionados, {{failed}} com erro.",
     "dismissed": "Título ignorado.",
     "restored": "Título restaurado.",
     "error": "Não foi possível concluir a ação.",
     "watched": "Assistido em {{date}}",
     "rating": "Nota {{value}}/10",
-    "openSource": "Abrir na origem",
-    "openMetadata": "Abrir nos metadados",
-    "needsAttention": "Com candidato ({{count}})",
-    "noMatch": "Sem match ({{count}})",
-    "needsAttentionHint": "Revise os candidatos e aprove os títulos que devem entrar na biblioteca.",
-    "noMatchHint": "Nenhum candidato encontrado. Busque um match para continuar.",
-    "findMatch": "Buscar match",
-    "changeMatch": "Trocar match",
-    "searchMatchTitle": "Buscar match",
-    "searchMatchDescription": "Busque no provedor de metadata e escolha o título correto.",
+    "openSource": "Origem",
+    "openMetadata": "Metadados",
+    "findMatch": "Buscar correspondência",
+    "changeMatch": "Trocar correspondência",
+    "searchMatchTitle": "Buscar correspondência",
+    "searchMatchDescription": "Busque nos metadados.",
     "searchMatchPlaceholder": "Digite o título…",
     "searchingMatches": "Buscando…",
-    "noMatchCandidates": "Nenhum candidato encontrado.",
+    "noMatchCandidates": "Nenhuma correspondência.",
     "selectMatch": "Usar este",
-    "matchSaved": "Match salvo. Agora você pode adicionar o título.",
-    "matchError": "Não foi possível salvar o match.",
+    "matchSaved": "Correspondência salva.",
+    "matchError": "Não foi possível salvar a correspondência.",
     "autoOrigin": "Automático",
     "reviewOrigin": "Aprovado",
-    "chooseMatch": "Selecionar candidato",
-    "lastSyncAt": "Último sync: {{date}}",
-    "emptyHistory": "Nenhum item no histórico do sync.",
+    "chooseMatch": "Selecionar correspondência",
     "dismissedState": "Ignorado",
-    "filters": {
-      "label": "Filtro",
-      "pending": "Pendentes",
-      "ready": "Match 100%",
-      "all": "Todos",
-      "validated": "Validados",
-      "lastSync": "Último sync",
-      "attention": "Precisa validar",
-      "noMatch": "Sem match",
-      "dismissed": "Ignorados"
-    },
-    "loadMore": "Carregar mais"
-  },
-  "supported": "Letterboxd, Goodreads, IMDb, Grouvee e Infinite Backlog"
+    "loadMore": "Mostrar mais",
+    "approveSuccess_one": "1 título adicionado à biblioteca.",
+    "approveSuccess_other": "{{count}} títulos adicionados à biblioteca."
+  }
 }

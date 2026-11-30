@@ -1,17 +1,12 @@
 {
-  "label": "Media",
+  "label": "Library",
   "rating": {
     "value": "{{rating}} / 10"
   },
   "history": {
-    "viewedOn": "Viewed on",
-    "finishedOn": "Finished on",
-    "startedOn": "Started on:",
-    "endedOn": "Finished on:",
-    "dialogTitle": "Log history",
-    "loading": "Loading history...",
-    "errorPrefix": "Error loading history:",
-    "empty": "No logs recorded for this media.",
+    "dialogTitle": "Entry history",
+    "errorPrefix": "Couldn't load history:",
+    "empty": "No entries for this title.",
     "viewReview": "View review"
   },
   "details": {
@@ -20,8 +15,8 @@
     "description": "Description",
     "review": "Review",
     "rating": "Rating",
-    "releaseDate": "Release Date",
-    "endDate": "End Date",
+    "releaseDate": "Release date",
+    "endDate": "End date",
     "director": "Director",
     "author": "Author",
     "artist": "Artist",
@@ -29,57 +24,41 @@
     "seasons": "Seasons",
     "creators": "Creators",
     "networks": "Networks",
-    "chapters": "Chapters",
-    "volumes": "Volumes",
     "productionBy": "Production",
-    "TMDBScore": "TMDB Score",
-    "anilistScore": "Anilist Score",
+    "TMDBScore": "TMDB rating",
+    "anilistScore": "AniList rating",
     "source": "Source",
     "duration": "Duration",
     "developer": "Developer",
     "publisher": "Publisher",
     "platforms": "Platforms",
     "status": "Status",
-    "durationMinutes": "{{count}} mins",
-    "durationHours": "{{count}} hours",
-    "bookComingSoon": "Book details coming soon..."
+    "durationMinutes": "{{count}} min"
   },
   "sources": {
     "tmdb": "TMDB",
-    "gameBrain": "GameBrain",
-    "rawg": "RAWG",
-    "igdb": "IGDB",
-    "itunes": "iTunes"
+    "igdb": "IGDB"
   },
   "track": {
     "label": "Track",
     "dialogTitle": "Track {{mediaType}}",
-    "changeImage": "Change Image",
-    "changeImageDescription": "This will appear only in your library",
-    "selectFile": "Select a File",
+    "changeImage": "Change image",
+    "changeImageDescription": "Visible only in your library.",
+    "selectFile": "Select file",
     "status": "Status",
-    "score": "Score",
-    "startDate": "Start Date",
-    "finishDate": "Finish Date",
-    "viewedOn": "Viewed On",
+    "startDate": "Start date",
+    "finishDate": "Finish date",
+    "viewedOn": "Viewed on",
     "listenedOn": "Listened on",
-    "completedOn": "Completed On",
     "rating": "Rating",
     "review": "Review",
-    "reconsume": "Reconsume",
-    "consuming": "Consuming",
-    "completed": "Completed",
-    "paused": "Paused",
-    "dropped": "Dropped",
-    "planning": "Planning",
     "coverAlt": "Media cover",
-    "previewAlt": "Preview Image",
-    "removeImage": "Remove Image",
-    "uploadTab": "Upload File",
-    "browseTab": "Browse Online",
-    "loadingAlternatives": "Loading alternatives...",
-    "noAlternativesFound": "No alternative images found",
-    "savingImage": "Saving image..."
+    "previewAlt": "Preview",
+    "removeImage": "Remove image",
+    "uploadTab": "Upload file",
+    "browseTab": "Browse online",
+    "noAlternativesFound": "No alternative images.",
+    "savingImage": "Saving image…"
   },
   "type": {
     "movie": "Movie",
@@ -101,9 +80,9 @@
     "music": "Music"
   },
   "status": {
-    "in_progress": "In Progress",
+    "in_progress": "In progress",
     "dropped": "Dropped",
-    "on_hold": "On Hold",
+    "on_hold": "On hold",
     "following": "Following",
     "finished": "Finished"
   },
@@ -119,10 +98,10 @@
       "showLess": "Show less"
     },
     "empty": {
-      "trailers": "No trailers available.",
-      "cast": "No cast found.",
-      "crew": "No crew found.",
-      "similar": "No similar movies found."
+      "trailers": "No trailers.",
+      "cast": "No cast.",
+      "crew": "No crew.",
+      "similar": "No similar movies."
     },
     "crewLabels": {
       "director": "Direction",
@@ -142,17 +121,17 @@
       "relations": "Relations"
     },
     "empty": {
-      "similar": "No similar anime found.",
-      "characters": "No characters found.",
-      "staff": "No staff found.",
-      "relations": "No related media found."
+      "similar": "No similar anime.",
+      "characters": "No characters.",
+      "staff": "No staff.",
+      "relations": "No related media."
     },
     "relationTypes": {
       "ADAPTATION": "Adaptation",
       "PREQUEL": "Prequel",
       "SEQUEL": "Sequel",
       "PARENT": "Parent",
-      "SIDE_STORY": "Side Story",
+      "SIDE_STORY": "Side story",
       "CHARACTER": "Character",
       "SUMMARY": "Summary",
       "ALTERNATIVE": "Alternative",
@@ -169,10 +148,10 @@
       "relations": "Relations"
     },
     "empty": {
-      "similar": "No similar manga found.",
-      "characters": "No characters found.",
-      "staff": "No staff found.",
-      "relations": "No related media found."
+      "similar": "No similar manga.",
+      "characters": "No characters.",
+      "staff": "No staff.",
+      "relations": "No related media."
     }
   },
   "seriesTabs": {
@@ -184,17 +163,17 @@
       "similar": "Similar"
     },
     "empty": {
-      "seasons": "No seasons available.",
-      "trailers": "No trailers available.",
-      "cast": "No cast found.",
-      "crew": "No crew found.",
-      "similar": "No similar series found."
+      "seasons": "No seasons.",
+      "trailers": "No trailers.",
+      "cast": "No cast.",
+      "crew": "No crew.",
+      "similar": "No similar series."
     },
     "status": {
-      "returningSeries": "Returning Series",
+      "returningSeries": "Returning series",
       "ended": "Ended",
       "canceled": "Canceled",
-      "inProduction": "In Production",
+      "inProduction": "In production",
       "planned": "Planned",
       "pilot": "Pilot"
     }
@@ -207,20 +186,20 @@
       "links": "Links"
     },
     "empty": {
-      "story": "No story available.",
-      "screenshots": "No screenshots available.",
-      "videos": "No videos available.",
-      "links": "No links available."
+      "story": "No story.",
+      "screenshots": "No screenshots.",
+      "videos": "No videos.",
+      "links": "No links."
     },
     "stores": "Stores",
     "community": "Community",
-    "officialStores": "Official Stores",
-    "allOffers": "Buy Options"
+    "officialStores": "Official stores",
+    "allOffers": "Where to buy"
   },
   "bookTabs": {
     "subjects": "Subjects",
     "empty": {
-      "subjects": "No subjects available."
+      "subjects": "No subjects."
     }
   },
   "musicTabs": {
@@ -229,38 +208,32 @@
     "tracks": "Tracks",
     "trackCount": "Track count",
     "empty": {
-      "tracks": "No tracks available."
+      "tracks": "No tracks."
     }
   },
   "tags": {
     "label": "Tags",
     "placeholder": "Add a tag and press Enter",
     "select": "Select tags",
-    "noneForType": "No tags in this type",
+    "noneForType": "No tags yet.",
     "filterAll": "All tags"
   },
   "searchForm": {
     "typeLabel": "Type",
     "typePlaceholder": "Media type",
     "searchLabel": "Search",
-    "searchPlaceholder": "Search by title",
-    "description": "Search by title across the sources you track.",
-    "pageLabelMovies": "Search Movies (TMDB)",
-    "pagePlaceholderMovies": "Type a movie name",
-    "pageLabelDefault": "Search",
-    "pagePlaceholderDefault": "Type to search...",
-    "submit": "Search"
+    "searchPlaceholder": "Search by title"
   },
   "viewToggle": {
     "grid": "Switch to grid view",
     "list": "Switch to list view"
   },
   "searchView": {
-    "startTitle": "Start your search",
-    "startDescription": "Use the search bar above to find media by title.",
-    "errorTitle": "Error",
-    "noResultsTitle": "No results found",
-    "noResultsDescription": "Try different keywords or remove filters. Check spelling and try broader terms."
+    "startTitle": "Find a title",
+    "startDescription": "Search by title to get started.",
+    "errorTitle": "Search failed",
+    "noResultsTitle": "No results",
+    "noResultsDescription": "Try another title or remove filters."
   },
   "actions": {
     "more": "More options",
@@ -270,15 +243,15 @@
     "addFavorite": "Add to favorites",
     "removeFavorite": "Remove from favorites",
     "editMedia": "Edit",
-    "deleteMedia": "Delete media",
+    "deleteMedia": "Delete title",
     "editLog": "Edit",
     "deleteLog": "Delete"
   },
   "confirm": {
-    "deleteMediaTitle": "Delete media?",
-    "deleteMediaDescription": "This removes the media and all of its entries. This cannot be undone.",
+    "deleteMediaTitle": "Delete title?",
+    "deleteMediaDescription": "This removes the title and all its entries. You can't undo this.",
     "deleteLogTitle": "Delete entry?",
-    "deleteLogDescription": "This cannot be undone.",
+    "deleteLogDescription": "You can't undo this.",
     "delete": "Delete"
   },
   "editMedia": {
@@ -295,23 +268,22 @@
     "favoriteAdded": "Added to favorites",
     "favoriteRemoved": "Removed from favorites",
     "favoriteFailed": "Failed to update favorites",
-    "trackSuccess": "Media tracked successfully",
-    "trackFailed": "Failed to track media",
-    "imageUpdateSuccess": "Cover updated successfully",
-    "imageRemoveSuccess": "Cover removed successfully",
-    "imageUpdateFailed": "Failed to update cover",
-    "mediaUpdated": "Media updated",
-    "mediaUpdateFailed": "Failed to update media",
-    "mediaDeleted": "Media deleted",
-    "mediaDeleteFailed": "Failed to delete media",
+    "trackSuccess": "Title logged",
+    "trackFailed": "Couldn't log title",
+    "imageUpdateSuccess": "Cover updated",
+    "imageRemoveSuccess": "Cover removed",
+    "imageUpdateFailed": "Couldn't update cover",
+    "mediaUpdated": "Title updated",
+    "mediaUpdateFailed": "Couldn't update title",
+    "mediaDeleted": "Title deleted",
+    "mediaDeleteFailed": "Couldn't delete title",
     "logUpdated": "Entry updated",
-    "logUpdateFailed": "Failed to update entry",
+    "logUpdateFailed": "Couldn't update entry",
     "logDeleted": "Entry deleted",
-    "logDeleteFailed": "Failed to delete entry"
+    "logDeleteFailed": "Couldn't delete entry"
   },
   "home": {
     "title": "Logbook",
-    "description": "Your latest entries and statistics for the period.",
     "tabs": {
       "log": "Entries",
       "list": "Library",
@@ -319,11 +291,11 @@
     },
     "chart": {
       "byType": "Distribution by type",
-      "byDecade": "Logs by release decade",
-      "byWeekDay": "Logs by day of the week",
+      "byDecade": "Entries by release decade",
+      "byWeekDay": "Entries by weekday",
       "byRating": "Rating distribution",
-      "byMonth": "Logs by month",
-      "topLogged": "Most revisited media (top 10)",
+      "byMonth": "Entries by month",
+      "topLogged": "Most revisited (top 10)",
       "weekDays": {
         "Sun": "Sun",
         "Mon": "Mon",
@@ -336,17 +308,12 @@
     }
   },
   "list": {
-    "loading": "Loading...",
-    "empty": "No media found",
-    "emptyWithType": "Start by adding {{mediaType}} to your library",
-    "noDescription": "No description available.",
-    "description": "Every title in your library.",
-    "favoritesDescription": "Titles you marked as favorites.",
-    "backlogDescription": "Titles you want to get to next.",
+    "empty": "No titles yet",
+    "noDescription": "No description.",
     "favorites": "Favorites",
-    "addFavorites": "Add items to your favorites",
+    "addFavorites": "No favorites yet",
     "backlog": "Backlog",
-    "addBacklog": "Add items to your backlog",
+    "addBacklog": "Backlog is empty",
     "filters": {
       "types": "Media types",
       "all": "All",
@@ -364,29 +331,23 @@
       "showing": "Showing {{shown}} of {{total}}",
       "filtering": "Filtering…",
       "emptyTitle": "No items match the filters",
-      "emptyHint": "Adjust the media type or search to see more items.",
+      "emptyHint": "Adjust the type or search.",
       "clear": "Clear filters"
     },
     "chart": {
-      "avgRating": "Average Rating"
+      "avgRating": "Average rating"
     }
   },
   "views": {
-    "title": "Views",
+    "title": "Collections",
     "filterLabel": "Media types",
     "totalLabel": "Titles",
     "empty": "Nothing here yet",
-    "emptyHint": "Log a title or adjust the type filter.",
-    "noRecords": "No records",
-    "description": "Collections by status and curated picks from your library.",
+    "emptyHint": "Log a title or change the filter.",
+    "noRecords": "No entries",
     "collectionDescriptions": {
-      "continue": "Titles in progress or that you are following.",
-      "in_progress": "Titles in progress.",
-      "following": "Titles you are following.",
-      "on_hold": "Titles on hold.",
-      "finished": "Finished titles.",
-      "dropped": "Dropped titles.",
-      "top_rated": "Titles rated 8 or higher."
+      "continue": "In progress or following.",
+      "top_rated": "Rated 8 or higher."
     },
     "collections": {
       "continue": "Continue",
@@ -399,48 +360,43 @@
     }
   },
   "detailsPage": {
-    "loading": "Loading...",
-    "errorPrefix": "Error:"
+    "errorPrefix": "Couldn't load details:"
   },
   "sections": {
-    "recentlyAdded": "Recently Logged",
-    "recentlyAddedDesc": "Media recently logged in your library",
-    "favorites": "Favorites",
-    "favoritesDesc": "Latest media rated 8 or higher",
+    "recentlyAdded": "Recently logged",
     "topRated": "Top rated",
-    "topRatedDesc": "Latest media rated 8 or higher",
+    "topRatedDesc": "Rated 8 or higher.",
     "allMedia": "Full library",
-    "viewAll": "View All",
-    "noData": "No data available yet"
+    "viewAll": "View all",
+    "noData": "Nothing here yet."
   },
   "logs": {
-    "title": "All Logs",
-    "titleFiltered": "All Logs — {{type}}",
-    "description": "All your media logs ordered by most recent",
-    "empty": "No logs yet",
-    "emptyHint": "Start tracking your media to see logs here",
-    "allLoaded": "All logs loaded"
+    "title": "All entries",
+    "titleFiltered": "All entries · {{type}}",
+    "empty": "No entries yet",
+    "emptyHint": "Log a title to get started.",
+    "allLoaded": "All entries loaded."
   },
   "log": {
     "empty": "Nothing logged yet",
-    "emptyHint": "Track a title and it will appear here, newest first.",
-    "emptyPeriod": "Nothing logged in this period",
-    "emptyPeriodHint": "Try a wider period or switch to All time."
+    "emptyHint": "Log a title and it will appear here.",
+    "emptyPeriod": "Nothing in this period",
+    "emptyPeriodHint": "Try a wider period or All time."
   },
   "record": {
     "title": "Your record",
-    "logs": "Logs",
-    "lastLog": "Last log",
+    "logs": "Entries",
+    "lastLog": "Last entry",
     "start": "Start",
     "end": "End",
     "empty": "Not logged yet",
     "emptyHint": "Log this title to start its history.",
     "logAgain": "Log again",
     "review": "Your review",
-    "viewLogDetails": "View log details"
+    "viewLogDetails": "View entry details"
   },
   "stats": {
-    "headline": "Logs",
+    "headline": "Entries",
     "headlineCaption": "across {{count}} titles",
     "finishedHint": "{{percent}}% of total",
     "period": {
@@ -453,16 +409,16 @@
       "range": "Range"
     },
     "sections": {
-      "consumption": "What you consume",
+      "consumption": "What you log",
       "when": "When",
       "rating": "How you rate"
     }
   },
   "logCard": {
-    "logDetails": "Log Details",
+    "logDetails": "Entry details",
     "date": "Date",
-    "startDate": "Start Date",
-    "endDate": "End Date",
+    "startDate": "Start date",
+    "endDate": "End date",
     "noReview": "No review",
     "viewedOn": "Viewed on",
     "listenedOn": "Listened on"

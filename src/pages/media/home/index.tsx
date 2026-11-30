@@ -65,7 +65,7 @@ const MediaHomePage = () => {
   const isGrid = libraryViewMode === "grid";
 
   return (
-    <PageShell title={t("home.title")} description={t("home.description")}>
+    <PageShell title={t("home.title")}>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           <TabsTrigger value="log">{t("home.tabs.log")}</TabsTrigger>

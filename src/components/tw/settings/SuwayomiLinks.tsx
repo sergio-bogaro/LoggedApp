@@ -134,9 +134,8 @@ export function SuwayomiLinks() {
               className="space-y-2 border-t border-border pt-2 first:border-t-0 first:pt-0"
             >
               <div className="flex flex-wrap items-start gap-2">
-                <div className="min-w-0 flex-1 space-y-1">
+                <div className="min-w-0 flex-1">
                   <Skeleton className="h-4 w-40 max-w-full" />
-                  <Skeleton className="h-3 w-64 max-w-full" />
                 </div>
 
                 <div className="flex gap-1">
@@ -158,10 +157,9 @@ export function SuwayomiLinks() {
               <div className="flex flex-wrap items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="break-words text-step-1 font-medium">{link.title}</p>
-                  <p className="text-step-0 text-muted-foreground">
-                    {link.matchError ||
-                      t(status === "ignored" ? "links.ignoredHint" : "links.pendingHint")}
-                  </p>
+                  {link.matchError && (
+                    <p className="text-step-0 text-destructive">{link.matchError}</p>
+                  )}
                   {link.matchAttempts > 0 && (
                     <p className="text-step-0 text-muted-foreground">
                       {t("links.attempts", { count: link.matchAttempts })}

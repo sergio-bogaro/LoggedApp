@@ -1,27 +1,22 @@
 {
-  "label": "Mídias",
+  "label": "Biblioteca",
   "rating": {
     "value": "{{rating}} / 10"
   },
   "history": {
-    "viewedOn": "Visto em",
-    "finishedOn": "Terminado em",
-    "startedOn": "Início:",
-    "endedOn": "Fim:",
-    "dialogTitle": "Histórico de logs",
-    "loading": "Carregando histórico...",
-    "errorPrefix": "Erro ao carregar histórico:",
-    "empty": "Nenhum log registrado para esta mídia.",
-    "viewReview": "Ver review"
+    "dialogTitle": "Histórico de registros",
+    "errorPrefix": "Não foi possível carregar o histórico:",
+    "empty": "Nenhum registro para este título.",
+    "viewReview": "Ver resenha"
   },
   "details": {
     "label": "Detalhes",
     "title": "Título",
     "description": "Descrição",
-    "review": "Avaliação",
+    "review": "Resenha",
     "rating": "Nota",
-    "releaseDate": "Data de Lançamento",
-    "endDate": "Data de Encerramento",
+    "releaseDate": "Data de lançamento",
+    "endDate": "Data de término",
     "director": "Diretor",
     "author": "Autor",
     "artist": "Artista",
@@ -29,27 +24,20 @@
     "seasons": "Temporadas",
     "creators": "Criadores",
     "networks": "Emissoras",
-    "chapters": "Capítulos",
-    "volumes": "Volumes",
     "productionBy": "Produção",
     "source": "Fonte",
     "duration": "Duração",
     "status": "Status",
-    "TMDBScore": "Nota TMDB",
-    "anilistScore": "Nota Anilist",
+    "TMDBScore": "Nota no TMDB",
+    "anilistScore": "Nota no AniList",
     "developer": "Desenvolvedor",
     "publisher": "Publicadora",
     "platforms": "Plataformas",
-    "durationMinutes": "{{count}} min",
-    "durationHours": "{{count}} horas",
-    "bookComingSoon": "Detalhes de livros em breve..."
+    "durationMinutes": "{{count}} min"
   },
   "sources": {
     "tmdb": "TMDB",
-    "gameBrain": "GameBrain",
-    "rawg": "RAWG",
-    "igdb": "IGDB",
-    "itunes": "iTunes"
+    "igdb": "IGDB"
   },
   "type": {
     "movie": "Filme",
@@ -73,39 +61,30 @@
   "track": {
     "label": "Registrar",
     "dialogTitle": "Registrar {{mediaType}}",
-    "changeImage": "Mudar Imagem",
-    "changeImageDescription": "Isso aparecerá apenas na sua biblioteca",
-    "selectFile": "Selecionar Arquivo",
+    "changeImage": "Mudar imagem",
+    "changeImageDescription": "Aparece só na sua biblioteca.",
+    "selectFile": "Selecionar arquivo",
     "status": "Status",
-    "score": "Nota",
-    "startDate": "Data de Início",
-    "finishDate": "Data de Conclusão",
+    "startDate": "Data de início",
+    "finishDate": "Data de término",
     "viewedOn": "Visto em",
     "listenedOn": "Ouvido em",
-    "completedOn": "Completado em",
     "rating": "Nota",
-    "review": "Avaliação",
-    "reconsume": "Reassistir",
-    "consuming": "Assistindo",
-    "completed": "Completo",
-    "paused": "Pausado",
-    "dropped": "Abandonado",
-    "planning": "Planejando",
+    "review": "Resenha",
     "coverAlt": "Capa da mídia",
-    "previewAlt": "Imagem de pré-visualização",
-    "removeImage": "Remover Imagem",
-    "uploadTab": "Enviar Arquivo",
-    "browseTab": "Buscar Online",
-    "loadingAlternatives": "Carregando alternativas...",
-    "noAlternativesFound": "Nenhuma imagem alternativa encontrada",
-    "savingImage": "Salvando imagem..."
+    "previewAlt": "Prévia",
+    "removeImage": "Remover imagem",
+    "uploadTab": "Enviar arquivo",
+    "browseTab": "Buscar online",
+    "noAlternativesFound": "Nenhuma imagem alternativa.",
+    "savingImage": "Salvando imagem…"
   },
   "status": {
-    "in_progress": "Em Progresso",
+    "in_progress": "Em andamento",
     "dropped": "Abandonado",
-    "on_hold": "Em Espera",
-    "following": "Seguindo",
-    "finished": "Finalizado"
+    "on_hold": "Em pausa",
+    "following": "Acompanhando",
+    "finished": "Concluído"
   },
   "moviesTabs": {
     "tabs": {
@@ -119,10 +98,10 @@
       "showLess": "Ver menos"
     },
     "empty": {
-      "trailers": "Nenhum trailer disponível.",
-      "cast": "Nenhum ator encontrado.",
-      "crew": "Nenhuma equipe encontrada.",
-      "similar": "Nenhum filme similar encontrado."
+      "trailers": "Nenhum trailer.",
+      "cast": "Nenhum ator.",
+      "crew": "Nenhuma equipe.",
+      "similar": "Nenhum filme similar."
     },
     "crewLabels": {
       "director": "Direção",
@@ -142,10 +121,10 @@
       "relations": "Relações"
     },
     "empty": {
-      "similar": "Nenhum anime similar encontrado.",
-      "characters": "Nenhum personagem encontrado.",
-      "staff": "Nenhuma equipe encontrada.",
-      "relations": "Nenhuma mídia relacionada encontrada."
+      "similar": "Nenhum anime similar.",
+      "characters": "Nenhum personagem.",
+      "staff": "Nenhuma equipe.",
+      "relations": "Nenhuma mídia relacionada."
     },
     "relationTypes": {
       "ADAPTATION": "Adaptação",
@@ -169,10 +148,10 @@
       "relations": "Relações"
     },
     "empty": {
-      "similar": "Nenhum mangá similar encontrado.",
-      "characters": "Nenhum personagem encontrado.",
-      "staff": "Nenhuma equipe encontrada.",
-      "relations": "Nenhuma mídia relacionada encontrada."
+      "similar": "Nenhum mangá similar.",
+      "characters": "Nenhum personagem.",
+      "staff": "Nenhuma equipe.",
+      "relations": "Nenhuma mídia relacionada."
     }
   },
   "seriesTabs": {
@@ -184,11 +163,11 @@
       "similar": "Similares"
     },
     "empty": {
-      "seasons": "Nenhuma temporada disponível.",
-      "trailers": "Nenhum trailer disponível.",
-      "cast": "Nenhum ator encontrado.",
-      "crew": "Nenhuma equipe encontrada.",
-      "similar": "Nenhuma série similar encontrada."
+      "seasons": "Nenhuma temporada.",
+      "trailers": "Nenhum trailer.",
+      "cast": "Nenhum ator.",
+      "crew": "Nenhuma equipe.",
+      "similar": "Nenhuma série similar."
     },
     "status": {
       "returningSeries": "Em exibição",
@@ -202,65 +181,59 @@
   "gameTabs": {
     "tabs": {
       "story": "História",
-      "screenshots": "Screenshots",
+      "screenshots": "Capturas de tela",
       "videos": "Vídeos",
       "links": "Links"
     },
     "empty": {
-      "story": "História não disponível.",
-      "screenshots": "Nenhum screenshot disponível.",
-      "videos": "Nenhum vídeo disponível.",
-      "links": "Nenhum link disponível."
+      "story": "Nenhuma história.",
+      "screenshots": "Nenhuma captura de tela.",
+      "videos": "Nenhum vídeo.",
+      "links": "Nenhum link."
     },
     "stores": "Lojas",
     "community": "Comunidade",
-    "officialStores": "Lojas Oficiais",
-    "allOffers": "Opções de Compra"
+    "officialStores": "Lojas oficiais",
+    "allOffers": "Onde comprar"
   },
   "bookTabs": {
     "subjects": "Assuntos",
     "empty": {
-      "subjects": "Nenhum assunto disponível."
+      "subjects": "Nenhum assunto."
     }
   },
   "musicTabs": {
     "artist": "Artista",
     "genre": "Gênero",
     "tracks": "Faixas",
-    "trackCount": "Qtd. de faixas",
+    "trackCount": "Faixas",
     "empty": {
-      "tracks": "Nenhuma faixa disponível."
+      "tracks": "Nenhuma faixa."
     }
   },
   "tags": {
     "label": "Tags",
     "placeholder": "Adicione uma tag e pressione Enter",
     "select": "Selecione tags",
-    "noneForType": "Nenhuma tag neste tipo",
+    "noneForType": "Nenhuma tag ainda.",
     "filterAll": "Todas as tags"
   },
   "searchForm": {
     "typeLabel": "Tipo",
     "typePlaceholder": "Tipo de mídia",
     "searchLabel": "Buscar",
-    "searchPlaceholder": "Busque por título",
-    "description": "Busque por título nas fontes que você acompanha.",
-    "pageLabelMovies": "Buscar filmes (TMDB)",
-    "pagePlaceholderMovies": "Digite o nome de um filme",
-    "pageLabelDefault": "Buscar",
-    "pagePlaceholderDefault": "Digite para buscar...",
-    "submit": "Buscar"
+    "searchPlaceholder": "Busque por título"
   },
   "viewToggle": {
     "grid": "Mudar para visualização em grade",
     "list": "Mudar para visualização em lista"
   },
   "searchView": {
-    "startTitle": "Comece sua busca",
-    "startDescription": "Use a barra de busca acima para encontrar mídias por título.",
-    "errorTitle": "Erro",
-    "noResultsTitle": "Nenhum resultado encontrado",
-    "noResultsDescription": "Tente palavras-chave diferentes ou remova filtros. Verifique a grafia e tente termos mais amplos."
+    "startTitle": "Encontre um título",
+    "startDescription": "Busque por título para começar.",
+    "errorTitle": "Não foi possível buscar",
+    "noResultsTitle": "Nenhum resultado",
+    "noResultsDescription": "Tente outro título ou remova filtros."
   },
   "actions": {
     "more": "Mais opções",
@@ -270,20 +243,20 @@
     "addFavorite": "Adicionar aos favoritos",
     "removeFavorite": "Remover dos favoritos",
     "editMedia": "Editar",
-    "deleteMedia": "Excluir mídia",
+    "deleteMedia": "Excluir título",
     "editLog": "Editar",
     "deleteLog": "Excluir"
   },
   "confirm": {
-    "deleteMediaTitle": "Excluir mídia?",
-    "deleteMediaDescription": "Isso remove a mídia e todos os seus registros. Não pode ser desfeito.",
+    "deleteMediaTitle": "Excluir título?",
+    "deleteMediaDescription": "Isso remove o título e todos os registros. Não dá para desfazer.",
     "deleteLogTitle": "Excluir registro?",
-    "deleteLogDescription": "Não pode ser desfeito.",
+    "deleteLogDescription": "Não dá para desfazer.",
     "delete": "Excluir"
   },
   "editMedia": {
     "title": "Editar registro",
-    "description": "Atualize status, nota e avaliação."
+    "description": "Atualize status, nota e resenha."
   },
   "editLog": {
     "title": "Editar registro"
@@ -295,23 +268,22 @@
     "favoriteAdded": "Adicionado aos favoritos",
     "favoriteRemoved": "Removido dos favoritos",
     "favoriteFailed": "Falha ao atualizar favoritos",
-    "trackSuccess": "Mídia registrada com sucesso",
-    "trackFailed": "Falha ao registrar mídia",
-    "imageUpdateSuccess": "Capa atualizada com sucesso",
-    "imageRemoveSuccess": "Capa removida com sucesso",
-    "imageUpdateFailed": "Falha ao atualizar capa",
-    "mediaUpdated": "Mídia atualizada",
-    "mediaUpdateFailed": "Falha ao atualizar mídia",
-    "mediaDeleted": "Mídia excluída",
-    "mediaDeleteFailed": "Falha ao excluir mídia",
+    "trackSuccess": "Título registrado",
+    "trackFailed": "Não foi possível registrar o título",
+    "imageUpdateSuccess": "Capa atualizada",
+    "imageRemoveSuccess": "Capa removida",
+    "imageUpdateFailed": "Não foi possível atualizar a capa",
+    "mediaUpdated": "Título atualizado",
+    "mediaUpdateFailed": "Não foi possível atualizar o título",
+    "mediaDeleted": "Título excluído",
+    "mediaDeleteFailed": "Não foi possível excluir o título",
     "logUpdated": "Registro atualizado",
-    "logUpdateFailed": "Falha ao atualizar registro",
+    "logUpdateFailed": "Não foi possível atualizar o registro",
     "logDeleted": "Registro excluído",
-    "logDeleteFailed": "Falha ao excluir registro"
+    "logDeleteFailed": "Não foi possível excluir o registro"
   },
   "home": {
     "title": "Registro",
-    "description": "Seus registros mais recentes e as estatísticas do período.",
     "tabs": {
       "log": "Registros",
       "list": "Biblioteca",
@@ -320,10 +292,10 @@
     "chart": {
       "byType": "Distribuição por tipo",
       "byDecade": "Registros por década de lançamento",
-      "byWeekDay": "Logs por dia da semana",
+      "byWeekDay": "Registros por dia da semana",
       "byRating": "Distribuição de notas",
       "byMonth": "Registros por mês",
-      "topLogged": "Mídias mais revisitadas (top 10)",
+      "topLogged": "Mais revisitados (top 10)",
       "weekDays": {
         "Sun": "Dom",
         "Mon": "Seg",
@@ -336,17 +308,12 @@
     }
   },
   "list": {
-    "loading": "Carregando...",
-    "empty": "Nenhuma mídia encontrada",
-    "emptyWithType": "Comece adicionando {{mediaType}} à sua biblioteca",
-    "noDescription": "Nenhuma descrição disponível.",
-    "description": "Todos os títulos da sua biblioteca.",
-    "favoritesDescription": "Títulos que você marcou como favoritos.",
-    "backlogDescription": "Títulos que você quer consumir depois.",
-    "favorites" : "Favoritos",
-    "addFavorites": "Adicione itens aos seus favoritos",
+    "empty": "Nenhum título ainda",
+    "noDescription": "Sem descrição.",
+    "favorites": "Favoritos",
+    "addFavorites": "Nenhum favorito ainda",
     "backlog": "Backlog",
-    "addBacklog": "Adicione itens ao seu backlog",
+    "addBacklog": "Backlog vazio",
     "filters": {
       "types": "Tipos de mídia",
       "all": "Todos",
@@ -364,68 +331,57 @@
       "showing": "Mostrando {{shown}} de {{total}}",
       "filtering": "Filtrando…",
       "emptyTitle": "Nenhum item corresponde aos filtros",
-      "emptyHint": "Ajuste o tipo de mídia ou a busca para ver mais itens.",
+      "emptyHint": "Ajuste o tipo ou a busca.",
       "clear": "Limpar filtros"
     },
     "chart": {
-      "avgRating": "Nota Média"
+      "avgRating": "Nota média"
     }
   },
   "views": {
-    "title": "Views",
+    "title": "Coleções",
     "filterLabel": "Tipos de mídia",
     "totalLabel": "Títulos",
     "empty": "Nada por aqui ainda",
-    "emptyHint": "Registre um título ou ajuste o filtro de tipos.",
+    "emptyHint": "Registre um título ou ajuste o filtro.",
     "noRecords": "Sem registros",
-    "description": "Coleções por status e curadoria da sua biblioteca.",
     "collectionDescriptions": {
-      "continue": "Títulos em andamento ou que você está seguindo.",
-      "in_progress": "Títulos em andamento.",
-      "following": "Títulos que você está seguindo.",
-      "on_hold": "Títulos em espera.",
-      "finished": "Títulos finalizados.",
-      "dropped": "Títulos abandonados.",
-      "top_rated": "Títulos com nota 8 ou mais."
+      "continue": "Em andamento ou acompanhando.",
+      "top_rated": "Com nota 8 ou mais."
     },
     "collections": {
       "continue": "Continuar",
       "topRated": "Melhores avaliados"
     },
     "sections": {
-      "active": "Acompanhando",
+      "active": "Em andamento",
       "history": "Histórico",
       "curated": "Curadoria"
     }
   },
   "detailsPage": {
-    "loading": "Carregando...",
-    "errorPrefix": "Erro:"
+    "errorPrefix": "Não foi possível carregar os detalhes:"
   },
   "sections": {
     "recentlyAdded": "Adicionados recentemente",
-    "recentlyAddedDesc": "Mídias registradas recentemente na sua biblioteca",
-    "favorites": "Favoritos",
-    "favoritesDesc": "Ultimas medias com nota 8 ou maior",
     "topRated": "Melhores avaliados",
-    "topRatedDesc": "Últimas mídias com nota 8 ou maior",
+    "topRatedDesc": "Nota 8 ou mais.",
     "allMedia": "Biblioteca completa",
-    "viewAll": "Ver Todos",
-    "noData": "Nenhum dado disponível ainda"
+    "viewAll": "Ver todos",
+    "noData": "Nada por aqui ainda."
   },
   "logs": {
-    "title": "Todos os Logs",
-    "titleFiltered": "Todos os Logs — {{type}}",
-    "description": "Todos os seus logs de mídia ordenados por mais recentes",
-    "empty": "Nenhum log ainda",
-    "emptyHint": "Comece a registrar suas mídias para ver os logs aqui",
-    "allLoaded": "Todos os logs carregados"
+    "title": "Todos os registros",
+    "titleFiltered": "Todos os registros · {{type}}",
+    "empty": "Nenhum registro ainda",
+    "emptyHint": "Registre um título para começar.",
+    "allLoaded": "Todos os registros carregados."
   },
   "log": {
     "empty": "Nada registrado ainda",
-    "emptyHint": "Registre um título e ele aparece aqui, do mais recente ao mais antigo.",
+    "emptyHint": "Registre um título e ele aparecerá aqui.",
     "emptyPeriod": "Nenhum registro neste período",
-    "emptyPeriodHint": "Tente um período maior ou volte para Tudo."
+    "emptyPeriodHint": "Tente um período maior ou Tudo."
   },
   "record": {
     "title": "Seu registro",
@@ -436,8 +392,8 @@
     "empty": "Ainda não registrado",
     "emptyHint": "Registre este título para começar o histórico.",
     "logAgain": "Registrar de novo",
-    "review": "Sua avaliação",
-    "viewLogDetails": "Ver detalhes do log"
+    "review": "Sua resenha",
+    "viewLogDetails": "Ver detalhes do registro"
   },
   "stats": {
     "headline": "Registros",
@@ -453,17 +409,17 @@
       "range": "Intervalo"
     },
     "sections": {
-      "consumption": "O que você consome",
+      "consumption": "O que você registra",
       "when": "Quando",
       "rating": "Como você avalia"
     }
   },
   "logCard": {
-    "logDetails": "Detalhes do Log",
+    "logDetails": "Detalhes do registro",
     "date": "Data",
-    "startDate": "Data de Início",
-    "endDate": "Data de Conclusão",
-    "noReview": "Sem avaliação",
+    "startDate": "Data de início",
+    "endDate": "Data de término",
+    "noReview": "Sem resenha",
     "viewedOn": "Visto em",
     "listenedOn": "Ouvido em"
   }

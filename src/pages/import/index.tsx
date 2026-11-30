@@ -20,12 +20,9 @@ function ImportPage() {
   const tabParam = searchParams.get("tab");
   const jobParam = searchParams.get("job");
   const provider = searchParams.get("provider") ?? undefined;
-  const {
-    manualReady,
-    syncPending,
-    total: reviewTotal,
-    isLoading: reviewCountsLoading,
-  } = useReviewCounts(user?.id);
+  const { total: reviewTotal, isLoading: reviewCountsLoading } = useReviewCounts(
+    user?.id
+  );
   // A revisão é a entrada principal quando existe fila. O job mantém a aba de
   // importação para preservar o progresso e os links antigos.
   const tab =
@@ -79,17 +76,9 @@ function ImportPage() {
 
       {tab === "manual" && reviewTotal > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-primary/30 bg-primary/5 p-3">
-          <div className="space-y-1">
-            <p className="text-step-1 font-medium">
-              {t("review.banner.title", { count: reviewTotal })}
-            </p>
-            <p className="text-step-0 text-muted-foreground">
-              {t("review.banner.description", {
-                manual: manualReady,
-                sync: syncPending,
-              })}
-            </p>
-          </div>
+          <p className="text-step-1 font-medium">
+            {t("review.banner.title", { count: reviewTotal })}
+          </p>
           <Button type="button" size="sm" onClick={() => setTab("auto")}>
             {t("review.banner.action")}
           </Button>

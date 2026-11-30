@@ -1,6 +1,6 @@
 {
   "title": "Integrações de bibliotecas",
-  "description": "Conecte serviços externos para manter status e backlog sincronizados. Títulos novos entram pela fila de revisão, igual à importação manual.",
+  "description": "Mantenha status e backlog sincronizados com outros serviços.",
   "connected": "Conectado",
   "notConnected": "Não conectado",
   "connect": "Conectar",
@@ -12,9 +12,9 @@
   "tokenRequired": "Informe o token para salvar.",
   "disabled": "Desativado",
   "needsReauth": "Reconexão necessária",
-  "lastSync": "Último sync: {{date}}",
+  "lastSync": "Última sincronização: {{date}}",
   "neverSynced": "Nunca sincronizado",
-  "username": "Username",
+  "username": "Nome de usuário",
   "token": "Token de acesso pessoal",
   "tokenKeep": "Deixe vazio para manter o token atual",
   "tokenPlaceholder": "Cole o token",
@@ -30,11 +30,11 @@
   "importLibrary": "Importar biblioteca",
   "disconnect": "Desconectar",
   "disconnectConfirmTitle": "Desconectar esta integração?",
-  "disconnectConfirmDescription": "A conexão, os mapeamentos de status, as sugestões e os vínculos de sync deste provedor serão removidos. As mídias já importadas permanecem na sua biblioteca.",
+  "disconnectConfirmDescription": "A conexão, os mapeamentos de status, as sugestões e os vínculos de sincronização deste serviço serão removidos. As mídias já importadas permanecem na sua biblioteca.",
   "disconnected": "Integração desconectada.",
   "saved": "Configurações salvas.",
-  "syncVsImportHint": "Sincronizar agora mantém a biblioteca atualizada. Importar biblioteca traz um histórico completo de uma vez.",
-  "syncOnlyHint": "Sincronizar agora mantém a biblioteca atualizada. Esta fonte não precisa de importação por arquivo.",
+  "syncVsImportHint": "Sincronizar mantém a biblioteca atual. Importar traz o histórico completo.",
+  "syncOnlyHint": "Sincronizar mantém a biblioteca atual.",
   "initialSync": {
     "badge": "Sincronização inicial pendente",
     "title": "Sincronização inicial pendente",
@@ -42,8 +42,8 @@
   },
   "partialSync": {
     "badge": "Histórico completo via arquivo",
-    "title": "Sync parcial",
-    "description": "O sync não cobre todo o histórico deste serviço. Use a importação por arquivo para trazer tudo.",
+    "title": "Sincronização parcial",
+    "description": "A sincronização não cobre todo o histórico deste serviço. Use a importação por arquivo para trazer tudo.",
     "action": "Importar arquivo completo",
     "dismiss": "Ignorar aviso"
   },
@@ -63,11 +63,11 @@
     "notConnected": "Esta integração usa OAuth.",
     "connectedAs": "Conectado como {{account}}.",
     "instructions": "Abra o link e informe este código:",
-    "waiting": "Aguardando aprovação..."
+    "waiting": "Aguardando…"
   },
   "mappings": {
     "title": "Mapeamento de status",
-    "description": "Escolha o que cada status do serviço vira no Logged.",
+    "description": "Escolha o que cada status vira no Logged.",
     "save": "Salvar mapeamento"
   },
   "actions": {
@@ -76,25 +76,26 @@
     "in_progress": "Em andamento",
     "following": "Acompanhando",
     "on_hold": "Em pausa",
-    "finished": "Finalizado",
-    "dropped": "Dropado"
+    "finished": "Concluído",
+    "dropped": "Abandonado"
   },
   "summary": {
-    "title": "Último sync",
+    "title": "Última sincronização",
     "created": "Criados",
     "reviewStaged": "Para revisão",
     "statusUpdated": "Status atualizados",
-    "backlogAdded": "Backlog adicionados",
+    "backlogAdded": "Adicionados ao backlog",
     "pending": "Pendentes",
     "missing": "Aguardando revisão",
-    "unmatched": "Sem match",
+    "unmatched": "Sem correspondência",
     "removed": "Removidos",
-    "missingHint": "Revise os títulos em Importar → Automáticos para adicioná-los à biblioteca.",
-    "errors": "{{count}} item(ns) falharam.",
+    "missingHint": "Abra Revisão para adicioná-los à biblioteca.",
     "pendingReview": "{{count}} aguardando revisão",
     "review": "Revisar",
-    "reviewHint": "Há títulos aguardando sua aprovação em Importar → Automáticos.",
-    "logsCreated": "Logs criados"
+    "reviewHint": "Há títulos aguardando revisão.",
+    "logsCreated": "Registros criados",
+    "errors_one": "{{count}} item falhou.",
+    "errors_other": "{{count}} itens falharam."
   },
   "status": {
     "ok": "Concluído",
@@ -105,8 +106,8 @@
   "groups": {
     "configured": "Configurados",
     "pending": "Não configurados",
-    "noneConfigured": "Nenhuma integração configurada ainda. Escolha um provedor abaixo.",
-    "allConfigured": "Todas as integrações estão configuradas."
+    "noneConfigured": "Nenhum serviço configurado ainda. Escolha um abaixo.",
+    "allConfigured": "Todos os serviços estão configurados."
   },
   "onboarding": {
     "connectionHint": "Vamos verificar a conexão antes de adicioná-la.",
@@ -116,10 +117,11 @@
     },
     "connect": "Conectar",
     "connected": "Conectado como {{account}}.",
-    "filteredHint": "Mais {{count}} provedor(es) correspondem a outros tipos de mídia.",
-    "showAll": "Mostrar todos os provedores",
+    "showAll": "Mostrar todos os serviços",
     "showRecommended": "Mostrar apenas recomendados",
-    "empty": "Nenhum provedor corresponde aos tipos de mídia selecionados."
+    "empty": "Nenhum serviço corresponde aos tipos selecionados.",
+    "filteredHint_one": "Mais {{count}} serviço corresponde a outros tipos de mídia.",
+    "filteredHint_other": "Mais {{count}} serviços correspondem a outros tipos de mídia."
   },
   "providers": {
     "anilist": {
@@ -139,9 +141,9 @@
       "statuses": {
         "CURRENT": "Assistindo/lendo",
         "REPEATING": "Reassistindo/relendo",
-        "COMPLETED": "Completo",
+        "COMPLETED": "Concluído",
         "PAUSED": "Em pausa",
-        "DROPPED": "Dropado",
+        "DROPPED": "Abandonado",
         "PLANNING": "Planejado"
       }
     },
@@ -171,9 +173,9 @@
       "statuses": {
         "watching": "Assistindo",
         "reading": "Lendo",
-        "completed": "Completo",
+        "completed": "Concluído",
         "on_hold": "Em pausa",
-        "dropped": "Dropado",
+        "dropped": "Abandonado",
         "plan_to_watch": "Planejado (anime)",
         "plan_to_read": "Planejado (mangá)"
       }
@@ -194,9 +196,9 @@
       },
       "statuses": {
         "current": "Assistindo/lendo",
-        "completed": "Completo",
+        "completed": "Concluído",
         "onHold": "Em pausa",
-        "dropped": "Dropado",
+        "dropped": "Abandonado",
         "planned": "Planejado"
       }
     },
@@ -214,15 +216,15 @@
       "description": "Filmes, séries e anime com status exatos de watchlist.",
       "statuses": {
         "watching": "Assistindo",
-        "completed": "Completo",
+        "completed": "Concluído",
         "hold": "Em pausa",
-        "dropped": "Dropado",
+        "dropped": "Abandonado",
         "plantowatch": "Planejado"
       }
     },
     "letterboxd": {
       "label": "Letterboxd",
-      "description": "Diários recentes via RSS. Histórico completo e watchlist vêm do export CSV.",
+      "description": "Diários recentes via RSS. Importe o CSV para o histórico completo.",
       "help": {
         "username": {
           "title": "Onde encontro meu usuário?",
@@ -234,7 +236,7 @@
           "linkUrl": "https://letterboxd.com/"
         }
       },
-      "syncPartial": "O sync lê apenas os ~50 diários mais recentes. O histórico completo e a watchlist precisam ser importados pelo arquivo ZIP.",
+      "syncPartial": "A sincronização lê os ~50 diários mais recentes. Importe o ZIP para o histórico completo.",
       "statuses": {
         "watched": "Assistido"
       }
@@ -256,7 +258,7 @@
       "statuses": {
         "1": "Quero ler",
         "2": "Lendo",
-        "3": "Lido",
+        "3": "Concluído",
         "4": "Em pausa",
         "5": "Não terminei",
         "6": "Ignorado"
@@ -264,7 +266,7 @@
     },
     "openlibrary": {
       "label": "Open Library",
-      "description": "Reading log público do Open Library.",
+      "description": "Registro de leitura público do Open Library.",
       "help": {
         "username": {
           "title": "Onde encontro meu usuário?",
@@ -290,31 +292,31 @@
   },
   "clientId": "Client ID do MyAnimeList",
   "clientIdPlaceholder": "Client ID (opcional se configurado no servidor)",
-  "clientIdHint": "Crie um app em myanimelist.net/apiconfig. Usado apenas para ler listas públicas.",
+  "clientIdHint": "Crie um app em myanimelist.net/apiconfig.",
   "global": {
     "title": "Sincronização geral",
-    "description": "Um horário inicial e uma frequência para todos os provedores incluídos. Use os switches para excluir uma plataforma da agenda.",
+    "description": "Agende a sincronização automática dos serviços incluídos.",
     "enabled": "Sincronização automática",
-    "offHint": "A sincronização automática está desligada. Ligue o switch para definir horário e frequência.",
+    "offHint": "Sincronização automática desligada.",
     "frequency": "Frequência",
     "save": "Salvar agenda",
     "saved": "Configuração geral salva.",
     "syncing": "Sincronizando tudo…",
     "syncAll": "Sincronizar tudo ({{count}})",
-    "syncAllDisabled": "Conecte um provedor para liberar a sincronização geral.",
-    "lastSync": "Última sync geral",
-    "nextSync": "Próxima sync geral",
-    "included": "Provedores incluídos: {{count}}",
-    "syncDone": "Sincronização geral concluída — {{count}} provedor(es).",
-    "syncPartial": "{{ok}} sincronizado(s); {{failed}} falharam.",
+    "syncAllDisabled": "Conecte um serviço para liberar a sincronização geral.",
+    "lastSync": "Última sincronização geral",
+    "nextSync": "Próxima sincronização geral",
+    "included": "Serviços incluídos: {{count}}",
+    "syncPartial": "{{ok}} sincronizados, {{failed}} com erro.",
     "startTime": "Horário inicial",
-    "startTimeHint": "Horário do servidor. A grade de sync começa nesse horário e se repete a cada 24h.",
-    "schedulePreview": "Horários: {{slots}}"
+    "startTimeHint": "Horário do servidor. Repete a cada 24 horas.",
+    "schedulePreview": "Horários: {{slots}}",
+    "syncDone_one": "Sincronização geral concluída. {{count}} serviço.",
+    "syncDone_other": "Sincronização geral concluída. {{count}} serviços."
   },
   "includeInGlobal": "Incluir na sincronização geral",
-  "includeInGlobalHint": "Quando ativado, este provedor participa do botão e do agendamento geral.",
-  "included": "Incluído no sync geral",
-  "excluded": "Fora do sync geral",
+  "included": "Incluído na sincronização geral",
+  "excluded": "Fora da sincronização geral",
   "syncRun": {
     "titleAll": "Sincronizando tudo",
     "titleSuwayomi": "Sincronizando Suwayomi",
@@ -327,15 +329,15 @@
     "background": "Continuar em segundo plano",
     "close": "Fechar",
     "items": "{{done}} de {{total}} itens",
-    "providers": "Provedores",
+    "providers": "Serviços",
     "created": "Criados",
     "updated": "Atualizados",
     "backlog": "No backlog",
-    "logs": "Logs",
+    "logs": "Registros",
     "review": "Para revisão",
     "missing": "Aguardando revisão",
-    "okProviders": "Provedores OK",
-    "failedProviders": "Provedores com erro",
+    "okProviders": "Serviços OK",
+    "failedProviders": "Serviços com erro",
     "viewProgress": "Ver progresso",
     "startError": "Não foi possível iniciar a sincronização.",
     "finishedToast": "Sincronização concluída.",

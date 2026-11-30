@@ -39,7 +39,7 @@ function App() {
           position="bottom-right"
           closeButton
         />
-        <BrowserRouter>
+        <BrowserRouter useTransitions={false}>
           <ScrollToTop />
           <ErrorBoundary>
             <Router />

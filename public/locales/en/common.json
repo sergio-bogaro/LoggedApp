@@ -3,10 +3,10 @@
   "theme": "Theme",
   "cancel": "Cancel",
   "save": "Save",
-  "rating_mode": "Rating Mode",
+  "rating_mode": "Rating mode",
   "rating_numeric": "1 to 10",
-  "rating_stars5": "5 Stars",
-  "rating_stars10": "10 Stars",
+  "rating_stars5": "5 stars",
+  "rating_stars10": "10 stars",
   "branding": {
     "sidebarName": "Logged"
   },
@@ -15,7 +15,7 @@
     "pt-BR": "Português (BR)"
   },
   "actions": {
-    "logout": "Logout",
+    "logout": "Log out",
     "back": "Go back",
     "delete": "Delete"
   },
@@ -24,16 +24,15 @@
     "search": "Search",
     "favorites": "Favorites",
     "backlog": "Backlog",
-    "views": "Views",
+    "views": "Collections",
     "settings": "Settings",
     "import": "Import"
   },
   "settings": {
     "title": "Settings",
-    "description": "Set how Logged looks and where your library comes from.",
-    "loggedInAs": "Logged in as",
-    "account": "Account",
-    "logoutSuccess": "Logged out successfully",
+    "description": "Appearance, keys and library sync.",
+    "loggedInAs": "Signed in as",
+    "logoutSuccess": "Signed out.",
     "index": {
       "label": "On this page",
       "appearance": "Appearance",
@@ -43,7 +42,7 @@
     },
     "appearance": {
       "title": "Appearance and language",
-      "description": "Theme, language, and how ratings appear. Choices save as you make them.",
+      "description": "Theme, language and rating style.",
       "example": "e.g. {{value}}",
       "mode": "Mode",
       "palette": "Palette",
@@ -55,25 +54,22 @@
       }
     },
     "tracking": {
-      "title": "Media tracking",
-      "description": "Choose which media types you want to track",
+      "title": "Media you track",
       "count": "{{tracked}} of {{total}} types",
-      "requiresTmdb": "Requires a TMDB API key — set it in Integrations",
-      "requiresIgdb": "Requires IGDB credentials — set them in Integrations"
+      "requiresTmdb": "Requires a TMDB key. Add it in the previous step.",
+      "requiresIgdb": "Requires IGDB credentials. Add them in the previous step."
     },
     "keys": {
       "title": "Search keys",
-      "description": "TMDB and IGDB power movie, series and game search. Keys stay on the server and never reach the browser.",
-      "requiresTmdb": "Requires a TMDB key. Set it in Search keys.",
-      "requiresIgdb": "Requires IGDB credentials. Set them in Search keys."
+      "description": "Keys for movie, series and game search. Stored on the server.",
+      "requiresTmdb": "Requires a TMDB key. Add it in Search keys.",
+      "requiresIgdb": "Requires IGDB credentials. Add them in Search keys."
     },
     "footer": {
-      "browser": "Appearance, language and rating live in this browser.",
-      "account": "Types, keys and sync live with your account."
+      "browser": "Appearance, language and rating stay in this browser.",
+      "account": "Types, keys and sync follow your account."
     },
     "integrations": {
-      "title": "Integrations",
-      "description": "Your API keys are stored on the server and never exposed to the browser. Leave a field empty to keep the current value, or use Clear to remove it.",
       "status": {
         "user": "Set by you",
         "instance": "Server key",
@@ -90,33 +86,33 @@
         "description": "Games.",
         "clientIdPlaceholder": "Client ID",
         "clientSecretPlaceholder": "Client Secret",
-        "hint": "Client ID and Client Secret come from the same Twitch application."
+        "hint": "Both come from the same Twitch application."
       },
       "edit": "Edit",
       "clear": "Clear",
       "saved": "Keys updated",
-      "requireBothIgdb": "Fill in both the IGDB Client ID and Secret, or leave both empty.",
+      "requireBothIgdb": "Fill in both IGDB fields, or leave both empty.",
       "nothingToSave": "Type a key to save.",
       "help": {
         "openHelp": "How do I get this key?",
         "tmdb": {
           "title": "How to get a TMDB API key",
-          "description": "The movie search uses your own TMDB key.",
+          "description": "Movie search uses your own TMDB key.",
           "steps": [
             "Create a free account at themoviedb.org.",
-            "Open Account Settings → API and request an API Key (personal use).",
-            "Copy the API Key (not the Read Access Token — we use the api_key v3 auth)."
+            "Open Account Settings → API and request an API Key for personal use.",
+            "Copy the API Key, not the Read Access Token. Logged uses api_key v3."
           ],
           "linkLabel": "Open TMDB API settings",
           "linkUrl": "https://www.themoviedb.org/settings/api"
         },
         "igdb": {
           "title": "How to get IGDB credentials",
-          "description": "The game search uses your own Twitch/IGDB application credentials.",
+          "description": "Game search uses your own Twitch/IGDB credentials.",
           "steps": [
-            "Sign in with a Twitch account at dev.twitch.tv.",
-            "Open the Developer Console and register a new application.",
-            "Copy the Client ID and generate a Client Secret (shown only once)."
+            "Sign in with Twitch at dev.twitch.tv.",
+            "Open the developer console and register an application.",
+            "Copy the Client ID and generate a Client Secret. It is shown only once."
           ],
           "linkLabel": "Open Twitch developer console",
           "linkUrl": "https://dev.twitch.tv/console/apps"
@@ -128,8 +124,8 @@
     "close": "Close",
     "toggleSidebar": "Toggle sidebar",
     "sidebarTitle": "Sidebar",
-    "sidebarDescription": "Displays the mobile sidebar.",
-    "loading": "Loading...",
+    "sidebarDescription": "Shows the mobile sidebar.",
+    "loading": "Loading…",
     "breadcrumb": "Breadcrumb",
     "rating": "Rating",
     "selectDate": "Select date",
@@ -137,19 +133,19 @@
     "nextSlide": "Next slide"
   },
   "form": {
-    "selectPlaceholder": "Select...",
+    "selectPlaceholder": "Select…",
     "datePlaceholder": "mm/dd/yyyy"
   },
-  "errorLoading": "Error loading data:",
+  "errorLoading": "Couldn't load data:",
   "retry": "Try again",
   "errorBoundary": {
     "title": "Something went wrong",
-    "description": "An unexpected error occurred. Reload the page to continue.",
+    "description": "Something unexpected happened. Reload to continue.",
     "reload": "Reload"
   },
   "notFound": {
     "title": "Page not found",
-    "description": "The page you are looking for doesn't exist or has been moved.",
+    "description": "This page doesn't exist or has moved.",
     "backHome": "Back to home"
   }
 }

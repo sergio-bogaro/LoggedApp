@@ -1,6 +1,6 @@
 {
   "title": "Library integrations",
-  "description": "Connect external services to keep status and backlog in sync. New titles go through the review queue, just like a manual import.",
+  "description": "Keep status and backlog in sync with other services.",
   "connected": "Connected",
   "notConnected": "Not connected",
   "connect": "Connect",
@@ -33,8 +33,8 @@
   "disconnectConfirmDescription": "Connection, status mappings, suggestions and sync links for this provider will be removed. Imported media stays in your library.",
   "disconnected": "Integration disconnected.",
   "saved": "Settings saved.",
-  "syncVsImportHint": "Sync now keeps the library up to date. Import library brings a full history in one go.",
-  "syncOnlyHint": "Sync now keeps the library up to date. This source does not need a file import.",
+  "syncVsImportHint": "Sync keeps the library current. Import brings the full history.",
+  "syncOnlyHint": "Sync keeps the library current.",
   "initialSync": {
     "badge": "Initial sync pending",
     "title": "Initial sync pending",
@@ -63,11 +63,11 @@
     "notConnected": "This integration uses OAuth.",
     "connectedAs": "Connected as {{account}}.",
     "instructions": "Open the link and enter this code:",
-    "waiting": "Waiting for approval..."
+    "waiting": "Waiting…"
   },
   "mappings": {
     "title": "Status mapping",
-    "description": "Choose what each status from the service becomes in Logged.",
+    "description": "Choose what each status becomes in Logged.",
     "save": "Save mapping"
   },
   "actions": {
@@ -89,12 +89,13 @@
     "missing": "Waiting for review",
     "unmatched": "Unmatched",
     "removed": "Removed",
-    "missingHint": "Review them in Import → Automatic to add them to your library.",
-    "errors": "{{count}} item(s) failed.",
+    "missingHint": "Open Review to add them to your library.",
     "pendingReview": "{{count}} waiting for review",
     "review": "Review",
-    "reviewHint": "Some titles are waiting for approval in Import → Automatic.",
-    "logsCreated": "Logs created"
+    "reviewHint": "Some titles are waiting in Review.",
+    "logsCreated": "Entries created",
+    "errors_one": "{{count}} item failed.",
+    "errors_other": "{{count}} items failed."
   },
   "status": {
     "ok": "Completed",
@@ -105,8 +106,8 @@
   "groups": {
     "configured": "Configured",
     "pending": "Not configured",
-    "noneConfigured": "No integration configured yet. Choose a provider below.",
-    "allConfigured": "All integrations are configured."
+    "noneConfigured": "No services configured yet. Choose one below.",
+    "allConfigured": "All services are configured."
   },
   "onboarding": {
     "connectionHint": "We will verify the connection before adding it.",
@@ -116,10 +117,11 @@
     },
     "connect": "Connect",
     "connected": "Connected as {{account}}.",
-    "filteredHint": "{{count}} more provider(s) match other media types.",
     "showAll": "Show all providers",
     "showRecommended": "Show recommended only",
-    "empty": "No providers match the selected media types."
+    "empty": "No services match the selected types.",
+    "filteredHint_one": "{{count}} more provider matches other media types.",
+    "filteredHint_other": "{{count}} more providers match other media types."
   },
   "providers": {
     "anilist": {
@@ -222,7 +224,7 @@
     },
     "letterboxd": {
       "label": "Letterboxd",
-      "description": "Recent diary entries via RSS. Full history and watchlist come from the CSV export.",
+      "description": "Recent diary entries via RSS. Import the CSV for full history.",
       "help": {
         "username": {
           "title": "Where do I find my username?",
@@ -234,7 +236,7 @@
           "linkUrl": "https://letterboxd.com/"
         }
       },
-      "syncPartial": "The sync reads only the ~50 most recent diary entries. Full history and watchlist must be imported from the ZIP export.",
+      "syncPartial": "Sync reads the latest ~50 diary entries. Import the ZIP for full history.",
       "statuses": {
         "watched": "Watched"
       }
@@ -290,29 +292,29 @@
   },
   "clientId": "MyAnimeList Client ID",
   "clientIdPlaceholder": "Client ID (optional if set on the server)",
-  "clientIdHint": "Create an app at myanimelist.net/apiconfig. Used only to read public lists.",
+  "clientIdHint": "Create an app at myanimelist.net/apiconfig.",
   "global": {
     "title": "Global sync",
-    "description": "One start time and frequency for every included provider. Use the switches to exclude a platform from the schedule.",
+    "description": "Schedule automatic sync for included services.",
     "enabled": "Automatic sync",
-    "offHint": "Automatic sync is off. Turn the switch on to set a start time and frequency.",
+    "offHint": "Automatic sync is off.",
     "frequency": "Frequency",
     "save": "Save schedule",
     "saved": "Global settings saved.",
     "syncing": "Syncing everything…",
     "syncAll": "Sync all ({{count}})",
-    "syncAllDisabled": "Connect a provider to enable global sync.",
+    "syncAllDisabled": "Connect a service to enable global sync.",
     "lastSync": "Last global sync",
     "nextSync": "Next global sync",
     "included": "Included providers: {{count}}",
-    "syncDone": "Global sync finished — {{count}} provider(s).",
-    "syncPartial": "{{ok}} synced; {{failed}} failed.",
+    "syncPartial": "{{ok}} synced, {{failed}} failed.",
     "startTime": "Start time",
-    "startTimeHint": "Server time. The sync schedule starts at this time and repeats every 24h.",
-    "schedulePreview": "Times: {{slots}}"
+    "startTimeHint": "Server time. Repeats every 24 hours.",
+    "schedulePreview": "Times: {{slots}}",
+    "syncDone_one": "Global sync finished. {{count}} provider.",
+    "syncDone_other": "Global sync finished. {{count}} providers."
   },
   "includeInGlobal": "Include in global sync",
-  "includeInGlobalHint": "When enabled, this provider takes part in the global button and schedule.",
   "included": "Included in global sync",
   "excluded": "Excluded from global sync",
   "syncRun": {
@@ -331,7 +333,7 @@
     "created": "Created",
     "updated": "Updated",
     "backlog": "In backlog",
-    "logs": "Logs",
+    "logs": "Entries",
     "review": "To review",
     "missing": "Waiting for review",
     "okProviders": "Providers OK",

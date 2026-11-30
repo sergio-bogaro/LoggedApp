@@ -230,7 +230,7 @@ test.describe("library", () => {
     await expect(
       page.getByRole("img", { name: "Distribution by type" })
     ).toBeVisible();
-    await expect(page.getByText("Logs by month")).toBeVisible();
-    await expect(page.getByText("Logs by day of the week")).toBeVisible();
+    await expect(page.getByText("Entries by month")).toBeVisible();
+    await expect(page.getByText("Entries by weekday")).toBeVisible();
   });
 });

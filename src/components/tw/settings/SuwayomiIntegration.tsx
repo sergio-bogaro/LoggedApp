@@ -440,17 +440,12 @@ function SuwayomiIntegration({
         </div>
 
         {!onboarding && (
-          <div className="space-y-1">
-            <label className="flex items-center gap-2">
-              <Switch checked={enabled} onCheckedChange={setEnabled} />
-              <span className="text-step-1">
-                {t("connection.includeInGlobal")}
-              </span>
-            </label>
-            <p className="text-step-0 text-muted-foreground">
-              {t("connection.includeInGlobalHint")}
-            </p>
-          </div>
+          <label className="flex items-center gap-2">
+            <Switch checked={enabled} onCheckedChange={setEnabled} />
+            <span className="text-step-1">
+              {t("connection.includeInGlobal")}
+            </span>
+          </label>
         )}
 
         {!onboarding && configured && !config?.lastSyncAt && (

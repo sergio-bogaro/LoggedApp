@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router";
 
+import { PageFallback } from "@/components/tw/generic/PageFallback";
 import { Header } from "@/components/tw/header";
 import { ImportNotifications } from "@/components/tw/import/ImportNotifications";
 import { AppSidebar } from "@/components/tw/sidebar/AppSidebar";
@@ -26,7 +28,9 @@ function InternalLayout() {
 
           <div className="flex min-w-0 flex-1 flex-col gap-4 p-4">
             <div data-slot="app-content" className="w-full flex-1">
-              <Outlet />
+              <Suspense fallback={<PageFallback />}>
+                <Outlet />
+              </Suspense>
             </div>
           </div>
         </SidebarInset>

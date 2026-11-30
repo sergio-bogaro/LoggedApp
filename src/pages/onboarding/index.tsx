@@ -244,9 +244,6 @@ function OnboardingPage() {
                 headingRef={headingRef}
               />
               <IntegrationKeysForm variant="register" />
-              <p className="text-step-0 text-muted-foreground">
-                {t("keysHint", { ns: "onboarding" })}
-              </p>
             </>
           ) : step === 4 ? (
             <>

@@ -98,9 +98,7 @@ test.describe("search and media details", () => {
       review: "A classic.",
     });
 
-    await expect(
-      page.getByText("Media tracked successfully")
-    ).toBeVisible();
+    await expect(page.getByText("Title logged")).toBeVisible();
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
@@ -119,7 +117,7 @@ test.describe("search and media details", () => {
     await page.getByRole("button", { name: "More options" }).click();
     await page.getByRole("menuitem", { name: "View history" }).click();
 
-    const history = page.getByRole("dialog", { name: "Log history" });
+    const history = page.getByRole("dialog", { name: "Entry history" });
     await expect(history.getByText("21/09/2026")).toBeVisible();
 
     await history.getByRole("button", { name: "Edit" }).click();

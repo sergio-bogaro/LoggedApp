@@ -9,7 +9,11 @@ const CAROUSEL_SECTION_COUNT = 2;
 const CARD_COUNT = 6;
 const ALL_MEDIA_COUNT = 12;
 
-const CarouselSectionSkeleton = () => {
+const CarouselSectionSkeleton = ({
+  withDescription = false,
+}: {
+  withDescription?: boolean;
+}) => {
   return (
     <div>
       <div className="flex items-center justify-between gap-3 border-b border-border pb-2">
@@ -24,7 +28,7 @@ const CarouselSectionSkeleton = () => {
         </div>
       </div>
 
-      <Skeleton className="mt-2 h-5 w-64 max-w-full" />
+      {withDescription && <Skeleton className="mt-2 h-5 w-64 max-w-full" />}
 
       <div className="flex min-h-72 -ml-4 overflow-hidden">
         {Array.from({ length: CARD_COUNT }).map((_, index) => (
@@ -66,7 +70,7 @@ export const MediaCardSkeleton = () => {
   return (
     <SkeletonGroup className="space-y-8">
       {Array.from({ length: CAROUSEL_SECTION_COUNT }).map((_, index) => (
-        <CarouselSectionSkeleton key={index} />
+        <CarouselSectionSkeleton key={index} withDescription={index === 1} />
       ))}
 
       <AllMediaSectionSkeleton />

@@ -212,7 +212,6 @@ export function ReviewRow({
 
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-step-0 text-muted-foreground">
           <span>{sourceKind}</span>
-          {item.jobId ? <span>{t("review.job", { id: item.jobId })}</span> : null}
           <span>
             {providerLabel} → {target}
           </span>
@@ -226,18 +225,6 @@ export function ReviewRow({
             </span>
           )}
         </p>
-
-        {item.review && (
-          <p className="line-clamp-2 text-step-0 text-muted-foreground">
-            {item.review}
-          </p>
-        )}
-
-        {pending && item.match === "already_in_library" && (
-          <p className="text-step-0 text-muted-foreground">
-            {t("review.row.mergeHint")}
-          </p>
-        )}
 
         {item.error && (
           <p className="text-step-0 text-amber-600 dark:text-amber-400">

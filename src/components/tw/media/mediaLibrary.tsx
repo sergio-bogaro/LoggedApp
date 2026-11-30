@@ -45,11 +45,16 @@ export const MediaLibrary = ({ data, recentlyLoggedData, mediaType }: MediaLibra
       .slice(0, 10);
   }, [data]);
 
-  const sections = [
+  const sections: {
+    key: string;
+    titleKey: string;
+    description?: string;
+    items: MediaResponse[];
+    viewAllLink: string;
+  }[] = [
     {
       key: "recent",
       titleKey: "sections.recentlyAdded",
-      description: "sections.recentlyAddedDesc",
       items: recentlyLogged,
       viewAllLink: mediaType ? `/media/logs/${mediaTypeToPath(mediaType)}` : "/media/logs",
     },
@@ -87,9 +92,11 @@ export const MediaLibrary = ({ data, recentlyLoggedData, mediaType }: MediaLibra
               {t(section.titleKey)}
             </SectionHeading>
 
-            <p className="mt-2 text-step-1 text-muted-foreground">
-              {t(section.description)}
-            </p>
+            {section.description && (
+              <p className="mt-2 text-step-1 text-muted-foreground">
+                {t(section.description)}
+              </p>
+            )}
 
             {section.items.length > 0 ? (
               <CarouselContent>

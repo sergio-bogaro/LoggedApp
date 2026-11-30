@@ -111,7 +111,7 @@ const MediaListPage = () => {
   const logsErrorMessage = `${t("errorLoading", { ns: "common" })} ${logsErrorObj?.message ?? ""}`;
 
   return (
-    <PageShell title={title || t("label")} description={t("list.description")}>
+    <PageShell title={title || t("label")}>
       {tagOptions === undefined && tagsFetching ? (
         <SkeletonGroup className="max-w-56 space-y-1">
           <Skeleton className="h-3 w-16" />

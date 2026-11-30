@@ -48,7 +48,7 @@ export function TrackingSection() {
   };
 
   return (
-    <div className="max-w-[56rem]">
+    <div className="w-full">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-4">
         <p className="text-step-1 text-muted-foreground">
           {t("settings.tracking.count", { tracked, total })}
@@ -71,7 +71,7 @@ export function TrackingSection() {
         </div>
       </div>
 
-      <ul className="divide-y divide-border border-t border-border">
+      <ul className="grid gap-x-12 border-t border-border lg:grid-cols-2">
         {trackableMediaTypes.map(({ type, icon: Icon }) => {
           const available = availability[type];
           const requiredKeyKey = requiredKeyKeysSettings[type];
@@ -79,7 +79,7 @@ export function TrackingSection() {
           const label = t(`typePlural.${type}`, { ns: "media" });
 
           return (
-            <li key={type}>
+            <li key={type} className="border-b border-border last:border-b-0">
               <div
                 onClick={() => {
                   if (available) void handleChange(type, !checked);

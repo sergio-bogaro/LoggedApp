@@ -1,115 +1,110 @@
 {
-  "settings": {
-    "title": "Import",
-    "description": "Bring your library over from another service.",
-    "open": "Open importer"
-  },
   "page": {
     "title": "Import and review",
-    "description": "Review what sync and manual imports found before adding it to Logged. To bring a library from another service, use the Import tab; connected services are synced in Settings → Integrations."
+    "description": "Review imports before adding them to your library."
   },
   "providers": {
     "letterboxd": {
       "label": "Letterboxd",
-      "description": "Upload the ZIP exported by Letterboxd (Settings → Import & Export). Films are matched against TMDB.",
+      "description": "Upload the Letterboxd ZIP. Films are matched on TMDB.",
       "helpLabel": "How to export from Letterboxd",
       "helpUrl": "https://letterboxd.com/settings/data/",
       "notes": [
-        "Ratings are converted from the 0.5–5 scale to Logged's 0–10.",
-        "Films are matched by title and year on TMDB; remakes or homonyms may need a manual fix.",
-        "Rewatches become separate logs for the same film."
+        "Ratings are converted from 0.5 to 5 into Logged's 0 to 10 scale.",
+        "Films are matched by title and year. Remakes may need a manual fix.",
+        "Rewatches become separate entries."
       ]
     },
     "anilist": {
       "label": "AniList",
-      "description": "Enter your AniList username. Public lists are read directly and matched by AniList id (anime or manga).",
+      "description": "Read a public AniList profile by username.",
       "helpLabel": "Open my AniList lists",
       "helpUrl": "https://anilist.co/settings/lists",
       "usernamePlaceholder": "your AniList username",
       "notes": [
-        "Only public AniList profiles can be read (no login yet).",
-        "Items are matched by the AniList id, so there is no title guessing.",
-        "Watching/reading progress (episodes, chapters) is not imported."
+        "Only public profiles can be read.",
+        "Items are matched by AniList ID.",
+        "Episode and chapter progress is not imported."
       ]
     },
     "mal": {
       "label": "MyAnimeList",
-      "description": "Upload the .xml.gz exported by MyAnimeList. Anime or manga are matched to AniList by the MAL id.",
+      "description": "Upload the MyAnimeList export. Anime and manga are matched on AniList.",
       "helpLabel": "How to export from MyAnimeList",
       "helpUrl": "https://myanimelist.net/panel.php?go=export",
       "notes": [
-        "Anime/manga are matched to AniList through the MyAnimeList id.",
-        "Watched episodes / read chapters are not imported.",
-        "Plan to watch/read goes to the backlog."
+        "Anime and manga are matched through the MyAnimeList ID.",
+        "Episode and chapter progress is not imported.",
+        "Plan to watch or read goes to backlog."
       ]
     },
     "goodreads": {
       "label": "Goodreads",
-      "description": "Upload the CSV exported by Goodreads (My Books → Import and export → Export Library). Books are matched to OpenLibrary by ISBN.",
+      "description": "Upload the Goodreads CSV. Books are matched on Open Library by ISBN.",
       "helpLabel": "How to export from Goodreads",
       "helpUrl": "https://www.goodreads.com/review/import",
       "notes": [
-        "Books are matched to OpenLibrary by ISBN; books without an ISBN fall back to a title search.",
-        "The author is stored in the description, since Logged has no separate author field.",
-        "To-read goes to the backlog."
+        "Books are matched by ISBN; titles without one fall back to a title search.",
+        "The author is stored in the description.",
+        "To-read goes to backlog."
       ]
     },
     "trakt": {
       "label": "Trakt",
-      "description": "Upload the ZIP exported by Trakt (Settings → Data → Export now). Movies and shows are matched to TMDB by the TMDB/IMDb ids in the file.",
+      "description": "Upload the Trakt ZIP. Movies and shows are matched on TMDB.",
       "helpLabel": "Open Trakt data settings",
       "helpUrl": "https://trakt.tv/settings/data",
       "notes": [
-        "Shows are imported as \"in progress\" — the export does not say whether you finished them.",
-        "Ratings use the 1–10 scale, imported as is.",
-        "Watchlist items go to the backlog."
+        "Shows are imported as in progress; the export does not say whether you finished them.",
+        "Ratings keep the 1 to 10 scale.",
+        "Watchlist items go to backlog."
       ]
     },
     "imdb": {
       "label": "IMDb",
-      "description": "Upload your IMDb ratings.csv (Your Ratings → Export) or watchlist.csv. Movies and shows are matched to TMDB by the IMDb id.",
+      "description": "Upload your IMDb ratings or watchlist CSV. Movies and shows are matched on TMDB.",
       "helpLabel": "Open my IMDb ratings",
       "helpUrl": "https://www.imdb.com/list/ratings",
       "notes": [
-        "Only movies and shows are imported; episodes, games and other types are skipped.",
-        "IMDb only has the rating date, not the watch date, so the log uses the rating date.",
-        "Titles are matched to TMDB by the IMDb id (no title guessing)."
+        "Only movies and shows are imported.",
+        "The log uses the rating date, since IMDb has no watch date.",
+        "Titles are matched by IMDb ID."
       ]
     },
     "grouvee": {
       "label": "Grouvee",
-      "description": "Upload the CSV exported by Grouvee (Settings → \"Export your collection to a CSV file\"; the link arrives by email). Games are matched to IGDB by title and year.",
+      "description": "Upload the Grouvee CSV. Games are matched on IGDB.",
       "helpLabel": "Open the Grouvee export page",
       "helpUrl": "https://www.grouvee.com/export/",
       "notes": [
-        "The export link is emailed to you by Grouvee — download the CSV and upload it here.",
-        "Ratings are converted from the 1–5 scale to Logged's 0–10.",
-        "Shelves: Played → finished, Playing → in progress, Backlog/Wishlist → backlog.",
-        "Games are matched to IGDB by title and year; review the matches."
+        "Grouvee emails the export link. Download the CSV and upload it here.",
+        "Ratings are converted from 1 to 5 into Logged's 0 to 10 scale.",
+        "Shelves: Played becomes finished, Playing becomes in progress, Backlog and Wishlist go to backlog.",
+        "Games are matched by title and year; review the matches."
       ]
     },
     "infinitebacklog": {
       "label": "Infinite Backlog",
-      "description": "Upload the CSV exported by Infinite Backlog (Settings → export your collection). Games are matched to IGDB by title.",
+      "description": "Upload the Infinite Backlog CSV. Games are matched on IGDB.",
       "helpLabel": "Open Infinite Backlog",
       "helpUrl": "https://infinitebacklog.net/",
       "notes": [
-        "The CSV layout is not documented, so columns are detected by their header names.",
-        "The rating scale (0–5 or 0–10) is inferred from the highest value in the file.",
-        "Games are matched to IGDB by title; review the matches."
+        "Columns are detected by header name.",
+        "The rating scale is inferred from the file.",
+        "Games are matched by title; review the matches."
       ]
     },
     "suwayomi": {
       "label": "Suwayomi",
-      "description": "Read your Suwayomi library. Only titles that are not in Logged yet are imported; each category becomes a status or a backlog item.",
+      "description": "Read titles from your Suwayomi server. Only new titles are imported.",
       "helpLabel": "Open Suwayomi",
       "helpUrl": "https://github.com/Suwayomi/Suwayomi-Server",
       "urlPlaceholder": "http://localhost:4567",
       "urlHint": "Use the address through which Logged can reach Suwayomi.",
-      "configureFirst": "Configure the server and categories in Settings → Integrations first.",
+      "configureFirst": "Configure the server and categories in Settings → Libraries first.",
       "notes": [
-        "Categories define the status/backlog; chapters and reading progress are not imported.",
-        "Titles are matched to AniList; ambiguous items can be fixed in the review.",
+        "Categories define status and backlog; progress is not imported.",
+        "Titles are matched on AniList; ambiguous items can be fixed in Review.",
         "Only titles missing from Logged are listed."
       ]
     }
@@ -119,9 +114,9 @@
     "changeSource": "Change source"
   },
   "input": {
-    "chooseProvider": "Choose where to import from.",
-    "syncHint": "Services with an integration are synced in Settings → Integrations.",
-    "openIntegrations": "Open integrations",
+    "chooseProvider": "Choose a source.",
+    "syncHint": "Connected services sync automatically.",
+    "openIntegrations": "Open settings",
     "mediaTypeLabel": "Type",
     "fileLabel": "Export file",
     "usernameLabel": "Username",
@@ -134,7 +129,6 @@
       "remove": "Remove file"
     },
     "urlLabel": "Server URL",
-    "connectionHint": "This source uses the connection configured in Settings > Integrations.",
     "configureConnection": "Configure connection",
     "allMediaTypes": "All media types"
   },
@@ -154,24 +148,24 @@
     "details": "Compare details"
   },
   "dialog": {
-    "open": "Open details for {{title}}",
+    "open": "Details for {{title}}",
     "sourceTitle": "Source",
-    "source": "View on source",
-    "candidatesTitle": "Matches found",
-    "noCandidates": "No matches found for this item.",
+    "source": "View source",
+    "candidatesTitle": "Matches",
+    "noCandidates": "No matches.",
     "use": "Use this",
     "selected": "Selected",
     "score": "{{score}}% match"
   },
   "counts": {
     "total": "items",
-    "withLogs": "with log",
+    "withLogs": "with entry",
     "rated": "rated",
     "reviewed": "reviews",
     "backlog": "backlog"
   },
   "options": {
-    "backlog": "Add planned items to the backlog"
+    "backlog": "Add planned items to backlog"
   },
   "meta": "rating: {{rating}} · review: {{review}}",
   "reviewYes": "yes",
@@ -182,30 +176,28 @@
     "searchPlaceholder": "Search…",
     "search": "Search",
     "noResults": "No results.",
-    "ignore": "Skip",
-    "ignored": "Skipped",
+    "ignore": "Ignore",
+    "ignored": "Ignored",
     "restore": "Restore",
     "matching": "Matching…",
     "status": {
       "matched": "Matched",
-      "ambiguous": "Needs validation",
+      "ambiguous": "Needs review",
       "not_found": "No match",
-      "already_in_library": "Already in library"
+      "already_in_library": "In library"
     }
   },
   "filters": {
     "label": "Filter",
     "all": "All items",
-    "log": "With log",
+    "log": "With entry",
     "backlog": "In backlog",
     "validated": "Validated",
-    "attention": "Needs validation",
+    "attention": "Needs review",
     "errors": "With error",
-    "clear": "Clear filters",
     "showing": "Showing {{shown}} of {{total}} items",
-    "showMore": "Show more ({{count}} left)",
     "backToTop": "Back to top",
-    "empty": "No items match the selected filters."
+    "empty": "No items match the filters."
   },
   "result": {
     "imported": "Added",
@@ -215,16 +207,18 @@
     "reason": "{{reason}}"
   },
   "commit": {
-    "action": "Import {{count}} items",
     "selected": "{{count}} selected",
     "working": "Importing…",
-    "success": "{{count}} items imported"
+    "action_one": "Import 1 item",
+    "action_other": "Import {{count}} items",
+    "success_one": "1 item imported",
+    "success_other": "{{count}} items imported"
   },
   "summary": {
     "title": "Import finished",
     "imported": "Added",
     "merged": "Merged",
-    "logs": "Logs created",
+    "logs": "Entries created",
     "backlog": "In backlog",
     "skippedCount": "{{count}} unchanged",
     "failures": "{{count}} failed",
@@ -233,23 +227,19 @@
   },
   "errors": {
     "noFile": "Choose a file.",
-    "noUsername": "Enter the username.",
-    "empty": "No items found in this export.",
+    "noUsername": "Enter a username.",
     "parse": "Could not read the data.",
     "match": "Could not fetch the metadata.",
     "commit": "Could not import.",
-    "nothingSelected": "Select at least one item to import.",
     "noUrl": "Enter the server URL."
   },
   "jobs": {
-    "title": "Import history",
     "recent": "Recent imports",
-    "empty": "No imports yet.",
     "open": "Open",
     "review": "Review",
     "cancel": "Cancel",
     "cancelTitle": "Cancel import?",
-    "cancelDescription": "The matching will stop and the job will stay in history.",
+    "cancelDescription": "Matching stops and the job stays in history.",
     "cancelSuccess": "Import cancelled.",
     "delete": "Delete",
     "deleteTitle": "Delete import?",
@@ -267,17 +257,14 @@
     },
     "progress": "{{done}} of {{total}}",
     "progressLabel": "Matching progress",
-    "leaveHint": "You can leave this page. We will notify you when the review is ready.",
+    "leaveHint": "You can leave this page. We'll let you know when the review is ready.",
     "readyToastTitle": "Import ready for review",
     "readyToastDescription": "{{provider}}: {{count}} items matched and waiting for review.",
-    "failedTitle": "The import failed",
-    "emptyTitle": "No items to review",
+    "failedTitle": "Import failed",
     "loadMore": "Show more",
     "cancelConfirm": "Cancel import",
     "deleteConfirm": "Delete import",
-    "openResult": "View result",
-    "provider": "Source",
-    "createdAt": "Created at"
+    "openResult": "View result"
   },
   "tabs": {
     "manual": "Import",
@@ -285,8 +272,6 @@
   },
   "review": {
     "inbox": {
-      "title": "Pending review",
-      "description": "Manual imports and sync titles in one place.",
       "pendingItems_one": "{{count}} item waiting for a decision.",
       "pendingItems_other": "{{count}} items waiting for a decision."
     },
@@ -294,7 +279,6 @@
       "manual": "Manual import",
       "sync": "Sync"
     },
-    "job": "Job #{{id}}",
     "filters": {
       "label": "Filter",
       "source": "Source",
@@ -303,10 +287,10 @@
       "searchPlaceholder": "Search titles…",
       "clearSearch": "Clear search",
       "pending": "Pending",
-      "ready": "100% match",
-      "needsValidation": "Needs validation",
+      "ready": "Matched",
+      "needsValidation": "Needs review",
       "noMatch": "No match",
-      "alreadyInLibrary": "Already in library",
+      "alreadyInLibrary": "In library",
       "approved": "Approved",
       "dismissed": "Ignored",
       "failed": "Failed",
@@ -316,13 +300,13 @@
       "master": "Select all items on the page",
       "selectedOf_one": "{{selected}} of {{total}} selected",
       "selectedOf_other": "{{selected}} of {{total}} selected",
-      "loaded": "Showing {{shown}} of {{total}}",
+      "loaded": "{{shown}} of {{total}} loaded",
       "selectAll_one": "Select 1 item",
       "selectAll_other": "Select all {{count}}",
       "clear": "Clear selection",
-      "none": "No selectable item in this filter.",
-      "warningValidation_one": "1 selected item needs validation.",
-      "warningValidation_other": "{{count}} selected items need validation.",
+      "none": "No selectable items.",
+      "warningValidation_one": "1 selected item needs review.",
+      "warningValidation_other": "{{count}} selected items need review.",
       "warningAlready_one": "1 item is already in the library and will be merged.",
       "warningAlready_other": "{{count}} items are already in the library and will be merged."
     },
@@ -339,103 +323,66 @@
       "ignoreSuccess_other": "{{count}} items ignored."
     },
     "row": {
-      "logs_one": "{{count}} log",
-      "logs_other": "{{count}} logs",
-      "mergeHint": "Already in the library; it will be merged."
+      "logs_one": "{{count}} entry",
+      "logs_other": "{{count}} entries"
     },
     "summary": {
-      "title": "Batch finished",
+      "title": "Review finished",
       "imported": "Added",
       "merged": "Merged",
       "skipped": "Unchanged",
       "failed": "Failed",
-      "logs": "Logs created",
+      "logs": "Entries created",
       "backlog": "In backlog",
       "failuresTitle": "Failed items",
       "failureItem": "{{name}}: {{reason}}",
       "dismiss": "Dismiss"
     },
     "empty": {
-      "pending": "Nothing waiting for review.",
-      "history": "No items in history.",
+      "pending": "Nothing to review.",
+      "history": "No history.",
       "hint": "Sync or import a library to get started."
-    },
-    "manual": {
-      "title": "Manual imports ready",
-      "description": "Review the matches before confirming the import.",
-      "summary": "{{total}} titles · {{matched}} matched · {{validation}} to validate · {{errors}} without match",
-      "review": "Review"
     },
     "banner": {
       "title_one": "1 pending review item",
       "title_other": "{{count}} pending review items",
-      "description": "{{manual}} manual imports and {{sync}} sync titles waiting for a decision.",
       "action": "Open review"
     }
   },
   "automatic": {
-    "title": "Sync titles",
-    "description": "Found by sync and Suwayomi. Approve the ones that should enter the library.",
     "match": {
-      "exact": "100% match",
-      "validation": "Needs validation",
+      "exact": "Matched",
+      "validation": "Needs review",
       "none": "No match",
-      "alreadyInLibrary": "Already in library"
+      "alreadyInLibrary": "In library"
     },
-    "tabPending": "Pending",
-    "tabDismissed": "Ignored",
-    "emptyPending": "No sync titles waiting for review.",
-    "emptyDismissed": "No ignored sync titles.",
-    "emptyHint": "Titles found by sync show up here for review before entering the library.",
-    "selected": "{{count}} selected",
-    "selectAll": "Select all",
-    "selectLoadedHint": "Manual selection applies to loaded items. Use Select all to include the rest.",
-    "clearSelection": "Clear selection",
-    "approve": "Add selected ({{count}})",
     "approving": "Adding…",
     "dismiss": "Ignore",
     "restore": "Restore",
-    "approveSuccess": "{{count}} title(s) added to the library.",
-    "approvePartial": "{{approved}} added; {{failed}} failed.",
+    "approvePartial": "{{approved}} added, {{failed}} failed.",
     "dismissed": "Title ignored.",
     "restored": "Title restored.",
-    "error": "Could not complete the action.",
-    "watched": "Watched on {{date}}",
-    "rating": "Rating {{value}}/10",
-    "openSource": "Open source",
-    "openMetadata": "Open metadata",
-    "needsAttention": "With a candidate ({{count}})",
-    "noMatch": "No match ({{count}})",
-    "needsAttentionHint": "Review the candidates and approve the titles that should enter the library.",
-    "noMatchHint": "No candidate found. Search for a match to continue.",
+    "error": "Couldn't complete the action.",
+    "watched": "Watched {{date}}",
+    "rating": "Rated {{value}}/10",
+    "openSource": "Source",
+    "openMetadata": "Metadata",
     "findMatch": "Find match",
     "changeMatch": "Change match",
     "searchMatchTitle": "Find match",
-    "searchMatchDescription": "Search the metadata provider and choose the correct title.",
-    "searchMatchPlaceholder": "Type a title…",
+    "searchMatchDescription": "Search the metadata provider.",
+    "searchMatchPlaceholder": "Search by title…",
     "searchingMatches": "Searching…",
-    "noMatchCandidates": "No candidates found.",
+    "noMatchCandidates": "No candidates.",
     "selectMatch": "Use this",
-    "matchSaved": "Match saved. You can now add the title.",
-    "matchError": "Could not save the match.",
+    "matchSaved": "Match saved.",
+    "matchError": "Couldn't save the match.",
     "autoOrigin": "Automatic",
     "reviewOrigin": "Approved",
-    "chooseMatch": "Select candidate",
-    "lastSyncAt": "Last sync: {{date}}",
-    "emptyHistory": "No items in sync history.",
+    "chooseMatch": "Select a match",
     "dismissedState": "Ignored",
-    "filters": {
-      "label": "Filter",
-      "pending": "Pending",
-      "ready": "100% match",
-      "all": "All",
-      "validated": "Validated",
-      "lastSync": "Last sync",
-      "attention": "Needs validation",
-      "noMatch": "No match",
-      "dismissed": "Ignored"
-    },
-    "loadMore": "Load more"
-  },
-  "supported": "Letterboxd, Goodreads, IMDb, Grouvee and Infinite Backlog"
+    "loadMore": "Show more",
+    "approveSuccess_one": "1 title added to the library.",
+    "approveSuccess_other": "{{count}} titles added to the library."
+  }
 }

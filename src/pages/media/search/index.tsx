@@ -156,7 +156,7 @@ function MediaSearchPage() {
   }
 
   return (
-    <PageShell title={t("navigation.search", { ns: "common" })} description={t("searchForm.description")}>
+    <PageShell title={t("navigation.search", { ns: "common" })}>
       <Form {...form}>
         <form className="flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={handleSubmit(onSubmit)}>
           <Select

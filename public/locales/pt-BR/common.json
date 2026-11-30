@@ -3,10 +3,10 @@
   "theme": "Tema",
   "cancel": "Cancelar",
   "save": "Salvar",
-  "rating_mode": "Modo de Avaliação",
+  "rating_mode": "Modo de avaliação",
   "rating_numeric": "1 a 10",
-  "rating_stars5": "5 Estrelas",
-  "rating_stars10": "10 Estrelas",
+  "rating_stars5": "5 estrelas",
+  "rating_stars10": "10 estrelas",
   "branding": {
     "sidebarName": "Logged"
   },
@@ -24,16 +24,15 @@
     "search": "Buscar",
     "favorites": "Favoritos",
     "backlog": "Backlog",
-    "views": "Views",
+    "views": "Coleções",
     "settings": "Configurações",
     "import": "Importar"
   },
   "settings": {
     "title": "Configurações",
-    "description": "Defina como o Logged aparece e de onde vem a sua biblioteca.",
+    "description": "Aparência, chaves e sincronização.",
     "loggedInAs": "Conectado como",
-    "account": "Conta",
-    "logoutSuccess": "Sessão encerrada com sucesso",
+    "logoutSuccess": "Sessão encerrada.",
     "index": {
       "label": "Nesta página",
       "appearance": "Aparência",
@@ -43,7 +42,7 @@
     },
     "appearance": {
       "title": "Aparência e idioma",
-      "description": "Tema, idioma e como as avaliações aparecem. As escolhas salvam na hora.",
+      "description": "Tema, idioma e estilo de nota.",
       "example": "ex. {{value}}",
       "mode": "Modo",
       "palette": "Paleta",
@@ -55,25 +54,22 @@
       }
     },
     "tracking": {
-      "title": "Mídias a registrar",
-      "description": "Escolha quais tipos de mídia deseja registrar",
+      "title": "Mídias que você registra",
       "count": "{{tracked}} de {{total}} tipos",
-      "requiresTmdb": "Requer chave do TMDB — configure em Integrações",
-      "requiresIgdb": "Requer credenciais do IGDB — configure em Integrações"
+      "requiresTmdb": "Requer uma chave do TMDB. Adicione na etapa anterior.",
+      "requiresIgdb": "Requer credenciais do IGDB. Adicione na etapa anterior."
     },
     "keys": {
       "title": "Chaves de busca",
-      "description": "TMDB e IGDB alimentam a busca de filmes, séries e jogos. As chaves ficam no servidor e nunca vão para o navegador.",
-      "requiresTmdb": "Requer chave do TMDB. Configure em Chaves de busca.",
+      "description": "Chaves para buscar filmes, séries e jogos. Ficam no servidor.",
+      "requiresTmdb": "Requer uma chave do TMDB. Configure em Chaves de busca.",
       "requiresIgdb": "Requer credenciais do IGDB. Configure em Chaves de busca."
     },
     "footer": {
-      "browser": "Aparência, idioma e avaliação ficam neste navegador.",
+      "browser": "Aparência, idioma e nota ficam neste navegador.",
       "account": "Tipos, chaves e sincronização ficam na sua conta."
     },
     "integrations": {
-      "title": "Integrações",
-      "description": "Suas chaves de API ficam no servidor e nunca são expostas ao navegador. Deixe um campo vazio para manter o valor atual, ou use Limpar para removê-lo.",
       "status": {
         "user": "Configurado por você",
         "instance": "Chave do servidor",
@@ -90,33 +86,33 @@
         "description": "Jogos.",
         "clientIdPlaceholder": "Client ID",
         "clientSecretPlaceholder": "Client Secret",
-        "hint": "Client ID e Client Secret vêm do mesmo aplicativo na Twitch."
+        "hint": "Os dois campos vêm do mesmo aplicativo da Twitch."
       },
       "edit": "Editar",
       "clear": "Limpar",
       "saved": "Chaves atualizadas",
-      "requireBothIgdb": "Preencha o Client ID e o Secret do IGDB, ou deixe os dois vazios.",
+      "requireBothIgdb": "Preencha os dois campos do IGDB, ou deixe os dois vazios.",
       "nothingToSave": "Digite uma chave para salvar.",
       "help": {
-        "openHelp": "Como consigo essa chave?",
+        "openHelp": "Como consigo esta chave?",
         "tmdb": {
           "title": "Como obter uma chave do TMDB",
-          "description": "A busca de filmes usa a sua própria chave do TMDB.",
+          "description": "A busca de filmes usa sua chave do TMDB.",
           "steps": [
             "Crie uma conta gratuita em themoviedb.org.",
-            "Abra Account Settings → API e solicite uma API Key (uso pessoal).",
-            "Copie a API Key (não o Read Access Token — usamos autenticação api_key v3)."
+            "Abra Account Settings → API e solicite uma API Key para uso pessoal.",
+            "Copie a API Key, não o Read Access Token. O Logged usa api_key v3."
           ],
           "linkLabel": "Abrir as configurações de API do TMDB",
           "linkUrl": "https://www.themoviedb.org/settings/api"
         },
         "igdb": {
           "title": "Como obter as credenciais do IGDB",
-          "description": "A busca de jogos usa as credenciais do seu próprio aplicativo Twitch/IGDB.",
+          "description": "A busca de jogos usa suas credenciais da Twitch/IGDB.",
           "steps": [
             "Entre com uma conta Twitch em dev.twitch.tv.",
-            "Abra o Developer Console e registre um novo aplicativo.",
-            "Copie o Client ID e gere um Client Secret (exibido uma única vez)."
+            "Abra o Developer Console e registre um aplicativo.",
+            "Copie o Client ID e gere um Client Secret. Ele aparece uma única vez."
           ],
           "linkLabel": "Abrir o console de desenvolvedor da Twitch",
           "linkUrl": "https://dev.twitch.tv/console/apps"
@@ -129,7 +125,7 @@
     "toggleSidebar": "Alternar barra lateral",
     "sidebarTitle": "Barra lateral",
     "sidebarDescription": "Exibe a barra lateral no mobile.",
-    "loading": "Carregando...",
+    "loading": "Carregando…",
     "breadcrumb": "Trilha de navegação",
     "rating": "Avaliação",
     "selectDate": "Selecionar data",
@@ -137,19 +133,19 @@
     "nextSlide": "Próximo slide"
   },
   "form": {
-    "selectPlaceholder": "Selecione...",
+    "selectPlaceholder": "Selecione…",
     "datePlaceholder": "dd/mm/aaaa"
   },
-  "errorLoading": "Erro ao carregar dados:",
+  "errorLoading": "Não foi possível carregar os dados:",
   "retry": "Tentar novamente",
   "errorBoundary": {
     "title": "Algo deu errado",
-    "description": "Ocorreu um erro inesperado. Recarregue a página para continuar.",
+    "description": "Algo inesperado aconteceu. Recarregue para continuar.",
     "reload": "Recarregar"
   },
   "notFound": {
     "title": "Página não encontrada",
-    "description": "A página que você procura não existe ou foi movida.",
+    "description": "Esta página não existe ou foi movida.",
     "backHome": "Voltar ao início"
   }
 }

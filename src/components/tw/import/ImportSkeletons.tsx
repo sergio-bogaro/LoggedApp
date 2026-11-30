@@ -18,9 +18,9 @@ export const ImportProviderCardSkeleton = () => {
 };
 
 /*
- * Review, sync suggestion and import entry rows share one shape: an optional
- * checkbox, the poster, the title block and optional trailing actions. The
- * caller supplies the surrounding border when the real list has one.
+ * Review and import entry rows share one shape: an optional checkbox, the
+ * poster, the title block and optional trailing actions. The caller supplies
+ * the surrounding border when the real list has one.
  */
 export const ImportRowsSkeleton = ({
   count = 6,
@@ -54,7 +54,6 @@ export const ImportRowsSkeleton = ({
 
             <Skeleton className="h-3 w-24" />
             <Skeleton className="h-3 w-3/4" />
-            <Skeleton className="h-3 w-1/2" />
           </div>
 
           {showActions && (

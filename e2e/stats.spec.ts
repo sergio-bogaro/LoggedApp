@@ -30,7 +30,7 @@ test.describe("register and statistics", () => {
     await expect(
       page.getByRole("img", { name: "Distribution by type" })
     ).toBeVisible();
-    await expect(page.getByText("Logs by month")).toBeVisible();
+    await expect(page.getByText("Entries by month")).toBeVisible();
   });
 
   test("requests the selected period range", async ({ page }) => {

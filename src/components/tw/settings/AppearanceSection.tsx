@@ -119,8 +119,8 @@ export function AppearanceSection() {
   };
 
   return (
-    <div className="grid max-w-[64rem] gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-8">
-      <div className="space-y-4">
+    <div className="grid w-full gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
         <ChoiceGroup
           legend={t("language")}
           name="settings-language"

@@ -320,17 +320,11 @@ export function UnifiedReviewInbox({ provider }: { provider?: string }) {
 
   return (
     <div className="space-y-4">
-      <div className="min-w-0">
-        <p className="font-medium text-step-1">{t("review.inbox.title")}</p>
+      {(counts?.pending ?? 0) > 0 ? (
         <p className="text-step-0 text-muted-foreground">
-          {t("review.inbox.description")}
+          {t("review.inbox.pendingItems", { count: counts?.pending })}
         </p>
-        {(counts?.pending ?? 0) > 0 ? (
-          <p className="text-step-0 text-muted-foreground">
-            {t("review.inbox.pendingItems", { count: counts?.pending })}
-          </p>
-        ) : null}
-      </div>
+      ) : null}
 
       <ReviewFilters
         filter={filter}

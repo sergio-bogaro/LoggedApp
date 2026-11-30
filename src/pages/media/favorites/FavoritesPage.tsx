@@ -61,7 +61,7 @@ const FavoritesPage = () => {
   const isInitialLoading = isFetching && !data;
 
   return (
-    <PageShell title={t("list.favorites")} description={t("list.favoritesDescription")}>
+    <PageShell title={t("list.favorites")}>
       {isInitialLoading ? (
         <ListItemsFiltersSkeleton />
       ) : items.length > 0 ? (

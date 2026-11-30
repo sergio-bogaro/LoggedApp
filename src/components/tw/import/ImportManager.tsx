@@ -923,14 +923,16 @@ function ImportManager() {
                 </a>
 
                 {Array.isArray(providerNotes) && providerNotes.length > 0 && (
-                  <div className="rounded-control border border-border p-3">
-                    <p className="text-step-0 font-medium">{t("input.notesTitle")}</p>
-                    <ul className="mt-1 list-disc space-y-0.5 pl-5 text-step-0 text-muted-foreground">
+                  <details className="rounded-control border border-border p-3">
+                    <summary className="cursor-pointer text-step-0 font-medium">
+                      {t("input.notesTitle")}
+                    </summary>
+                    <ul className="mt-2 list-disc space-y-0.5 pl-5 text-step-0 text-muted-foreground">
                       {providerNotes.map((note) => (
                         <li key={note}>{note}</li>
                       ))}
                     </ul>
-                  </div>
+                  </details>
                 )}
 
                 {(provider.inputType === "username" ||
@@ -964,7 +966,6 @@ function ImportManager() {
 
                 {provider.inputType === "connection" ? (
                   <div className="space-y-1.5 rounded-control border border-border p-3">
-                    <p className="text-step-1">{t("input.connectionHint")}</p>
                     <Link
                       to="/settings"
                       className="inline-block text-step-1 text-primary underline-offset-4 hover:underline"

@@ -16,7 +16,7 @@ test.describe("authentication", () => {
     await page.goto("/media/home");
 
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
   });
 
   test("redirects the root to login when signed out", async ({ page }) => {
@@ -25,7 +25,7 @@ test.describe("authentication", () => {
     await page.goto("/");
 
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
   });
 
   test("redirects the root to the logbook when signed in", async ({ page }) => {
@@ -57,7 +57,7 @@ test.describe("authentication", () => {
 
     await page.getByLabel("Username").fill("wrong");
     await page.getByLabel("Password").fill("wrong");
-    await page.getByRole("button", { name: "Login" }).click();
+    await page.getByRole("button", { name: "Sign in" }).click();
 
     await expect(page.getByRole("alert")).toContainText(
       "Invalid username or password"
@@ -71,7 +71,7 @@ test.describe("authentication", () => {
 
     await page.getByLabel("Username").fill(E2E_USER.username);
     await page.getByLabel("Password").fill("secret");
-    await page.getByRole("button", { name: "Login" }).click();
+    await page.getByRole("button", { name: "Sign in" }).click();
 
     await expect(page).toHaveURL(/\/media\/home$/);
     await expect(page.getByRole("heading", { name: "Logbook" })).toBeVisible();
@@ -87,7 +87,7 @@ test.describe("authentication", () => {
     await page.getByLabel("Username").fill("new-reader");
     await page.locator('input[name="password"]').fill("secret");
     await page.locator('input[name="confirmPassword"]').fill("secret");
-    await page.getByRole("button", { name: "Register" }).click();
+    await page.getByRole("button", { name: "Create account" }).click();
 
     await expect(page).toHaveURL(/\/onboarding$/);
     await expect(page.getByText("Welcome to Logged")).toBeVisible();
@@ -112,7 +112,7 @@ test.describe("authentication", () => {
       trackBooks: true,
     });
     await expect(page).toHaveURL(/\/media\/home$/);
-    await expect(page.getByText("Setup complete!")).toBeVisible();
+    await expect(page.getByText("Setup complete.")).toBeVisible();
 
     const stored = await page.evaluate(() => localStorage.getItem("user"));
     expect(stored).toContain("new-reader");
@@ -208,7 +208,7 @@ test.describe("authentication", () => {
 
     await expect(page).toHaveURL(/\/media\/home$/);
     await expect(
-      page.getByText("Setup complete. Your libraries are syncing")
+      page.getByText("Setup complete. Libraries are syncing")
     ).toBeVisible();
   });
 
@@ -401,11 +401,11 @@ test.describe("authentication", () => {
     await page.goto("/media/home");
     await expect(page.getByRole("heading", { name: "Logbook" })).toBeVisible();
 
-    await page.getByRole("button", { name: "Logged in as" }).click();
-    await page.getByRole("menuitem", { name: "Logout" }).click();
+    await page.getByRole("button", { name: "Signed in as" }).click();
+    await page.getByRole("menuitem", { name: "Log out" }).click();
 
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem("user"))).toBeNull();
   });
 });

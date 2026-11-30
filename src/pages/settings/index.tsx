@@ -82,10 +82,11 @@ function SettingsPage() {
           onActiveChange={setActiveSection}
         />
 
-        <div className="mt-6 divide-y divide-border">
+        <div className="mt-8">
           <SettingsSection
             id="appearance"
             number="01"
+            total={sections.length}
             title={t("settings.appearance.title")}
             description={t("settings.appearance.description")}
             active={activeSection === "appearance"}
@@ -96,8 +97,8 @@ function SettingsPage() {
           <SettingsSection
             id="tracking"
             number="02"
+            total={sections.length}
             title={t("settings.tracking.title")}
-            description={t("settings.tracking.description")}
             active={activeSection === "tracking"}
           >
             <TrackingSection />
@@ -106,6 +107,7 @@ function SettingsPage() {
           <SettingsSection
             id="keys"
             number="03"
+            total={sections.length}
             title={t("settings.keys.title")}
             description={t("settings.keys.description")}
             active={activeSection === "keys"}
@@ -116,6 +118,7 @@ function SettingsPage() {
           <SettingsSection
             id="sync"
             number="04"
+            total={sections.length}
             title={t("title", { ns: "librarySync" })}
             description={t("description", { ns: "librarySync" })}
             active={activeSection === "sync"}
@@ -124,7 +127,7 @@ function SettingsPage() {
           </SettingsSection>
         </div>
 
-        <footer className="border-t border-border pt-6">
+        <footer className="mt-2 border-t border-border pt-6">
           <div className="flex flex-col gap-2 text-step-0 text-muted-foreground sm:flex-row sm:items-baseline sm:justify-between">
             <p className="max-w-[62ch]">
               {t("settings.footer.browser")} {t("settings.footer.account")}

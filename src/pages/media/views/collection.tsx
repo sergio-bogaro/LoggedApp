@@ -118,7 +118,10 @@ const MediaCollectionPage = () => {
   const handleViewModeChange = (mode: ViewMode) => dispatch(setLibraryViewMode(mode));
 
   return (
-    <PageShell title={t(collection.titleKey)} description={t(collection.descriptionKey)}>
+    <PageShell
+      title={t(collection.titleKey)}
+      description={collection.descriptionKey ? t(collection.descriptionKey) : undefined}
+    >
       {isInitialLoading ? (
         <SkeletonGroup>
           <StatsHeadlineSkeleton indexPlacement="inline" />

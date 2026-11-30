@@ -49,9 +49,9 @@ test.describe("import review", () => {
     await expect(
       page.getByRole("heading", { name: "Import and review" })
     ).toBeVisible();
-    await expect(page.getByText("Pending review")).toBeVisible();
+    await expect(page.getByText(/waiting for a decision/)).toBeVisible();
     await expect(page.getByText("The Matrix").first()).toBeVisible();
-    await expect(page.getByText("100% match").first()).toBeVisible();
+    await expect(page.getByText("Matched").first()).toBeVisible();
 
     const commitRequest = page.waitForRequest(
       (request) =>
@@ -64,10 +64,8 @@ test.describe("import review", () => {
 
     expect(commit.postDataJSON()).toMatchObject({ addToBacklog: true });
 
-    await expect(
-      page.getByText("1 title(s) added to the library.")
-    ).toBeVisible();
-    await expect(page.getByText("Batch finished")).toBeVisible();
+    await expect(page.getByText("1 title added to the library.")).toBeVisible();
+    await expect(page.getByText("Review finished")).toBeVisible();
   });
 
   test("commits without adding to the backlog when the switch is off", async ({
@@ -120,9 +118,7 @@ test.describe("import review", () => {
     expect(patch.postDataJSON()).toMatchObject({
       selected: { externalId: "604" },
     });
-    await expect(
-      page.getByText("Match saved. You can now add the title.")
-    ).toBeVisible();
+    await expect(page.getByText("Match saved.")).toBeVisible();
   });
 
   test("dismisses and restores an item", async ({ page }) => {
@@ -244,7 +240,7 @@ test.describe("import review", () => {
       state: "dismissed",
     });
     await expect(page.getByText("2 items ignored.")).toBeVisible();
-    await expect(page.getByText("Nothing waiting for review.")).toBeVisible();
+    await expect(page.getByText("Nothing to review.")).toBeVisible();
   });
 
   test("keeps validation items out of the default selection", async ({ page }) => {
@@ -279,7 +275,7 @@ test.describe("import review", () => {
 
     await page.goto("/import");
 
-    await expect(page.getByText("Pending review")).toBeVisible();
+    await expect(page.getByText(/waiting for a decision/)).toBeVisible();
     await expect(
       page.getByRole("tab", { name: "Review (1)" })
     ).toHaveAttribute("aria-selected", "true");

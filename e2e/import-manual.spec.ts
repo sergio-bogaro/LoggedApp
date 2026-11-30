@@ -17,7 +17,7 @@ test.describe("manual import", () => {
     await expect(
       page.getByRole("heading", { name: "Import and review" })
     ).toBeVisible();
-    await expect(page.getByText("Choose where to import from.")).toBeVisible();
+    await expect(page.getByText("Choose a source.")).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Source", exact: true })
     ).toHaveCount(0);
@@ -54,11 +54,11 @@ test.describe("manual import", () => {
         new URL(request.url()).pathname === "/api/import/jobs/7/commit"
     );
 
-    await page.getByRole("button", { name: "Import 1 items" }).click();
+    await page.getByRole("button", { name: "Import 1 item" }).click();
     await commitRequest;
 
     await expect(page.getByText("Import finished")).toBeVisible();
-    await expect(page.getByText("1 items imported")).toBeVisible();
+    await expect(page.getByText("1 item imported")).toBeVisible();
   });
 
   test("cancels a ready import job", async ({ page }) => {

@@ -1210,15 +1210,10 @@ export function LibrarySyncIntegrations({
                 )}
 
                 {!onboarding && (
-                  <div className="space-y-1">
-                    <label className="flex items-center gap-2">
-                      <Switch checked={enabled} onCheckedChange={setEnabled} />
-                      <span className="text-step-1">{t("includeInGlobal")}</span>
-                    </label>
-                    <p className="text-step-1 text-muted-foreground">
-                      {t("includeInGlobalHint")}
-                    </p>
-                  </div>
+                  <label className="flex items-center gap-2">
+                    <Switch checked={enabled} onCheckedChange={setEnabled} />
+                    <span className="text-step-1">{t("includeInGlobal")}</span>
+                  </label>
                 )}
 
                 <div className="flex flex-wrap gap-2">

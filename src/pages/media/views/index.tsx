@@ -85,7 +85,7 @@ const ViewsHubPage = () => {
   );
 
   return (
-    <PageShell title={t("views.title")} description={t("views.description")}>
+    <PageShell title={t("views.title")}>
       <div className="space-y-2">
         <p className="text-step-1 text-muted-foreground">{t("views.filterLabel")}</p>
         <MediaTypeFilter

@@ -31,7 +31,7 @@ test("@real logs in and reaches the logbook", async ({ page }) => {
 
   await page.getByLabel("Username").fill(username);
   await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Login" }).click();
+  await page.getByRole("button", { name: "Sign in" }).click();
 
   await expect(page).toHaveURL(/\/media\/home$/);
   await expect(page.getByRole("heading", { name: "Logbook" })).toBeVisible();

@@ -61,7 +61,7 @@ const BacklogPage = () => {
   const isInitialLoading = isFetching && !data;
 
   return (
-    <PageShell title={t("list.backlog")} description={t("list.backlogDescription")}>
+    <PageShell title={t("list.backlog")}>
       {isInitialLoading ? (
         <ListItemsFiltersSkeleton />
       ) : items.length > 0 ? (

@@ -92,7 +92,6 @@ const MediaLogsPage = () => {
   return (
     <PageShell
       title={title}
-      description={t("logs.description")}
       leading={
         <Button
           variant="ghost"
