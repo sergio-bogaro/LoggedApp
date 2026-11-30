@@ -124,11 +124,11 @@ describe("useReadyImportJobs", () => {
 describe("useReviewCounts", () => {
   it("maps API counts to the sidebar badges", async () => {
     vi.mocked(getReviewCounts).mockResolvedValue({
-      pending: 5,
+      pending: 7,
       approved: 0,
       dismissed: 0,
       failed: 0,
-      ready: 3,
+      ready: 5,
       needsValidation: 2,
       noMatch: 0,
       alreadyInLibrary: 0,
@@ -143,7 +143,7 @@ describe("useReviewCounts", () => {
 
     expect(result.current.manualReady).toBe(2);
     expect(result.current.syncPending).toBe(3);
-    expect(result.current.total).toBe(5);
+    expect(result.current.total).toBe(7);
   });
 
   it("defaults to zero before data arrives", () => {

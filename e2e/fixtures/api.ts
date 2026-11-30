@@ -186,7 +186,12 @@ function filterLogs(logs: MediaLogWithMedia[], url: URL): MediaLogWithMedia[] {
 }
 
 function computedReviewCounts(items: ReviewItem[]): ReviewCounts {
-  const pending = items.filter((item) => item.state === "pending").length;
+  const pendingItems = items.filter((item) => item.state === "pending");
+  const pending = pendingItems.length;
+  const manualJobs = pendingItems.some((item) => item.source === "manual")
+    ? 1
+    : 0;
+  const syncItems = pendingItems.filter((item) => item.source === "sync").length;
 
   return {
     ...EMPTY_REVIEW_COUNTS,
@@ -194,50 +199,18 @@ function computedReviewCounts(items: ReviewItem[]): ReviewCounts {
     approved: items.filter((item) => item.state === "approved").length,
     dismissed: items.filter((item) => item.state === "dismissed").length,
     failed: items.filter((item) => item.state === "failed").length,
-    ready: items.filter((item) => item.match === "ready").length,
-    needsValidation: items.filter((item) => item.match === "needs_validation").length,
-    noMatch: items.filter((item) => item.match === "no_match").length,
-    alreadyInLibrary: items.filter((item) => item.match === "already_in_library").length,
-    manualJobs: pending > 0 ? 1 : 0,
-    pendingTasks: pending,
+    ready: pendingItems.filter((item) => item.match === "ready").length,
+    needsValidation: pendingItems.filter(
+      (item) => item.match === "needs_validation"
+    ).length,
+    noMatch: pendingItems.filter((item) => item.match === "no_match").length,
+    alreadyInLibrary: pendingItems.filter(
+      (item) => item.match === "already_in_library"
+    ).length,
+    manualJobs,
+    syncItems,
+    pendingTasks: manualJobs + syncItems,
   };
-}
-
-function adjustReviewCounts(
-  counts: ReviewCounts,
-  from: ReviewItem["state"],
-  to: ReviewItem["state"]
-) {
-  if (from === to) return;
-
-  const decrement = (state: ReviewItem["state"]) => {
-    if (state === "pending") {
-      counts.pending = Math.max(0, counts.pending - 1);
-      counts.pendingTasks = Math.max(0, counts.pendingTasks - 1);
-    } else if (state === "approved") {
-      counts.approved = Math.max(0, counts.approved - 1);
-    } else if (state === "dismissed") {
-      counts.dismissed = Math.max(0, counts.dismissed - 1);
-    } else if (state === "failed") {
-      counts.failed = Math.max(0, counts.failed - 1);
-    }
-  };
-
-  const increment = (state: ReviewItem["state"]) => {
-    if (state === "pending") {
-      counts.pending += 1;
-      counts.pendingTasks += 1;
-    } else if (state === "approved") {
-      counts.approved += 1;
-    } else if (state === "dismissed") {
-      counts.dismissed += 1;
-    } else if (state === "failed") {
-      counts.failed += 1;
-    }
-  };
-
-  decrement(from);
-  increment(to);
 }
 
 function filteredReviewItems(
@@ -247,11 +220,13 @@ function filteredReviewItems(
   const state = url.searchParams.get("state") ?? "pending";
   const match = url.searchParams.get("match");
   const source = url.searchParams.get("source");
+  const search = (url.searchParams.get("search") ?? "").trim().toLowerCase();
 
   return items.filter((item) => {
     if (state !== "all" && item.state !== state) return false;
     if (match && match !== "all" && item.match !== match) return false;
     if (source && source !== "all" && item.source !== source) return false;
+    if (search && !item.title.toLowerCase().includes(search)) return false;
     return true;
   });
 }
@@ -622,7 +597,10 @@ export async function mockApi(page: Page, scenario: ApiScenario = {}) {
       await json(
         route,
         filteredReviewItems(state.reviewItems, url)
-          .filter((item) => item.state === "pending" && item.candidate)
+          .filter(
+            (item) =>
+              item.state === "pending" && (item.candidate || item.selected)
+          )
           .map((item) => item.key)
       );
       return;
@@ -635,9 +613,9 @@ export async function mockApi(page: Page, scenario: ApiScenario = {}) {
       for (const key of keys) {
         const item = state.reviewItems.find((entry) => entry.key === key);
         if (!item) continue;
-        adjustReviewCounts(state.reviewCounts, item.state, "approved");
         item.state = "approved";
       }
+      state.reviewCounts = computedReviewCounts(state.reviewItems);
 
       await json(route, REVIEW_COMMIT);
       return;
@@ -651,10 +629,10 @@ export async function mockApi(page: Page, scenario: ApiScenario = {}) {
       for (const key of keys) {
         const item = state.reviewItems.find((entry) => entry.key === key);
         if (!item) continue;
-        adjustReviewCounts(state.reviewCounts, item.state, next);
         item.state = next;
         item.ignored = next === "dismissed";
       }
+      state.reviewCounts = computedReviewCounts(state.reviewItems);
 
       await noContent(route);
       return;

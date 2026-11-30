@@ -71,7 +71,7 @@ export function AppSidebar() {
                     </SidebarMenuButton>
                     {item.path === "/import" && importReviewCount > 0 && (
                       <SidebarMenuBadge className="bg-primary text-primary-foreground">
-                        {importReviewCount}
+                        {importReviewCount > 99 ? "99+" : importReviewCount}
                       </SidebarMenuBadge>
                     )}
                   </SidebarMenuItem>

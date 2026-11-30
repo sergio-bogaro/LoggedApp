@@ -347,6 +347,26 @@
     "addFavorites": "Adicione itens aos seus favoritos",
     "backlog": "Backlog",
     "addBacklog": "Adicione itens ao seu backlog",
+    "filters": {
+      "types": "Tipos de mídia",
+      "all": "Todos",
+      "searchLabel": "Buscar",
+      "searchPlaceholder": "Buscar título…",
+      "clearSearch": "Limpar busca",
+      "sortLabel": "Ordenar por",
+      "sort": {
+        "recent": "Adicionados recentemente",
+        "oldest": "Adicionados há mais tempo",
+        "title": "Título (A–Z)",
+        "releaseDesc": "Lançamento (mais recente)",
+        "releaseAsc": "Lançamento (mais antigo)"
+      },
+      "showing": "Mostrando {{shown}} de {{total}}",
+      "filtering": "Filtrando…",
+      "emptyTitle": "Nenhum item corresponde aos filtros",
+      "emptyHint": "Ajuste o tipo de mídia ou a busca para ver mais itens.",
+      "clear": "Limpar filtros"
+    },
     "chart": {
       "avgRating": "Nota Média"
     }

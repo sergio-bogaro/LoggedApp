@@ -44,7 +44,7 @@ test.describe("manual import", () => {
     await page.getByRole("button", { name: "Analyze" }).click();
     await createJob;
 
-    await expect(page).toHaveURL(/\/import\?job=7$/);
+    await expect(page).toHaveURL(/\/import\?tab=manual&job=7$/);
     await expect(page.getByText("The Matrix").first()).toBeVisible();
     await expect(page.getByText("Showing 1 of 1 items")).toBeVisible();
 

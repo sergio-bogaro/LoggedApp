@@ -3,6 +3,7 @@ import type { User } from "@/types/auth";
 import type { MediaLogResponse, MediaResponse } from "@/types/logged";
 import { MediaStatusEnum, MediaTypeEnum } from "@/types/media";
 import type { MediaListItem } from "@/types/mediaList";
+import type { ReviewItem } from "@/types/review";
 
 export function makeUser(overrides: Partial<User> = {}): User {
   return {
@@ -85,6 +86,47 @@ export function makeListItem(overrides: Partial<MediaListItem> = {}): MediaListI
       releaseDate: "1999-03-31",
       type: MediaTypeEnum.MOVIES,
     },
+    ...overrides,
+  };
+}
+
+export function makeReviewItem(overrides: Partial<ReviewItem> = {}): ReviewItem {
+  return {
+    key: "manual:1",
+    source: "manual",
+    provider: "trakt",
+    mediaType: MediaTypeEnum.MOVIES,
+    title: "The Matrix",
+    year: 1999,
+    overview: null,
+    sourceUrl: null,
+    coverUrl: null,
+    externalRefs: {},
+    action: "log",
+    targetStatus: MediaStatusEnum.FINISHED,
+    rating: null,
+    review: null,
+    watchedDate: null,
+    logs: [],
+    inBacklog: false,
+    backlogDate: null,
+    candidate: null,
+    candidates: [],
+    selected: null,
+    match: "ready",
+    error: null,
+    state: "pending",
+    ignored: false,
+    jobId: null,
+    jobStatus: null,
+    syncRunAt: null,
+    origin: "review",
+    commitOutcome: null,
+    commitReason: null,
+    logsCreated: 0,
+    backlogAdded: false,
+    createdAt: null,
+    updatedAt: null,
     ...overrides,
   };
 }

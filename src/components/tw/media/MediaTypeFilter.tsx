@@ -9,21 +9,64 @@ interface MediaTypeFilterProps {
   value: MediaTypeEnum[];
   onChange: (types: MediaTypeEnum[]) => void;
   availableTypes?: MediaTypeEnum[];
+  counts?: Partial<Record<MediaTypeEnum, number>>;
+  showAll?: boolean;
+  allLabel?: string;
+  /** Com todos ativos, o primeiro clique isola o tipo em vez de desmarcá-lo. */
+  focusOnSelect?: boolean;
 }
 
 /**
  * Multi-select filter of media types rendered as toggle chips.
  */
-const MediaTypeFilter = ({ value, onChange, availableTypes }: MediaTypeFilterProps) => {
+const MediaTypeFilter = ({
+  value,
+  onChange,
+  availableTypes,
+  counts,
+  showAll = false,
+  allLabel,
+  focusOnSelect = false,
+}: MediaTypeFilterProps) => {
   const { t } = useTranslation("media");
 
   const options = getMediaTypesOptions(t).filter(
     (option) => !availableTypes || availableTypes.includes(option.value)
   );
+  const allSelected =
+    options.length > 0 &&
+    options.every((option) => value.includes(option.value));
+  const totalCount = counts
+    ? options.reduce((total, option) => total + (counts[option.value] ?? 0), 0)
+    : null;
+
+  const chipClassName = (selected: boolean) =>
+    cn(
+      "border bg-background text-muted-foreground shadow-none hover:text-foreground active:scale-[0.98]",
+      "transition-[color,background-color,border-color,transform]",
+      selected &&
+        "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground dark:border-primary dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90 dark:hover:text-primary-foreground"
+    );
+
+  const countClassName = (selected: boolean) =>
+    cn(
+      "w-6 shrink-0 text-right text-step-0 tabular-nums",
+      selected ? "text-primary-foreground/80" : "text-muted-foreground"
+    );
 
   const toggle = (type: MediaTypeEnum) => {
+    if (focusOnSelect && allSelected) {
+      onChange([type]);
+      return;
+    }
+
     if (value.includes(type)) {
-      onChange(value.filter((item) => item !== type));
+      const next = value.filter((item) => item !== type);
+      onChange(
+        focusOnSelect && next.length === 0
+          ? options.map((option) => option.value)
+          : next
+      );
     } else {
       onChange([...value, type]);
     }
@@ -35,6 +78,24 @@ const MediaTypeFilter = ({ value, onChange, availableTypes }: MediaTypeFilterPro
       aria-label={t("views.filterLabel")}
       className="flex flex-wrap gap-2"
     >
+      {showAll && options.length > 0 && (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          aria-pressed={allSelected}
+          onClick={() => {
+            if (!allSelected) onChange(options.map((option) => option.value));
+          }}
+          className={chipClassName(allSelected)}
+        >
+          {allLabel ?? t("list.filters.all")}
+          {totalCount !== null && (
+            <span className={countClassName(allSelected)}>{totalCount}</span>
+          )}
+        </Button>
+      )}
+
       {options.map((option) => {
         const selected = value.includes(option.value);
 
@@ -43,12 +104,17 @@ const MediaTypeFilter = ({ value, onChange, availableTypes }: MediaTypeFilterPro
             key={option.value}
             type="button"
             size="sm"
-            variant={selected ? "default" : "outline"}
+            variant="outline"
             aria-pressed={selected}
             onClick={() => toggle(option.value)}
-            className={cn("border", selected && "border-transparent shadow-xs")}
+            className={chipClassName(selected)}
           >
             {option.label}
+            {counts && (
+              <span className={countClassName(selected)}>
+                {counts[option.value] ?? 0}
+              </span>
+            )}
           </Button>
         );
       })}

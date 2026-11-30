@@ -6,7 +6,7 @@
   },
   "page": {
     "title": "Import and review",
-    "description": "Upload an export file to import in one go, or review what sync found before adding it to Logged. Connected services are synced in Settings → Integrations."
+    "description": "Review what sync and manual imports found before adding it to Logged. To bring a library from another service, use the Import tab; connected services are synced in Settings → Integrations."
   },
   "providers": {
     "letterboxd": {
@@ -287,7 +287,8 @@
     "inbox": {
       "title": "Pending review",
       "description": "Manual imports and sync titles in one place.",
-      "pendingItems": "{{count}} item(s) waiting for a decision."
+      "pendingItems_one": "{{count}} item waiting for a decision.",
+      "pendingItems_other": "{{count}} items waiting for a decision."
     },
     "source": {
       "manual": "Manual import",
@@ -299,13 +300,60 @@
       "source": "Source",
       "clearProvider": "Clear provider: {{provider}}",
       "allSources": "All sources",
+      "searchPlaceholder": "Search titles…",
+      "clearSearch": "Clear search",
       "pending": "Pending",
       "ready": "100% match",
       "needsValidation": "Needs validation",
       "noMatch": "No match",
+      "alreadyInLibrary": "Already in library",
       "approved": "Approved",
       "dismissed": "Ignored",
+      "failed": "Failed",
       "all": "All"
+    },
+    "selection": {
+      "master": "Select all items on the page",
+      "selectedOf_one": "{{selected}} of {{total}} selected",
+      "selectedOf_other": "{{selected}} of {{total}} selected",
+      "loaded": "Showing {{shown}} of {{total}}",
+      "selectAll_one": "Select 1 item",
+      "selectAll_other": "Select all {{count}}",
+      "clear": "Clear selection",
+      "none": "No selectable item in this filter.",
+      "warningValidation_one": "1 selected item needs validation.",
+      "warningValidation_other": "{{count}} selected items need validation.",
+      "warningAlready_one": "1 item is already in the library and will be merged.",
+      "warningAlready_other": "{{count}} items are already in the library and will be merged."
+    },
+    "actions": {
+      "add": "Add {{count}} to library",
+      "backlog": "Add to backlog",
+      "ignore_one": "Ignore selected",
+      "ignore_other": "Ignore {{count}} selected",
+      "ignoreTitle": "Ignore selected items?",
+      "ignoreDescription_one": "1 item will leave the review queue.",
+      "ignoreDescription_other": "{{count}} items will leave the review queue.",
+      "ignoreConfirm": "Ignore",
+      "ignoreSuccess_one": "1 item ignored.",
+      "ignoreSuccess_other": "{{count}} items ignored."
+    },
+    "row": {
+      "logs_one": "{{count}} log",
+      "logs_other": "{{count}} logs",
+      "mergeHint": "Already in the library; it will be merged."
+    },
+    "summary": {
+      "title": "Batch finished",
+      "imported": "Added",
+      "merged": "Merged",
+      "skipped": "Unchanged",
+      "failed": "Failed",
+      "logs": "Logs created",
+      "backlog": "In backlog",
+      "failuresTitle": "Failed items",
+      "failureItem": "{{name}}: {{reason}}",
+      "dismiss": "Dismiss"
     },
     "empty": {
       "pending": "Nothing waiting for review.",
@@ -319,7 +367,8 @@
       "review": "Review"
     },
     "banner": {
-      "title": "{{count}} pending reviews",
+      "title_one": "1 pending review item",
+      "title_other": "{{count}} pending review items",
       "description": "{{manual}} manual imports and {{sync}} sync titles waiting for a decision.",
       "action": "Open review"
     }

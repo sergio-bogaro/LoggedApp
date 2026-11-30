@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import type { ReviewItem } from "../src/types/review";
+
 import { mockApi } from "./fixtures/api";
 import { signIn } from "./fixtures/auth";
 import {
@@ -25,6 +27,15 @@ const SECOND_REVIEW_ITEM = {
   ],
 };
 
+const VALIDATION_REVIEW_ITEM: ReviewItem = {
+  ...REVIEW_ITEM,
+  key: "sync:9",
+  source: "sync",
+  title: "Validation Anime",
+  match: "needs_validation",
+  error: "Match is not exact; review before adding.",
+};
+
 test.describe("import review", () => {
   test("reviews and commits a pending item", async ({ page }) => {
     await signIn(page);
@@ -48,12 +59,39 @@ test.describe("import review", () => {
         new URL(request.url()).pathname === "/api/review/commit"
     );
 
-    await page.getByRole("button", { name: /Add selected \(1\)/ }).click();
-    await commitRequest;
+    await page.getByRole("button", { name: "Add 1 to library" }).click();
+    const commit = await commitRequest;
+
+    expect(commit.postDataJSON()).toMatchObject({ addToBacklog: true });
 
     await expect(
       page.getByText("1 title(s) added to the library.")
     ).toBeVisible();
+    await expect(page.getByText("Batch finished")).toBeVisible();
+  });
+
+  test("commits without adding to the backlog when the switch is off", async ({
+    page,
+  }) => {
+    await signIn(page);
+    await mockApi(page, {
+      reviewItems: [REVIEW_ITEM],
+      reviewCounts: REVIEW_COUNTS,
+    });
+
+    await page.goto("/import?tab=auto");
+    await page.getByRole("switch", { name: "Add to backlog" }).click();
+
+    const commitRequest = page.waitForRequest(
+      (request) =>
+        request.method() === "POST" &&
+        new URL(request.url()).pathname === "/api/review/commit"
+    );
+
+    await page.getByRole("button", { name: "Add 1 to library" }).click();
+    const commit = await commitRequest;
+
+    expect(commit.postDataJSON()).toMatchObject({ addToBacklog: false });
   });
 
   test("changes the metadata match of an item", async ({ page }) => {
@@ -103,7 +141,7 @@ test.describe("import review", () => {
         new URL(request.url()).pathname === "/api/review/state"
     );
 
-    await page.getByRole("button", { name: "Ignore" }).click();
+    await page.getByRole("button", { name: "Ignore", exact: true }).click();
     const dismiss = await dismissRequest;
 
     expect(dismiss.postDataJSON()).toMatchObject({
@@ -113,8 +151,7 @@ test.describe("import review", () => {
     await expect(page.getByText("Title ignored.")).toBeVisible();
     await expect(page.getByText("The Matrix")).toHaveCount(0);
 
-    await page.getByLabel("Filter").click();
-    await page.getByRole("option", { name: /^Ignored/ }).click();
+    await page.getByRole("button", { name: /^Ignored/ }).click();
     await expect(page.getByText("The Matrix").first()).toBeVisible();
 
     const restoreRequest = page.waitForRequest(
@@ -142,12 +179,12 @@ test.describe("import review", () => {
 
     await page.goto("/import?tab=auto");
     await expect(page.getByText("The Matrix Reloaded").first()).toBeVisible();
-    await expect(page.getByText("2 selected")).toBeVisible();
+    await expect(page.getByText("2 of 2 selected")).toBeVisible();
 
     await page.getByRole("button", { name: "Clear selection" }).click();
-    await expect(page.getByText("0 selected")).toBeVisible();
+    await expect(page.getByText("0 of 2 selected")).toBeVisible();
     await expect(
-      page.getByRole("button", { name: /Add selected \(0\)/ })
+      page.getByRole("button", { name: "Add 0 to library" })
     ).toBeDisabled();
 
     const keysRequest = page.waitForRequest(
@@ -156,9 +193,95 @@ test.describe("import review", () => {
         new URL(request.url()).pathname === "/api/review/keys"
     );
 
-    await page.getByRole("button", { name: "Select all" }).click();
+    await page.getByRole("button", { name: "Select all 2" }).click();
     await keysRequest;
 
-    await expect(page.getByText("2 selected")).toBeVisible();
+    await expect(page.getByText("2 of 2 selected")).toBeVisible();
+  });
+
+  test("filters the queue by title", async ({ page }) => {
+    await signIn(page);
+    await mockApi(page, {
+      reviewItems: [REVIEW_ITEM, SECOND_REVIEW_ITEM],
+    });
+
+    await page.goto("/import?tab=auto");
+    await page.getByPlaceholder("Search titles…").fill("Reloaded");
+
+    await expect(
+      page.getByText("The Matrix Reloaded").first()
+    ).toBeVisible();
+    await expect(page.getByText("The Matrix", { exact: true })).toHaveCount(0);
+  });
+
+  test("ignores the selected items in bulk after confirming", async ({ page }) => {
+    await signIn(page);
+    await mockApi(page, {
+      reviewItems: [REVIEW_ITEM, SECOND_REVIEW_ITEM],
+    });
+
+    await page.goto("/import?tab=auto");
+    await expect(page.getByText("2 of 2 selected")).toBeVisible();
+
+    const ignoreRequest = page.waitForRequest(
+      (request) =>
+        request.method() === "POST" &&
+        new URL(request.url()).pathname === "/api/review/state"
+    );
+
+    await page
+      .getByRole("button", { name: "Ignore 2 selected" })
+      .click();
+
+    const confirm = page.getByRole("dialog", {
+      name: "Ignore selected items?",
+    });
+    await confirm.getByRole("button", { name: "Ignore" }).click();
+    const ignore = await ignoreRequest;
+
+    expect(ignore.postDataJSON()).toMatchObject({
+      keys: [REVIEW_ITEM.key, SECOND_REVIEW_ITEM.key],
+      state: "dismissed",
+    });
+    await expect(page.getByText("2 items ignored.")).toBeVisible();
+    await expect(page.getByText("Nothing waiting for review.")).toBeVisible();
+  });
+
+  test("keeps validation items out of the default selection", async ({ page }) => {
+    await signIn(page);
+    await mockApi(page, {
+      reviewItems: [REVIEW_ITEM, VALIDATION_REVIEW_ITEM],
+    });
+
+    await page.goto("/import?tab=auto");
+
+    await expect(page.getByText("1 of 2 selected")).toBeVisible();
+    await expect(
+      page.getByRole("checkbox", { name: "Select all items on the page" })
+    ).toHaveAttribute("aria-checked", "mixed");
+    await expect(
+      page.getByRole("button", { name: "Add 1 to library" })
+    ).toBeEnabled();
+
+    await page
+      .getByRole("checkbox", { name: "Validation Anime" })
+      .click();
+
+    await expect(page.getByText("2 of 2 selected")).toBeVisible();
+  });
+
+  test("opens on the review queue when there is pending work", async ({ page }) => {
+    await signIn(page);
+    await mockApi(page, {
+      reviewItems: [REVIEW_ITEM],
+      reviewCounts: REVIEW_COUNTS,
+    });
+
+    await page.goto("/import");
+
+    await expect(page.getByText("Pending review")).toBeVisible();
+    await expect(
+      page.getByRole("tab", { name: "Review (1)" })
+    ).toHaveAttribute("aria-selected", "true");
   });
 });

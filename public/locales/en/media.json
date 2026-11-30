@@ -347,6 +347,26 @@
     "addFavorites": "Add items to your favorites",
     "backlog": "Backlog",
     "addBacklog": "Add items to your backlog",
+    "filters": {
+      "types": "Media types",
+      "all": "All",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Search titles…",
+      "clearSearch": "Clear search",
+      "sortLabel": "Sort by",
+      "sort": {
+        "recent": "Recently added",
+        "oldest": "Oldest added",
+        "title": "Title (A–Z)",
+        "releaseDesc": "Release (newest)",
+        "releaseAsc": "Release (oldest)"
+      },
+      "showing": "Showing {{shown}} of {{total}}",
+      "filtering": "Filtering…",
+      "emptyTitle": "No items match the filters",
+      "emptyHint": "Adjust the media type or search to see more items.",
+      "clear": "Clear filters"
+    },
     "chart": {
       "avgRating": "Average Rating"
     }

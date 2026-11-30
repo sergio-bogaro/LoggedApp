@@ -6,7 +6,7 @@
   },
   "page": {
     "title": "Importar e revisar",
-    "description": "Envie um arquivo de exportação para importar de uma vez, ou revise o que o sync encontrou antes de adicionar ao Logged. Serviços conectados são sincronizados em Configurações → Integrações."
+    "description": "Revise o que o sync e as importações manuais trouxeram antes de adicionar ao Logged. Para trazer uma biblioteca de outro serviço, use a aba Importar; serviços conectados são sincronizados em Configurações → Integrações."
   },
   "providers": {
     "letterboxd": {
@@ -287,7 +287,8 @@
     "inbox": {
       "title": "Revisão pendente",
       "description": "Importações manuais e títulos do sync no mesmo lugar.",
-      "pendingItems": "{{count}} item(ns) aguardando decisão."
+      "pendingItems_one": "{{count}} item aguardando decisão.",
+      "pendingItems_other": "{{count}} itens aguardando decisão."
     },
     "source": {
       "manual": "Importação manual",
@@ -299,13 +300,60 @@
       "source": "Origem",
       "clearProvider": "Limpar provedor: {{provider}}",
       "allSources": "Todas as origens",
+      "searchPlaceholder": "Buscar título…",
+      "clearSearch": "Limpar busca",
       "pending": "Pendentes",
       "ready": "Match 100%",
       "needsValidation": "Precisa validar",
       "noMatch": "Sem match",
+      "alreadyInLibrary": "Já na biblioteca",
       "approved": "Aprovados",
       "dismissed": "Ignorados",
+      "failed": "Falhas",
       "all": "Todos"
+    },
+    "selection": {
+      "master": "Selecionar todos os itens da página",
+      "selectedOf_one": "{{selected}} de {{total}} selecionado",
+      "selectedOf_other": "{{selected}} de {{total}} selecionados",
+      "loaded": "Mostrando {{shown}} de {{total}}",
+      "selectAll_one": "Selecionar 1 item",
+      "selectAll_other": "Selecionar todos os {{count}}",
+      "clear": "Limpar seleção",
+      "none": "Nenhum item selecionável neste filtro.",
+      "warningValidation_one": "1 item selecionado precisa de validação.",
+      "warningValidation_other": "{{count}} itens selecionados precisam de validação.",
+      "warningAlready_one": "1 item já está na biblioteca e será mesclado.",
+      "warningAlready_other": "{{count}} itens já estão na biblioteca e serão mesclados."
+    },
+    "actions": {
+      "add": "Adicionar {{count}} à biblioteca",
+      "backlog": "Adicionar ao backlog",
+      "ignore_one": "Ignorar selecionado",
+      "ignore_other": "Ignorar {{count}} selecionados",
+      "ignoreTitle": "Ignorar selecionados?",
+      "ignoreDescription_one": "1 item sairá da fila de revisão.",
+      "ignoreDescription_other": "{{count}} itens sairão da fila de revisão.",
+      "ignoreConfirm": "Ignorar",
+      "ignoreSuccess_one": "1 item ignorado.",
+      "ignoreSuccess_other": "{{count}} itens ignorados."
+    },
+    "row": {
+      "logs_one": "{{count}} log",
+      "logs_other": "{{count}} logs",
+      "mergeHint": "Já existe na biblioteca; será mesclado."
+    },
+    "summary": {
+      "title": "Lote concluído",
+      "imported": "Adicionados",
+      "merged": "Mesclados",
+      "skipped": "Sem alterações",
+      "failed": "Falhas",
+      "logs": "Logs criados",
+      "backlog": "No backlog",
+      "failuresTitle": "Itens com falha",
+      "failureItem": "{{name}}: {{reason}}",
+      "dismiss": "Fechar"
     },
     "empty": {
       "pending": "Nada aguardando revisão.",
@@ -319,7 +367,8 @@
       "review": "Revisar"
     },
     "banner": {
-      "title": "{{count}} revisões pendentes",
+      "title_one": "1 item pendente de revisão",
+      "title_other": "{{count}} itens pendentes de revisão",
       "description": "{{manual}} importações manuais e {{sync}} títulos do sync aguardando decisão.",
       "action": "Abrir revisão"
     }

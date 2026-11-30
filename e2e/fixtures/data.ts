@@ -359,6 +359,36 @@ export const MATRIX_BACKLOG = {
   media: MATRIX_LIST_MEDIA,
 } satisfies MediaListItem;
 
+const DUNE_LIST_MEDIA = {
+  id: 2,
+  externalId: "OL123W",
+  title: "Dune",
+  description: "A desert planet and its spice.",
+  coverUrl: "",
+  releaseDate: "1965-08-01",
+  type: MediaTypeEnum.BOOK,
+};
+
+export const DUNE_FAVORITE = {
+  id: 11,
+  userId: 1,
+  mediaType: MediaTypeEnum.BOOK,
+  mediaId: 2,
+  listType: "favorites",
+  dateLog: "2026-11-05",
+  media: DUNE_LIST_MEDIA,
+} satisfies MediaListItem;
+
+export const DUNE_BACKLOG = {
+  id: 21,
+  userId: 1,
+  mediaType: MediaTypeEnum.BOOK,
+  mediaId: 2,
+  listType: "backlog",
+  dateLog: "2026-11-05",
+  media: DUNE_LIST_MEDIA,
+} satisfies MediaListItem;
+
 export const TMDB_MOVIE_RESULT = {
   id: 603,
   title: "The Matrix",

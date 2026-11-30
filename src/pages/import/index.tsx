@@ -17,9 +17,42 @@ function ImportPage() {
   const dispatch = useAppDispatch();
   const { user } = useAppSelector((state) => state.auth);
   const [searchParams, setSearchParams] = useSearchParams();
-  const tab = searchParams.get("tab") === "auto" ? "auto" : "manual";
+  const tabParam = searchParams.get("tab");
+  const jobParam = searchParams.get("job");
   const provider = searchParams.get("provider") ?? undefined;
-  const { manualReady, syncPending, total: reviewTotal } = useReviewCounts(user?.id);
+  const {
+    manualReady,
+    syncPending,
+    total: reviewTotal,
+    isLoading: reviewCountsLoading,
+  } = useReviewCounts(user?.id);
+  // A revisão é a entrada principal quando existe fila. O job mantém a aba de
+  // importação para preservar o progresso e os links antigos.
+  const tab =
+    tabParam === "auto"
+      ? "auto"
+      : tabParam === "manual" || jobParam || provider
+        ? "manual"
+        : reviewTotal > 0
+          ? "auto"
+          : "manual";
+
+  // Fixa a escolha inicial na URL para a tela não trocar de aba sozinha quando
+  // a fila muda (um commit zera a revisão; um sync pode criar pendências).
+  useEffect(() => {
+    if (reviewCountsLoading || tabParam || jobParam) return;
+    const next = new URLSearchParams(searchParams);
+    next.set("tab", provider || reviewTotal === 0 ? "manual" : "auto");
+    setSearchParams(next, { replace: true });
+  }, [
+    jobParam,
+    provider,
+    reviewCountsLoading,
+    reviewTotal,
+    searchParams,
+    setSearchParams,
+    tabParam,
+  ]);
 
   const setTab = (value: string) => {
     const next = new URLSearchParams(searchParams);
@@ -27,7 +60,7 @@ function ImportPage() {
       next.set("tab", "auto");
       next.delete("provider");
     } else {
-      next.delete("tab");
+      next.set("tab", "manual");
     }
     setSearchParams(next);
   };
@@ -65,19 +98,19 @@ function ImportPage() {
 
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
-          <TabsTrigger value="manual">{t("tabs.manual")}</TabsTrigger>
           <TabsTrigger value="auto">
             {t("tabs.review")}
             {reviewTotal > 0 ? ` (${reviewTotal})` : ""}
           </TabsTrigger>
+          <TabsTrigger value="manual">{t("tabs.manual")}</TabsTrigger>
         </TabsList>
-
-        <TabsContent value="manual">
-          <ImportManager />
-        </TabsContent>
 
         <TabsContent value="auto">
           <UnifiedReviewInbox provider={provider} />
+        </TabsContent>
+
+        <TabsContent value="manual">
+          <ImportManager />
         </TabsContent>
       </Tabs>
     </PageShell>
